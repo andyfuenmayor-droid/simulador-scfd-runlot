@@ -1072,24 +1072,24 @@ export const Module2FinancialCalculator: React.FC<
       {/* ====================================================================
           SISTEMA DE CARPETAS (PESTAÑAS) PARA LOS 3 SUBNIVELES DE LA CADENA
       ==================================================================== */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
         {/* Pestañas de Carpetas Integradas (Header sin cortes ni fondos desalineados) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 border-b border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-950/80 p-1.5 gap-1.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 border-b border-slate-800 bg-slate-950/80 p-1.5 gap-1.5">
           {/* CARPETA NIVEL 1 */}
           <button
             type="button"
             onClick={() => setActiveFolder("nivel1")}
             className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-left cursor-pointer ${
               activeFolder === "nivel1"
-                ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm border border-slate-200 dark:border-slate-700 font-extrabold"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-900/40"
+                ? "bg-slate-900 text-blue-400 shadow-sm border border-blue-500/40 font-extrabold"
+                : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 border border-transparent"
             }`}
           >
             <div
               className={`p-2 rounded-lg shrink-0 transition-colors ${
                 activeFolder === "nivel1"
-                  ? "bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/40"
-                  : "bg-slate-200/70 dark:bg-slate-900 text-slate-500 border border-slate-300/60 dark:border-slate-800"
+                  ? "bg-blue-500/20 text-blue-400 border border-blue-500/40"
+                  : "bg-slate-900 text-slate-500 border border-slate-800"
               }`}
             >
               {activeFolder === "nivel1" ? (
@@ -1099,10 +1099,10 @@ export const Module2FinancialCalculator: React.FC<
               )}
             </div>
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase tracking-wider font-extrabold text-blue-600 dark:text-blue-400">
+              <div className="text-[10px] font-mono uppercase tracking-wider font-extrabold text-blue-400">
                 Carpeta Subnivel 1
               </div>
-              <div className="text-sm font-extrabold truncate">
+              <div className="text-sm font-extrabold truncate text-white">
                 NIVEL 1: Taquilla / Centro de Apuestas
               </div>
             </div>
@@ -1114,15 +1114,15 @@ export const Module2FinancialCalculator: React.FC<
             onClick={() => setActiveFolder("nivel2")}
             className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-left cursor-pointer ${
               activeFolder === "nivel2"
-                ? "bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm border border-slate-200 dark:border-slate-700 font-extrabold"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-900/40"
+                ? "bg-slate-900 text-amber-400 shadow-sm border border-amber-500/40 font-extrabold"
+                : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 border border-transparent"
             }`}
           >
             <div
               className={`p-2 rounded-lg shrink-0 transition-colors ${
                 activeFolder === "nivel2"
-                  ? "bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/40"
-                  : "bg-slate-200/70 dark:bg-slate-900 text-slate-500 border border-slate-300/60 dark:border-slate-800"
+                  ? "bg-amber-500/20 text-amber-400 border border-amber-500/40"
+                  : "bg-slate-900 text-slate-500 border border-slate-800"
               }`}
             >
               {activeFolder === "nivel2" ? (
@@ -1132,10 +1132,10 @@ export const Module2FinancialCalculator: React.FC<
               )}
             </div>
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase tracking-wider font-extrabold text-amber-600 dark:text-amber-400">
+              <div className="text-[10px] font-mono uppercase tracking-wider font-extrabold text-amber-400">
                 Carpeta Subnivel 2
               </div>
-              <div className="text-sm font-extrabold truncate">
+              <div className="text-sm font-extrabold truncate text-white">
                 NIVEL 2: Comercializadora Intermediaria
               </div>
             </div>
@@ -1147,15 +1147,15 @@ export const Module2FinancialCalculator: React.FC<
             onClick={() => setActiveFolder("nivel3")}
             className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-left cursor-pointer ${
               activeFolder === "nivel3"
-                ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm border border-slate-200 dark:border-slate-700 font-extrabold"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-900/40"
+                ? "bg-slate-900 text-emerald-400 shadow-sm border border-emerald-500/40 font-extrabold"
+                : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 border border-transparent"
             }`}
           >
             <div
               className={`p-2 rounded-lg shrink-0 transition-colors ${
                 activeFolder === "nivel3"
-                  ? "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/40"
-                  : "bg-slate-200/70 dark:bg-slate-900 text-slate-500 border border-slate-300/60 dark:border-slate-800"
+                  ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40"
+                  : "bg-slate-900 text-slate-500 border border-slate-800"
               }`}
             >
               {activeFolder === "nivel3" ? (
@@ -1165,10 +1165,10 @@ export const Module2FinancialCalculator: React.FC<
               )}
             </div>
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase tracking-wider font-extrabold text-emerald-600 dark:text-emerald-400">
+              <div className="text-[10px] font-mono uppercase tracking-wider font-extrabold text-emerald-400">
                 Carpeta Subnivel 3
               </div>
-              <div className="text-sm font-extrabold truncate">
+              <div className="text-sm font-extrabold truncate text-white">
                 NIVEL 3: Operadora de Juegos de Lotería
               </div>
             </div>
@@ -1210,10 +1210,10 @@ export const Module2FinancialCalculator: React.FC<
                       <th className="py-3.5 px-5 font-bold w-4/12">
                         Concepto Financiero / Tributario (Exclusivo Taquilla)
                       </th>
-                      <th className="py-3.5 px-5 font-bold w-4/12 bg-rose-100 dark:bg-red-950/20 text-rose-800 dark:text-red-300 border-x border-slate-200 dark:border-slate-800">
+                      <th className="py-3.5 px-5 font-bold w-4/12 bg-red-950/40 text-rose-300 border-x border-slate-800">
                         Columna 1: Esquema Vigente (Modelo 1 • s/ Valor Facial)
                       </th>
-                      <th className="py-3.5 px-5 font-bold w-4/12 bg-emerald-100 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300">
+                      <th className="py-3.5 px-5 font-bold w-4/12 bg-emerald-950/40 text-emerald-300">
                         Columna 2: Reforma Propuesta (Modelo 2 • GGR + Arts. 32-33)
                       </th>
                     </tr>
@@ -1364,10 +1364,10 @@ export const Module2FinancialCalculator: React.FC<
                       <th className="py-3.5 px-5 font-bold w-4/12">
                         Concepto Financiero / Tributario (Exclusivo Comercializadora)
                       </th>
-                      <th className="py-3.5 px-5 font-bold w-4/12 bg-rose-100 dark:bg-red-950/20 text-rose-800 dark:text-red-300 border-x border-slate-200 dark:border-slate-800">
+                      <th className="py-3.5 px-5 font-bold w-4/12 bg-red-950/40 text-rose-300 border-x border-slate-800">
                         Columna 1: Esquema Vigente (Modelo 1 • s/ Valor Facial)
                       </th>
-                      <th className="py-3.5 px-5 font-bold w-4/12 bg-emerald-100 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300">
+                      <th className="py-3.5 px-5 font-bold w-4/12 bg-emerald-950/40 text-emerald-300">
                         Columna 2: Reforma Propuesta (Modelo 2 • GGR + Arts. 32-33)
                       </th>
                     </tr>
@@ -1754,10 +1754,10 @@ export const Module2FinancialCalculator: React.FC<
                       <th className="py-3.5 px-5 font-bold w-4/12">
                         Concepto Financiero / Tributario (Exclusivo Operadora)
                       </th>
-                      <th className="py-3.5 px-5 font-bold w-4/12 bg-rose-100 dark:bg-red-950/20 text-rose-800 dark:text-red-300 border-x border-slate-200 dark:border-slate-800">
+                      <th className="py-3.5 px-5 font-bold w-4/12 bg-red-950/40 text-rose-300 border-x border-slate-800">
                         Columna 1: Esquema Vigente (Modelo 1 • s/ Valor Facial)
                       </th>
-                      <th className="py-3.5 px-5 font-bold w-4/12 bg-emerald-100 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300">
+                      <th className="py-3.5 px-5 font-bold w-4/12 bg-emerald-950/40 text-emerald-300">
                         Columna 2: Reforma Propuesta (Modelo 2 • GGR + Arts. 32-33)
                       </th>
                     </tr>

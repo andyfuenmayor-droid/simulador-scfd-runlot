@@ -151,14 +151,14 @@ export default function SimulatorDashboardPage() {
   });
 
   useEffect(() => {
-    const savedTheme = (localStorage.getItem("scfd_theme") as "dark" | "light") || "light";
+    const savedTheme = (localStorage.getItem("scfd_theme") as "dark" | "light") || "dark";
     setTheme(savedTheme);
-    if (savedTheme === "dark") {
-      document.documentElement.classList.remove("light");
-      document.documentElement.classList.add("dark");
-    } else {
+    if (savedTheme === "light") {
       document.documentElement.classList.remove("dark");
       document.documentElement.classList.add("light");
+    } else {
+      document.documentElement.classList.remove("light");
+      document.documentElement.classList.add("dark");
     }
   }, []);
 
@@ -692,43 +692,43 @@ export default function SimulatorDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 flex flex-col transition-colors">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col transition-colors">
       {/* ====================================================================
           HEADER EJECUTIVO COMPACTO DE 2 LÍNEAS (ESTÁNDAR CIAT / BANCA CENTRAL)
       ==================================================================== */}
-      <header className="sticky top-0 z-30 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-sm border-b border-slate-200 dark:border-zinc-800 shadow-xs transition-colors">
+      <header className="sticky top-0 z-30 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 shadow-sm transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           {/* LÍNEA 1: Identidad, Switch Ecosistema, Píldoras BCV/Ventas y Toggle de Tema */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 py-2.5 border-b border-slate-100 dark:border-zinc-800/80">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 py-2.5 border-b border-slate-800/80">
             {/* Identidad Institucional */}
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-blue-900 dark:text-blue-400 shrink-0">
+              <div className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-blue-400 shrink-0">
                 <ShieldCheck className="w-5 h-5" strokeWidth={1.75} />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-sm tracking-tight text-slate-900 dark:text-zinc-50 truncate">
+                  <span className="font-extrabold text-sm tracking-tight text-white truncate">
                     Simulador Ejecutivo SCFD / RUNLOT
                   </span>
-                  <span className="hidden lg:inline text-[10px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700">
+                  <span className="hidden lg:inline text-[10px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700">
                     CIAT Standard
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-medium truncate">
+                <p className="text-[11px] text-slate-400 font-medium truncate">
                   Mesa Técnica SENIAT • CONALOT • IOBPAS
                 </p>
               </div>
             </div>
 
-            {/* Switch de Ecosistema Compacto (Lotería Tradicional vs. Rifas CONALOT) - SIN EMOJIS */}
-            <div className="inline-flex p-0.5 bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg shrink-0">
+            {/* Switch de Ecosistema Compacto (Lotería Tradicional vs. Rifas CONALOT) */}
+            <div className="inline-flex p-0.5 bg-slate-900 border border-slate-800 rounded-lg shrink-0">
               <button
                 type="button"
                 onClick={() => setEcosystemMode("loteria")}
                 className={`px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
                   ecosystemMode === "loteria"
-                    ? "bg-blue-900 text-white dark:bg-blue-600 shadow-xs"
-                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100"
+                    ? "bg-blue-600 text-white shadow-xs font-bold"
+                    : "text-slate-400 hover:text-white"
                 }`}
               >
                 <Printer className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -739,8 +739,8 @@ export default function SimulatorDashboardPage() {
                 onClick={() => setEcosystemMode("rifas")}
                 className={`px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
                   ecosystemMode === "rifas"
-                    ? "bg-purple-900 text-white dark:bg-purple-700 shadow-xs"
-                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100"
+                    ? "bg-purple-600 text-white shadow-xs font-bold"
+                    : "text-slate-400 hover:text-white"
                 }`}
               >
                 <Ticket className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -751,20 +751,20 @@ export default function SimulatorDashboardPage() {
             {/* Píldoras de Estado y Toggle de Tema */}
             <div className="flex items-center gap-2 text-xs">
               {/* Tasa Oficial BCV */}
-              <div className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-1.5 font-mono text-[11px]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-                <span className="text-slate-500 dark:text-zinc-400 font-medium">BCV:</span>
-                <span className="font-bold text-slate-900 dark:text-zinc-100 tabular-nums">
+              <div className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 flex items-center gap-1.5 font-mono text-[11px]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="text-slate-400 font-medium">BCV:</span>
+                <span className="font-bold text-amber-300 tabular-nums">
                   Bs. {headerBcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
 
               {/* Ventas Registradas en POS */}
-              <div className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-1.5 font-mono text-[11px] hidden sm:flex">
-                <span className="text-slate-500 dark:text-zinc-400 font-medium">
+              <div className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 flex items-center gap-1.5 font-mono text-[11px] hidden sm:flex">
+                <span className="text-slate-400 font-medium">
                   {ecosystemMode === "rifas" ? "Rifas:" : "Ventas:"}
                 </span>
-                <span className="font-bold text-slate-900 dark:text-zinc-100 tabular-nums">
+                <span className="font-bold text-white tabular-nums">
                   Bs. {formatBs(ecosystemMode === "rifas" ? totalRaffleSalesRecorded : totalSalesRecordedInPOS, 2)}
                 </span>
               </div>
@@ -773,7 +773,7 @@ export default function SimulatorDashboardPage() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1.5 text-[11px] font-medium cursor-pointer shadow-xs"
+                className="px-2.5 py-1 rounded-md border border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800 transition-colors flex items-center gap-1.5 text-[11px] font-medium cursor-pointer shadow-xs"
                 title={theme === "dark" ? "Cambiar a Modo Claro" : "Cambiar a Modo Oscuro"}
               >
                 {theme === "dark" ? (
@@ -783,7 +783,7 @@ export default function SimulatorDashboardPage() {
                   </>
                 ) : (
                   <>
-                    <Moon className="w-3.5 h-3.5 text-slate-600" strokeWidth={1.75} />
+                    <Moon className="w-3.5 h-3.5 text-slate-400" strokeWidth={1.75} />
                     <span className="hidden sm:inline">Oscuro</span>
                   </>
                 )}
@@ -799,9 +799,9 @@ export default function SimulatorDashboardPage() {
               className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module1"
                   ? ecosystemMode === "rifas"
-                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
-                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
-                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
+                    ? "border-purple-500 text-purple-400"
+                    : "border-blue-500 text-blue-400"
+                  : "border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700"
               }`}
             >
               <Printer className="w-4 h-4" strokeWidth={1.75} />
@@ -809,9 +809,9 @@ export default function SimulatorDashboardPage() {
               <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
                 activeTab === "module1"
                   ? ecosystemMode === "rifas"
-                    ? "bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-300"
-                    : "bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300"
-                  : "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400"
+                    ? "bg-purple-950/80 text-purple-300 border border-purple-800/60"
+                    : "bg-blue-950/80 text-blue-300 border border-blue-800/60"
+                  : "bg-slate-900 text-slate-400 border border-slate-800"
               }`}>
                 {ecosystemMode === "rifas" ? emittedRaffleTickets.length : emittedTickets.length}
               </span>
@@ -823,9 +823,9 @@ export default function SimulatorDashboardPage() {
               className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module2"
                   ? ecosystemMode === "rifas"
-                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
-                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
-                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
+                    ? "border-purple-500 text-purple-400"
+                    : "border-blue-500 text-blue-400"
+                  : "border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700"
               }`}
             >
               <Calculator className="w-4 h-4" strokeWidth={1.75} />
@@ -838,9 +838,9 @@ export default function SimulatorDashboardPage() {
               className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module_igf"
                   ? ecosystemMode === "rifas"
-                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
-                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
-                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
+                    ? "border-purple-500 text-purple-400"
+                    : "border-blue-500 text-blue-400"
+                  : "border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700"
               }`}
             >
               <ShieldCheck className="w-4 h-4" strokeWidth={1.75} />
@@ -853,9 +853,9 @@ export default function SimulatorDashboardPage() {
               className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module_tributos"
                   ? ecosystemMode === "rifas"
-                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
-                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
-                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
+                    ? "border-purple-500 text-purple-400"
+                    : "border-blue-500 text-blue-400"
+                  : "border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700"
               }`}
             >
               <Building2 className="w-4 h-4" strokeWidth={1.75} />
@@ -868,9 +868,9 @@ export default function SimulatorDashboardPage() {
               className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module3"
                   ? ecosystemMode === "rifas"
-                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
-                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
-                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
+                    ? "border-purple-500 text-purple-400"
+                    : "border-blue-500 text-blue-400"
+                  : "border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700"
               }`}
             >
               <Network className="w-4 h-4" strokeWidth={1.75} />
@@ -883,9 +883,9 @@ export default function SimulatorDashboardPage() {
               className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module4"
                   ? ecosystemMode === "rifas"
-                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
-                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
-                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
+                    ? "border-purple-500 text-purple-400"
+                    : "border-blue-500 text-blue-400"
+                  : "border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700"
               }`}
             >
               <CalendarClock className="w-4 h-4" strokeWidth={1.75} />
