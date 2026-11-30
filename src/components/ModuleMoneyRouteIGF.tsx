@@ -428,22 +428,22 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
       {/* ====================================================================
           BARRA DE ENCABEZADO DEL MÓDULO CON METADATOS EN VIVO
       ==================================================================== */}
-      <div className="bg-slate-900 border-2 border-emerald-500/40 rounded-2xl p-5 shadow-2xl relative overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div className="bg-white dark:bg-slate-900 border-2 border-emerald-300 dark:border-emerald-500/40 rounded-2xl p-5 shadow-2xl relative overflow-hidden">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400">
+            <div className="p-2.5 rounded-xl bg-emerald-100/80 dark:bg-emerald-500/20 border border-emerald-300 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-400">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-extrabold text-white">
+                <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                   Ruta del Dinero del 16% IGF (Art. 65 LISLR + Dcto. 1.808 - Concepto 077)
                 </h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold uppercase">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100/80 dark:bg-emerald-500/20 border border-emerald-300 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-bold uppercase">
                   Datos Sincronizados
                 </span>
               </div>
-              <p className="text-xs text-slate-400 font-sans mt-0.5">
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-0.5">
                 Flujo financiero integral calculado con los datos reales de la Taquilla, Comercializadora y Operadora
               </p>
             </div>
@@ -456,15 +456,15 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
               className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-950/60 transition-all cursor-pointer font-mono"
               title="Liquidar Premio Ganador y Retener el 16% IGF (Art. 18)"
             >
-              <Award className="w-4 h-4 text-emerald-200" />
+              <Award className="w-4 h-4 text-emerald-800 dark:text-emerald-200" />
               <span>Pagar Premio (Art. 18)</span>
             </button>
             <button
               type="button"
               onClick={() => setShowArcModal(true)}
-              className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs flex items-center gap-2 transition-all font-mono"
+              className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs flex items-center gap-2 transition-all font-mono"
             >
-              <Printer className="w-4 h-4 text-amber-400" />
+              <Printer className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               Comprobante ARC (80 mm)
             </button>
             <button
@@ -524,19 +524,19 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
               <span>Modo: Triples (600x) & Animalitos (30x)</span>
             )}
             {igfViewScope === "rifas" && (
-              <span className="text-purple-300 font-bold">Modo: Providencia CONALOT/P/2025-001</span>
+              <span className="text-purple-700 dark:text-purple-300 font-bold">Modo: Providencia CONALOT/P/2025-001</span>
             )}
             {igfViewScope === "consolidado" && (
-              <span className="text-emerald-400 font-bold">Planilla 99029 Masiva Unificada</span>
+              <span className="text-emerald-700 dark:text-emerald-400 font-bold">Planilla 99029 Masiva Unificada</span>
             )}
           </div>
         </div>
 
         {igfViewScope === "loteria" && (
           /* SELECTOR DE TICKETS ACTIVOS / FILTROS DE TAQUILLA */
-          <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-1 border-t border-slate-800/80">
-            <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
-              <Store className="w-4 h-4 text-blue-400" />
+          <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-1 border-t border-slate-200 dark:border-slate-800/80">
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+              <Store className="w-4 h-4 text-blue-700 dark:text-blue-400" />
               <span className="font-bold">Tickets en Taquilla ({sourceTickets.length}):</span>
             </div>
 
@@ -546,8 +546,8 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
                 onClick={() => setSelectedTicketFilter("ALL")}
                 className={`px-2.5 py-1 rounded-lg border transition-all ${
                   selectedTicketFilter === "ALL"
-                    ? "bg-blue-600/20 border-blue-500 text-blue-300 font-bold"
-                    : "bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200"
+                    ? "bg-blue-100/80 dark:bg-blue-600/20 border-blue-500 text-blue-700 dark:text-blue-300 font-bold"
+                    : "bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                 }`}
               >
                 Todos ({sourceTickets.length})
@@ -558,8 +558,8 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
                   onClick={() => setSelectedTicketFilter("MOD_TRIPLES")}
                   className={`px-2.5 py-1 rounded-lg border transition-all ${
                     selectedTicketFilter === "MOD_TRIPLES"
-                      ? "bg-amber-500/20 border-amber-500 text-amber-300 font-bold"
-                      : "bg-slate-950 border-slate-800 text-slate-400 hover:text-amber-300"
+                      ? "bg-amber-100/80 dark:bg-amber-500/20 border-amber-500 text-amber-700 dark:text-amber-300 font-bold"
+                      : "bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-300"
                   }`}
                 >
                   Solo Triples
@@ -571,8 +571,8 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
                   onClick={() => setSelectedTicketFilter("MOD_ANIMALITOS")}
                   className={`px-2.5 py-1 rounded-lg border transition-all ${
                     selectedTicketFilter === "MOD_ANIMALITOS"
-                      ? "bg-emerald-500/20 border-emerald-500 text-emerald-300 font-bold"
-                      : "bg-slate-950 border-slate-800 text-slate-400 hover:text-emerald-300"
+                      ? "bg-emerald-100/80 dark:bg-emerald-500/20 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold"
+                      : "bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300"
                   }`}
                 >
                   Solo Animalitos
@@ -582,7 +582,7 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
                 <button
                   type="button"
                   onClick={onGoToPOS}
-                  className="text-[11px] text-blue-400 hover:underline flex items-center gap-1 ml-1"
+                  className="text-[11px] text-blue-700 dark:text-blue-400 hover:underline flex items-center gap-1 ml-1"
                 >
                   + Cargar en POS
                 </button>
@@ -606,19 +606,19 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
 
       {/* AVISO DE ESTADO CUANDO LA TAQUILLA ESTÁ EN BLANCO */}
       {!hasRealTickets && (
-        <div className="bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
+        <div className="bg-white dark:bg-slate-900/90 border border-amber-300 dark:border-amber-500/40 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 shrink-0">
+            <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/30 text-amber-700 dark:text-amber-400 shrink-0">
               <AlertCircle className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs font-bold text-white flex items-center gap-2">
+              <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <span>[ Taquilla en Blanco: Bs. 0,00 ]</span>
-                <span className="text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded border border-amber-500/30">
+                <span className="text-[10px] font-mono font-bold bg-amber-100/80 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-500/30">
                   Sin Jugadas Cargadas
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                 No hay jugadas cargadas en pantalla ni tickets emitidos en el Módulo 1. Todos los conceptos de la Ruta del Dinero se muestran en <strong>Bs. 0,00</strong>.
               </p>
             </div>
@@ -640,22 +640,22 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
           PANEL 1: MONITOR DE FLUJO Y CUADRATURA EN VIVO
       ==================================================================== */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl">
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase font-sans text-slate-400">
+            <span className="text-xs font-bold uppercase font-sans text-slate-600 dark:text-slate-400">
               1. Premios Brutos (100%)
             </span>
-            <Award className="w-4 h-4 text-blue-400" />
+            <Award className="w-4 h-4 text-blue-700 dark:text-blue-400" />
           </div>
-          <div className="text-2xl font-black text-white font-mono mt-2">
+          <div className="text-2xl font-black text-slate-900 dark:text-white font-mono mt-2">
             Bs. {formatBs(totalGrossPrize, 2)}
           </div>
-          <p className="text-[11px] text-slate-400 font-sans mt-1">
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 font-sans mt-1">
             Venta captada: Bs. {formatBs(totalSales, 2)}. Base imponible total generada.
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-900 border border-emerald-500/40 shadow-xl bg-emerald-950/10">
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-500/40 shadow-xl bg-emerald-50/70 dark:bg-emerald-950/10">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase font-sans text-emerald-700 dark:text-emerald-300">
               2. Efectivo Pagado (84%)
@@ -670,7 +670,7 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-900 border border-red-500/40 shadow-xl bg-red-950/10">
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-rose-300 dark:border-red-500/40 shadow-xl bg-rose-50/70 dark:bg-red-950/10">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase font-sans text-rose-700 dark:text-red-300">
               3. Retenido 16% IGF
@@ -685,18 +685,18 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl">
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase font-sans text-amber-300">
+            <span className="text-xs font-bold uppercase font-sans text-amber-700 dark:text-amber-300">
               4. Lote Fiscal Planilla 99029
             </span>
-            <FileCode2 className="w-4 h-4 text-amber-400" />
+            <FileCode2 className="w-4 h-4 text-amber-700 dark:text-amber-400" />
           </div>
-          <div className="text-sm font-extrabold text-white font-mono mt-2.5 flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <div className="text-sm font-extrabold text-slate-900 dark:text-white font-mono mt-2.5 flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             BATCH-2026-11-{items.length.toString().padStart(3, "0")}
           </div>
-          <p className="text-[11px] text-slate-400 font-sans mt-1.5">
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 font-sans mt-1.5">
             {items.length} {items.length === 1 ? "registro conciliado" : "registros conciliados"} listos para transmisión XML.
           </p>
         </div>
@@ -708,15 +708,15 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
           NUEVO PANEL: CONCILIACIÓN EN LOS 3 NIVELES DE LA CADENA
           (TAQUILLA • COMERCIALIZADORA • OPERADORA)
       ==================================================================== */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
           <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-amber-400" />
+            <Layers className="w-5 h-5 text-amber-700 dark:text-amber-400" />
             <div>
-              <h3 className="text-sm font-extrabold text-white">
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                 Conciliación y Responsabilidad en los 3 Niveles de la Cadena
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400">
                 Flujo financiero exacto introducido por la Taquilla, Comercializadora y Operadora
               </p>
             </div>
@@ -728,10 +728,10 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* NIVEL 1: TAQUILLA */}
-          <div className="p-4 rounded-xl bg-slate-950/90 border border-blue-500/40 flex flex-col justify-between space-y-3">
+          <div className="p-4 rounded-xl bg-slate-100 dark:bg-slate-950/90 border border-blue-300 dark:border-blue-500/40 flex flex-col justify-between space-y-3">
             <div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-                <span className="text-xs font-bold text-blue-400 uppercase tracking-wide flex items-center gap-1.5">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+                <span className="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wide flex items-center gap-1.5">
                   <Store className="w-4 h-4" />
                   Nivel 1: Taquilla
                 </span>
@@ -742,45 +742,45 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
 
               <div className="mt-3 space-y-2 text-xs font-mono">
                 <div className="flex justify-between items-baseline gap-2">
-                  <span className="text-slate-400">Venta Captada:</span>
-                  <span className="font-bold text-white whitespace-nowrap shrink-0">Bs. {formatBs(totalSales, 2)}</span>
+                  <span className="text-slate-600 dark:text-slate-400">Venta Captada:</span>
+                  <span className="font-bold text-slate-900 dark:text-white whitespace-nowrap shrink-0">Bs. {formatBs(totalSales, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-emerald-400 font-bold">
+                <div className="flex justify-between items-baseline gap-2 text-emerald-700 dark:text-emerald-400 font-bold">
                   <span>(-) Efectivo Pagado (84%):</span>
                   <span className="whitespace-nowrap shrink-0">-Bs. {formatBs(totalNetPaidToWinner, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-blue-300">
+                <div className="flex justify-between items-baseline gap-2 text-blue-700 dark:text-blue-300">
                   <span>(+) Comisión Bruta:</span>
                   <span className="whitespace-nowrap shrink-0">+Bs. {formatBs(totalTaquillaComm, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-slate-400 text-[11px]">
+                <div className="flex justify-between items-baseline gap-2 text-slate-600 dark:text-slate-400 text-[11px]">
                   <span>(-) IAE 2,5% s/ Comisión:</span>
                   <span className="whitespace-nowrap shrink-0">-Bs. {formatBs(totalTaquillaIae, 2)}</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2.5 border-t border-slate-800 space-y-2">
-              <div className="flex justify-between items-baseline gap-2 text-xs font-extrabold text-blue-300">
+            <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="flex justify-between items-baseline gap-2 text-xs font-extrabold text-blue-700 dark:text-blue-300">
                 <span>(=) Margen Neto Libre:</span>
                 <span className="text-sm whitespace-nowrap shrink-0">+Bs. {formatBs(totalTaquillaNetMargin, 2)}</span>
               </div>
-              <p className="text-[10px] text-slate-400 font-sans leading-tight">
+              <p className="text-[10px] text-slate-600 dark:text-slate-400 font-sans leading-tight">
                 97,5% de su comisión retenido. La taquilla queda exonerada de enterar retenciones al SENIAT.
               </p>
               {/* LIQUIDACIÓN IGF EN CUSTODIA AL FINAL SIN SUMAR EN NADA */}
-              <div className="p-2 rounded bg-slate-900 border border-slate-800 text-[10.5px] font-mono flex justify-between items-center gap-2 text-slate-400">
+              <div className="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10.5px] font-mono flex justify-between items-center gap-2 text-slate-600 dark:text-slate-400">
                 <span>Retención 16% IGF (Custodia):</span>
-                <span className="font-bold text-red-400 whitespace-nowrap shrink-0">Bs. {formatBs(totalIgf16, 2)}</span>
+                <span className="font-bold text-red-700 dark:text-red-400 whitespace-nowrap shrink-0">Bs. {formatBs(totalIgf16, 2)}</span>
               </div>
             </div>
           </div>
 
           {/* NIVEL 2: COMERCIALIZADORA */}
-          <div className="p-4 rounded-xl bg-slate-950/90 border border-amber-500/40 flex flex-col justify-between space-y-3">
+          <div className="p-4 rounded-xl bg-slate-100 dark:bg-slate-950/90 border border-amber-300 dark:border-amber-500/40 flex flex-col justify-between space-y-3">
             <div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-                <span className="text-xs font-bold text-amber-400 uppercase tracking-wide flex items-center gap-1.5">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+                <span className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wide flex items-center gap-1.5">
                   <Layers className="w-4 h-4" />
                   Nivel 2: Comercializadora
                 </span>
@@ -792,31 +792,31 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
               <div className="mt-3 space-y-1.5 text-xs font-mono">
                 {/* VENTA Y PREMIOS EN LA ECUACIÓN */}
                 <div className="flex justify-between items-baseline gap-2">
-                  <span className="text-slate-400">Venta de Red:</span>
-                  <span className="font-bold text-white whitespace-nowrap shrink-0">Bs. {formatBs(totalSales, 2)}</span>
+                  <span className="text-slate-600 dark:text-slate-400">Venta de Red:</span>
+                  <span className="font-bold text-slate-900 dark:text-white whitespace-nowrap shrink-0">Bs. {formatBs(totalSales, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-red-400 font-semibold">
+                <div className="flex justify-between items-baseline gap-2 text-red-700 dark:text-red-400 font-semibold">
                   <span>(-) Premios Acertados:</span>
                   <span className="whitespace-nowrap shrink-0">-Bs. {formatBs(totalGrossPrize, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-emerald-400 font-bold border-b border-slate-800 pb-1">
+                <div className="flex justify-between items-baseline gap-2 text-emerald-700 dark:text-emerald-400 font-bold border-b border-slate-200 dark:border-slate-800 pb-1">
                   <span>(=) GGR de Red (Venta - Premios):</span>
                   <span className="whitespace-nowrap shrink-0">Bs. {formatBs(totalGgrNeto, 2)}</span>
                 </div>
                 {/* RESTA DEL DIFERENCIAL DE COMISIONES */}
-                <div className="flex justify-between items-baseline gap-2 text-slate-300 pt-0.5 text-[11px]">
+                <div className="flex justify-between items-baseline gap-2 text-slate-700 dark:text-slate-300 pt-0.5 text-[11px]">
                   <span>(+) Comisión Total Operadora (25%/18%):</span>
                   <span className="whitespace-nowrap shrink-0">+Bs. {formatBs(totalOperTotalAssignedComm, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-red-400 text-[11px]">
+                <div className="flex justify-between items-baseline gap-2 text-red-700 dark:text-red-400 text-[11px]">
                   <span>(-) Comisión Cedida Taquilla (20%/12%):</span>
                   <span className="whitespace-nowrap shrink-0">-Bs. {formatBs(totalTaquillaComm, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-amber-300 font-bold border-b border-slate-800 pb-0.5 text-[11px]">
+                <div className="flex justify-between items-baseline gap-2 text-amber-700 dark:text-amber-300 font-bold border-b border-slate-200 dark:border-slate-800 pb-0.5 text-[11px]">
                   <span>(=) Diferencial Comisión (Spread 5%/6%):</span>
                   <span className="whitespace-nowrap shrink-0">+Bs. {formatBs(totalSpreadAmount, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-slate-400 text-[11px]">
+                <div className="flex justify-between items-baseline gap-2 text-slate-600 dark:text-slate-400 text-[11px]">
                   <span>(-) IAE 2,5% s/ Diferencial:</span>
                   <span className="whitespace-nowrap shrink-0">-Bs. {formatBs(totalComerIae, 2)}</span>
                 </div>
@@ -824,34 +824,34 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
                   <span>Comisiones Finales (Neto):</span>
                   <span className="whitespace-nowrap shrink-0">Bs. {formatBs(totalComerFinalComm, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-emerald-400">
+                <div className="flex justify-between items-baseline gap-2 text-emerald-700 dark:text-emerald-400">
                   <span>(+) 50% Net Win:</span>
                   <span className="whitespace-nowrap shrink-0">+Bs. {formatBs(totalComerNetWin50, 2)}</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2.5 border-t border-slate-800 space-y-2">
-              <div className="flex justify-between items-baseline gap-2 text-xs font-extrabold text-amber-300">
+            <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="flex justify-between items-baseline gap-2 text-xs font-extrabold text-amber-700 dark:text-amber-300">
                 <span>(=) Resultado Neto Propio:</span>
                 <span className="text-sm whitespace-nowrap shrink-0">+Bs. {formatBs(totalComerTotalResult, 2)}</span>
               </div>
-              <p className="text-[10px] text-slate-400 font-sans leading-tight">
+              <p className="text-[10px] text-slate-600 dark:text-slate-400 font-sans leading-tight">
                 Comisión neta + 50% Net Win. Fondos de terceros en custodia telemática (Arts. 32-33).
               </p>
               {/* LIQUIDACIÓN IGF EN TRÁNSITO AL FINAL SIN SUMAR EN NADA */}
-              <div className="p-2 rounded bg-slate-900 border border-slate-800 text-[10.5px] font-mono flex justify-between items-center gap-2 text-slate-400">
+              <div className="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10.5px] font-mono flex justify-between items-center gap-2 text-slate-600 dark:text-slate-400">
                 <span>Retención 16% IGF en Tránsito:</span>
-                <span className="font-bold text-red-400 whitespace-nowrap shrink-0">Bs. {formatBs(totalIgf16, 2)}</span>
+                <span className="font-bold text-red-700 dark:text-red-400 whitespace-nowrap shrink-0">Bs. {formatBs(totalIgf16, 2)}</span>
               </div>
             </div>
           </div>
 
           {/* NIVEL 3: OPERADORA */}
-          <div className="p-4 rounded-xl bg-slate-950/90 border border-emerald-500/40 flex flex-col justify-between space-y-3">
+          <div className="p-4 rounded-xl bg-slate-100 dark:bg-slate-950/90 border border-emerald-300 dark:border-emerald-500/40 flex flex-col justify-between space-y-3">
             <div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wide flex items-center gap-1.5">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide flex items-center gap-1.5">
                   <Landmark className="w-4 h-4" />
                   Nivel 3: Operadora
                 </span>
@@ -863,67 +863,67 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
               <div className="mt-3 space-y-1.5 text-xs font-mono">
                 {/* VENTA Y PREMIOS EN LA ECUACIÓN */}
                 <div className="flex justify-between items-baseline gap-2">
-                  <span className="text-slate-400">Venta de Red:</span>
-                  <span className="font-bold text-white whitespace-nowrap shrink-0">Bs. {formatBs(totalSales, 2)}</span>
+                  <span className="text-slate-600 dark:text-slate-400">Venta de Red:</span>
+                  <span className="font-bold text-slate-900 dark:text-white whitespace-nowrap shrink-0">Bs. {formatBs(totalSales, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-red-400 font-semibold">
+                <div className="flex justify-between items-baseline gap-2 text-red-700 dark:text-red-400 font-semibold">
                   <span>(-) Premios Acertados:</span>
                   <span className="whitespace-nowrap shrink-0">-Bs. {formatBs(totalGrossPrize, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-emerald-400 font-bold border-b border-slate-800 pb-1">
+                <div className="flex justify-between items-baseline gap-2 text-emerald-700 dark:text-emerald-400 font-bold border-b border-slate-200 dark:border-slate-800 pb-1">
                   <span>(=) GGR del Neto (Venta - Premios):</span>
                   <span className="whitespace-nowrap shrink-0">Bs. {formatBs(totalGgrNeto, 2)}</span>
                 </div>
                 {/* RESTA DE COMISIONES DE LA RED */}
-                <div className="flex justify-between items-baseline gap-2 text-red-400 text-[11px] pt-0.5">
+                <div className="flex justify-between items-baseline gap-2 text-red-700 dark:text-red-400 text-[11px] pt-0.5">
                   <span>(-) Comisión Taquilla (20%/12%):</span>
                   <span className="whitespace-nowrap shrink-0">-Bs. {formatBs(totalTaquillaComm, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-red-400 text-[11px]">
+                <div className="flex justify-between items-baseline gap-2 text-red-700 dark:text-red-400 text-[11px]">
                   <span>(-) Diferencial Comercializadora (5%/6%):</span>
                   <span className="whitespace-nowrap shrink-0">-Bs. {formatBs(totalSpreadAmount, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-emerald-300 font-bold border-b border-slate-800 pb-0.5">
+                <div className="flex justify-between items-baseline gap-2 text-emerald-700 dark:text-emerald-300 font-bold border-b border-slate-200 dark:border-slate-800 pb-0.5">
                   <span>(=) Net Win de la Operación:</span>
                   <span className="whitespace-nowrap shrink-0">Bs. {formatBs(totalNetWinBase, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-slate-300 text-[11px]">
+                <div className="flex justify-between items-baseline gap-2 text-slate-700 dark:text-slate-300 text-[11px]">
                   <span>(-) SENIAT GGR (10% Todos):</span>
-                  <span className="text-red-400 whitespace-nowrap shrink-0">-Bs. {formatBs(totalSeniatGGR, 2)}</span>
+                  <span className="text-red-700 dark:text-red-400 whitespace-nowrap shrink-0">-Bs. {formatBs(totalSeniatGGR, 2)}</span>
                 </div>
                 <div className="space-y-0.5">
-                  <div className="flex justify-between items-baseline gap-2 text-slate-300 text-[11px]">
+                  <div className="flex justify-between items-baseline gap-2 text-slate-700 dark:text-slate-300 text-[11px]">
                     <span>(-) Royalty IOBPAS (Propuesta 5% s/ GGR):</span>
-                    <span className="text-red-400 whitespace-nowrap shrink-0">-Bs. {formatBs(totalIobpasRoyalty, 2)}</span>
+                    <span className="text-red-700 dark:text-red-400 whitespace-nowrap shrink-0">-Bs. {formatBs(totalIobpasRoyalty, 2)}</span>
                   </div>
-                  <div className="flex justify-between items-center gap-1 text-[9.5px] font-sans text-slate-400">
+                  <div className="flex justify-between items-center gap-1 text-[9.5px] font-sans text-slate-600 dark:text-slate-400">
                     <span>Hoy s/ Facial: 5% Triples / 1% Animalitos</span>
                     <span className="font-mono text-rose-500/80 dark:text-red-400/80 whitespace-nowrap shrink-0">
                       (Hoy: -Bs. {formatBs(totalVigenteIobpas, 2)})
                     </span>
                   </div>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-slate-200 font-bold border-t border-slate-800 pt-1 text-[11px]">
+                <div className="flex justify-between items-baseline gap-2 text-slate-800 dark:text-slate-200 font-bold border-t border-slate-200 dark:border-slate-800 pt-1 text-[11px]">
                   <span>(=) Net Win Distribuible (100%):</span>
                   <span className="whitespace-nowrap shrink-0">Bs. {formatBs(totalNetWin, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-emerald-300 font-bold">
+                <div className="flex justify-between items-baseline gap-2 text-emerald-700 dark:text-emerald-300 font-bold">
                   <span>(+) 50% Net Win Operadora:</span>
                   <span className="whitespace-nowrap shrink-0">+Bs. {formatBs(totalOperNetWin50, 2)}</span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2 text-slate-400 text-[11px]">
+                <div className="flex justify-between items-baseline gap-2 text-slate-600 dark:text-slate-400 text-[11px]">
                   <span>(-) IAE Municipal Operadora:</span>
-                  <span className="text-emerald-400 font-bold whitespace-nowrap shrink-0">Bs. 0,00 (No Aplica)</span>
+                  <span className="text-emerald-700 dark:text-emerald-400 font-bold whitespace-nowrap shrink-0">Bs. 0,00 (No Aplica)</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2.5 border-t border-slate-800 space-y-2">
-              <div className="flex justify-between items-baseline gap-2 text-xs font-extrabold text-emerald-400">
+            <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="flex justify-between items-baseline gap-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
                 <span>(=) Superávit Operativo Neto:</span>
                 <span className="text-sm whitespace-nowrap shrink-0">+Bs. {formatBs(totalOperSurplus, 2)}</span>
               </div>
-              <p className="text-[10px] text-slate-400 font-sans leading-tight">
+              <p className="text-[10px] text-slate-600 dark:text-slate-400 font-sans leading-tight">
                 Operación solvente y sostenible tras enterar tributos de juego y tasas municipales.
               </p>
               {/* LIQUIDACIÓN DEL IGF AL FINAL SIN SUMARLO EN NADA */}
@@ -947,20 +947,20 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
       {/* ====================================================================
           PANEL 2: DIAGRAMA INTERACTIVO DE LAS 5 ESTACIONES DEL DINERO
       ==================================================================== */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
           <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-indigo-400" />
+            <Layers className="w-5 h-5 text-indigo-700 dark:text-indigo-400" />
             <div>
-              <h3 className="text-sm font-extrabold text-white">
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                 Pipeline Financiero: Recorrido del 16% IGF en 5 Estaciones
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400">
                 Haz clic en cualquier estación para auditar su asiento contable y sustento legal
               </p>
             </div>
           </div>
-          <span className="text-xs font-mono text-slate-300 bg-slate-950 px-3 py-1 rounded-full border border-slate-700">
+          <span className="text-xs font-mono text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-950 px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700">
             Estación Activa: #{activeStation}
           </span>
         </div>
@@ -976,34 +976,34 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
                 onClick={() => setActiveStation(st.step)}
                 className={`p-3.5 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
                   isSelected
-                    ? "bg-slate-950 border-emerald-500 ring-2 ring-emerald-500/40 shadow-lg shadow-emerald-950/40"
-                    : "bg-slate-950/60 border-slate-800 hover:border-slate-700 opacity-80 hover:opacity-100"
+                    ? "bg-slate-100 dark:bg-slate-950 border-emerald-500 ring-2 ring-emerald-500/40 shadow-lg shadow-emerald-950/40"
+                    : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">
+                    <span className="text-[10px] font-mono font-bold text-slate-600 dark:text-slate-400 uppercase">
                       Paso 0{st.step}
                     </span>
                     <Icon
                       className={`w-4 h-4 ${
-                        isSelected ? "text-emerald-400" : "text-slate-500"
+                        isSelected ? "text-emerald-700 dark:text-emerald-400" : "text-slate-500"
                       }`}
                     />
                   </div>
-                  <div className="text-xs font-extrabold text-white">
+                  <div className="text-xs font-extrabold text-slate-900 dark:text-white">
                     {st.title}
                   </div>
-                  <div className="text-[10.5px] text-slate-400 font-sans mt-0.5">
+                  <div className="text-[10.5px] text-slate-600 dark:text-slate-400 font-sans mt-0.5">
                     {st.subtitle}
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-800/80">
-                  <div className="text-xs font-mono font-black text-emerald-400">
+                <div className="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800/80">
+                  <div className="text-xs font-mono font-black text-emerald-700 dark:text-emerald-400">
                     {st.amount}
                   </div>
-                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 mt-1 inline-block">
+                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 mt-1 inline-block">
                     {st.badge}
                   </span>
                 </div>
@@ -1013,9 +1013,9 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
         </div>
 
         {/* DETALLE EXPANDIDO DE LA ESTACIÓN SELECCIONADA */}
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-2.5">
+        <div className="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-emerald-400 font-extrabold font-mono text-sm">
+            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-extrabold font-mono text-sm">
               <CheckCircle2 className="w-4 h-4" />
               <span>Detalle Técnico y Jurídico de la Estación #{activeStation}: {stations[activeStation - 1].title}</span>
             </div>
@@ -1030,7 +1030,7 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
               </button>
             )}
           </div>
-          <p className="text-slate-300 font-sans text-xs leading-relaxed">
+          <p className="text-slate-700 dark:text-slate-300 font-sans text-xs leading-relaxed">
             {stations[activeStation - 1].detail}
           </p>
         </div>
@@ -1041,20 +1041,20 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
       {/* ====================================================================
           PANEL 3: CUADRO COMPARATIVO POR MODALIDAD
       ==================================================================== */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
           <div className="flex items-center gap-2">
-            <Scale className="w-5 h-5 text-amber-400" />
+            <Scale className="w-5 h-5 text-amber-700 dark:text-amber-400" />
             <div>
-              <h3 className="text-sm font-extrabold text-white">
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                 Liquidación Discriminada del IGF por Modalidad de Juego
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400">
                 Premios brutos, retención 16% y desembolso efectivo con los datos reales en taquilla
               </p>
             </div>
           </div>
-          <span className="text-xs font-mono text-emerald-400 font-bold bg-emerald-950/60 px-2.5 py-1 rounded border border-emerald-500/40">
+          <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-100 dark:bg-emerald-950/60 px-2.5 py-1 rounded border border-emerald-300 dark:border-emerald-500/40">
             Venta Activa: Bs. {formatBs(totalSales, 2)}
           </span>
         </div>
@@ -1062,93 +1062,93 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs font-mono">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/80 text-slate-400 uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950/80 text-slate-600 dark:text-slate-400 uppercase tracking-wider text-[11px]">
                 <th className="py-3 px-4 font-bold">Concepto de Liquidación</th>
                 <th className="py-3 px-4 font-bold">Triples Tradicionales</th>
                 <th className="py-3 px-4 font-bold">Sorteos Animalitos</th>
                 <th className="py-3 px-4 font-bold text-right">Consolidado Total Red</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/70">
               <tr>
-                <td className="py-2.5 px-4 text-slate-200 font-sans font-semibold">
+                <td className="py-2.5 px-4 text-slate-800 dark:text-slate-200 font-sans font-semibold">
                   1. Venta Facial Captada (100%)
                 </td>
-                <td className="py-2.5 px-4 text-slate-300 font-bold">
+                <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-bold">
                   Bs. {formatBs(triplesItems.reduce((a, b) => a + b.sales, 0), 2)}
                 </td>
-                <td className="py-2.5 px-4 text-slate-300 font-bold">
+                <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-bold">
                   Bs. {formatBs(animalitosItems.reduce((a, b) => a + b.sales, 0), 2)}
                 </td>
-                <td className="py-2.5 px-4 text-right text-white font-extrabold">
+                <td className="py-2.5 px-4 text-right text-slate-900 dark:text-white font-extrabold">
                   Bs. {formatBs(totalSales, 2)}
                 </td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 text-slate-200 font-sans font-semibold">
+                <td className="py-2.5 px-4 text-slate-800 dark:text-slate-200 font-sans font-semibold">
                   2. Premio Bruto Teórico / Generado
                 </td>
-                <td className="py-2.5 px-4 text-blue-400 font-bold">
+                <td className="py-2.5 px-4 text-blue-700 dark:text-blue-400 font-bold">
                   Bs. {formatBs(triplesGrossPrize, 2)}
                 </td>
-                <td className="py-2.5 px-4 text-blue-400 font-bold">
+                <td className="py-2.5 px-4 text-blue-700 dark:text-blue-400 font-bold">
                   Bs. {formatBs(animalitosGrossPrize, 2)}
                 </td>
-                <td className="py-2.5 px-4 text-right text-blue-300 font-extrabold">
+                <td className="py-2.5 px-4 text-right text-blue-700 dark:text-blue-300 font-extrabold">
                   Bs. {formatBs(totalGrossPrize, 2)}
                 </td>
               </tr>
-              <tr className="bg-red-950/15">
-                <td className="py-2.5 px-4 text-red-300 font-sans font-semibold">
+              <tr className="bg-rose-50/70 dark:bg-red-950/15">
+                <td className="py-2.5 px-4 text-red-700 dark:text-red-300 font-sans font-semibold">
                   3. (-) Retención 16% IGF (Art. 65 LISLR)
                 </td>
-                <td className="py-2.5 px-4 text-red-400 font-extrabold">
+                <td className="py-2.5 px-4 text-red-700 dark:text-red-400 font-extrabold">
                   -Bs. {formatBs(triplesIgf16, 2)}
                 </td>
-                <td className="py-2.5 px-4 text-red-400 font-extrabold">
+                <td className="py-2.5 px-4 text-red-700 dark:text-red-400 font-extrabold">
                   -Bs. {formatBs(animalitosIgf16, 2)}
                 </td>
-                <td className="py-2.5 px-4 text-right text-red-400 font-black">
+                <td className="py-2.5 px-4 text-right text-red-700 dark:text-red-400 font-black">
                   -Bs. {formatBs(totalIgf16, 2)}
                 </td>
               </tr>
-              <tr className="bg-emerald-950/20">
-                <td className="py-3 px-4 text-emerald-300 font-sans font-extrabold">
+              <tr className="bg-emerald-50/70 dark:bg-emerald-950/20">
+                <td className="py-3 px-4 text-emerald-700 dark:text-emerald-300 font-sans font-extrabold">
                   4. (=) Efectivo Entregado en Taquilla (84%)
                 </td>
-                <td className="py-3 px-4 text-emerald-400 font-extrabold">
+                <td className="py-3 px-4 text-emerald-700 dark:text-emerald-400 font-extrabold">
                   Bs. {formatBs(triplesNetPaid, 2)}
                 </td>
-                <td className="py-3 px-4 text-emerald-400 font-extrabold">
+                <td className="py-3 px-4 text-emerald-700 dark:text-emerald-400 font-extrabold">
                   Bs. {formatBs(animalitosNetPaid, 2)}
                 </td>
-                <td className="py-3 px-4 text-right text-emerald-300 font-black text-sm">
+                <td className="py-3 px-4 text-right text-emerald-700 dark:text-emerald-300 font-black text-sm">
                   +Bs. {formatBs(totalNetPaidToWinner, 2)}
                 </td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 text-slate-300 font-sans">
+                <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-sans">
                   Sujeto Pasivo Retenido
                 </td>
-                <td className="py-2.5 px-4 text-slate-400 font-sans">Apostador Ganador</td>
-                <td className="py-2.5 px-4 text-slate-400 font-sans">Apostador Ganador</td>
-                <td className="py-2.5 px-4 text-right text-slate-300 font-sans">Beneficiarios del Premio</td>
+                <td className="py-2.5 px-4 text-slate-600 dark:text-slate-400 font-sans">Apostador Ganador</td>
+                <td className="py-2.5 px-4 text-slate-600 dark:text-slate-400 font-sans">Apostador Ganador</td>
+                <td className="py-2.5 px-4 text-right text-slate-700 dark:text-slate-300 font-sans">Beneficiarios del Premio</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 text-slate-300 font-sans">
+                <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-sans">
                   Agente de Retención Legal
                 </td>
-                <td className="py-2.5 px-4 text-amber-300 font-sans">Operadora (J-98765432-1)</td>
-                <td className="py-2.5 px-4 text-amber-300 font-sans">Operadora (J-98765432-1)</td>
-                <td className="py-2.5 px-4 text-right text-amber-300 font-sans">Lotería Oficial C.A.</td>
+                <td className="py-2.5 px-4 text-amber-700 dark:text-amber-300 font-sans">Operadora (J-98765432-1)</td>
+                <td className="py-2.5 px-4 text-amber-700 dark:text-amber-300 font-sans">Operadora (J-98765432-1)</td>
+                <td className="py-2.5 px-4 text-right text-amber-700 dark:text-amber-300 font-sans">Lotería Oficial C.A.</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 text-slate-300 font-sans">
+                <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-sans">
                   Estatus de Taquilla / Agenciero
                 </td>
-                <td className="py-2.5 px-4 text-emerald-400 font-bold font-sans">Exonerada de Retener</td>
-                <td className="py-2.5 px-4 text-emerald-400 font-bold font-sans">Exonerada de Retener</td>
-                <td className="py-2.5 px-4 text-right text-emerald-400 font-bold font-sans">Blindaje Fiscal 100%</td>
+                <td className="py-2.5 px-4 text-emerald-700 dark:text-emerald-400 font-bold font-sans">Exonerada de Retener</td>
+                <td className="py-2.5 px-4 text-emerald-700 dark:text-emerald-400 font-bold font-sans">Exonerada de Retener</td>
+                <td className="py-2.5 px-4 text-right text-emerald-700 dark:text-emerald-400 font-bold font-sans">Blindaje Fiscal 100%</td>
               </tr>
             </tbody>
           </table>
@@ -1162,43 +1162,43 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
       ==================================================================== */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* BLINDAJE NIVEL 1: TAQUILLA */}
-        <div className="p-4 rounded-2xl bg-slate-900 border border-blue-500/30 shadow-xl space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400">
-            <Store className="w-4 h-4 text-blue-400" />
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-blue-300 dark:border-blue-500/30 shadow-xl space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+            <Store className="w-4 h-4 text-blue-700 dark:text-blue-400" />
             Nivel 1: Taquilla / Agenciero
           </div>
-          <div className="text-xs font-extrabold text-white">
+          <div className="text-xs font-extrabold text-slate-900 dark:text-white">
             Exoneración Total de Agente de Retención
           </div>
-          <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
+          <p className="text-[11px] text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
             Según el <strong>Art. 65 de la LISLR</strong> y el <strong>Art. 9.2 del Decreto 1.808</strong>, el agente de retención exclusivo es la persona jurídica pagadora/emisora de los juegos de lotería. La taquilla es un mero mandatario de pago. Al entregar el 84% en taquilla, queda blindada ante cualquier acusación de apropiación indebida (Art. 118 COT).
           </p>
         </div>
 
         {/* BLINDAJE NIVEL 2: COMERCIALIZADORA */}
-        <div className="p-4 rounded-2xl bg-slate-900 border border-amber-500/30 shadow-xl space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
-            <Layers className="w-4 h-4 text-amber-400" />
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-500/30 shadow-xl space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+            <Layers className="w-4 h-4 text-amber-700 dark:text-amber-400" />
             Nivel 2: Comercializadora
           </div>
-          <div className="text-xs font-extrabold text-white">
+          <div className="text-xs font-extrabold text-slate-900 dark:text-white">
             Fondos por Cuenta de Terceros
           </div>
-          <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
+          <p className="text-[11px] text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
             Bajo los <strong>Arts. 32 y 33 de la Providencia SNAT/2026/00093</strong>, el 16% retenido nunca ingresa a la cuenta de resultados de la Comercializadora como ingreso propio. Circula en custodia telemática cerrada y es conciliado diariamente en el cuadre telemático de CDAPUESTAS hacia la cuenta de la Operadora.
           </p>
         </div>
 
         {/* BLINDAJE NIVEL 3: OPERADORA */}
-        <div className="p-4 rounded-2xl bg-slate-900 border border-emerald-500/30 shadow-xl space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
-            <Landmark className="w-4 h-4 text-emerald-400" />
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-500/30 shadow-xl space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <Landmark className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             Nivel 3: Operadora de Lotería
           </div>
-          <div className="text-xs font-extrabold text-white">
+          <div className="text-xs font-extrabold text-slate-900 dark:text-white">
             Enteramiento Centralizado al SENIAT
           </div>
-          <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
+          <p className="text-[11px] text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
             La Operadora (con Licencia IOBPAS LOT-OF-019) genera el archivo XML masivo bajo el <strong>Concepto 077</strong>, lo carga en el Portal Fiscal del SENIAT dentro del plazo legal y liquida la <strong>Planilla 99029</strong>, emitiendo los certificados ARC para toda la red de terminales CDAPUESTAS.
           </p>
         </div>
@@ -1209,15 +1209,15 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
       {/* ====================================================================
           PANEL 5: VISOR Y DESCARGA XML SENIAT PLANILLA 99029 EN CALIENTE
       ==================================================================== */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3.5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-3.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
           <div className="flex items-center gap-2">
-            <FileCode2 className="w-5 h-5 text-emerald-400" />
+            <FileCode2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
             <div>
-              <h3 className="text-sm font-extrabold text-white">
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                 Generador de Archivo XML Oficial SENIAT (Decreto 1.808 - Concepto 077)
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400">
                 Estructura canónica exigida para la declaración masiva de retenciones del 16% en la Planilla 99029
               </p>
             </div>
@@ -1227,9 +1227,9 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
             <button
               type="button"
               onClick={handleCopyXml}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 transition-all font-mono border border-slate-700"
+              className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 transition-all font-mono border border-slate-300 dark:border-slate-700"
             >
-              <Copy className="w-3.5 h-3.5 text-blue-400" />
+              <Copy className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
               {copiedXml ? "¡Copiado al Portapapeles!" : "Copiar XML"}
             </button>
             <button
@@ -1244,17 +1244,17 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
         </div>
 
         {/* VISUALIZADOR DE CÓDIGO XML */}
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 overflow-x-auto max-h-[260px] overflow-y-auto">
-          <pre className="text-xs font-mono text-emerald-300 leading-relaxed whitespace-pre select-all">
+        <div className="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-x-auto max-h-[260px] overflow-y-auto">
+          <pre className="text-xs font-mono text-emerald-700 dark:text-emerald-300 leading-relaxed whitespace-pre select-all">
             {xmlContent}
           </pre>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 text-[11px] font-mono text-slate-400">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 text-[11px] font-mono text-slate-600 dark:text-slate-400">
           <span>
             Archivo validado: Formato UTF-8 • Nodo Raíz &lt;RelacionRetencionesISLR&gt; • {items.length} {items.length === 1 ? "Detalle" : "Detalles"}
           </span>
-          <span className="text-emerald-400 font-bold">
+          <span className="text-emerald-700 dark:text-emerald-400 font-bold">
             Total Retención a Declarar: Bs. {formatBs(totalIgf16, 2)}
           </span>
         </div>
@@ -1269,25 +1269,25 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
       ==================================================================== */}
       {showArcModal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="flex items-center justify-between px-5 py-3.5 bg-slate-950 border-b border-slate-800">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="flex items-center justify-between px-5 py-3.5 bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <Receipt className="w-4 h-4 text-amber-400" />
-                <span className="text-xs font-bold text-white uppercase font-mono">
+                <Receipt className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+                <span className="text-xs font-bold text-slate-900 dark:text-white uppercase font-mono">
                   Comprobante ARC • Ticket 80 mm
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowArcModal(false)}
-                className="px-3 py-1 rounded-lg bg-red-600/20 hover:bg-red-600 border border-red-500/50 hover:border-red-500 text-red-300 hover:text-white text-xs font-bold font-mono transition-all flex items-center gap-1.5"
+                className="px-3 py-1 rounded-lg bg-rose-100/80 dark:bg-red-600/20 hover:bg-red-600 border border-rose-300 dark:border-red-500/50 hover:border-red-500 text-red-700 dark:text-red-300 hover:text-slate-900 dark:hover:text-white text-xs font-bold font-mono transition-all flex items-center gap-1.5"
               >
                 <X className="w-4 h-4" />
                 SALIR
               </button>
             </div>
 
-            <div className="p-4 overflow-y-auto flex-1 flex flex-col items-center bg-slate-950/70">
+            <div className="p-4 overflow-y-auto flex-1 flex flex-col items-center bg-slate-100 dark:bg-slate-950/70">
               {/* SELECTOR DE MODALIDAD PARA EL TICKET */}
               <div className="flex items-center gap-2 mb-3 w-full max-w-[320px]">
                 <button
@@ -1295,8 +1295,8 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
                   onClick={() => setSelectedModalityPreview("triples")}
                   className={`flex-1 py-1 text-xs font-mono rounded font-bold border ${
                     selectedModalityPreview === "triples"
-                      ? "bg-amber-500/20 border-amber-500 text-amber-300"
-                      : "bg-slate-900 border-slate-800 text-slate-400"
+                      ? "bg-amber-100/80 dark:bg-amber-500/20 border-amber-500 text-amber-700 dark:text-amber-300"
+                      : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400"
                   }`}
                 >
                   Triples (Bs. {formatBs(triplesIgf16, 0)})
@@ -1306,8 +1306,8 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
                   onClick={() => setSelectedModalityPreview("animalitos")}
                   className={`flex-1 py-1 text-xs font-mono rounded font-bold border ${
                     selectedModalityPreview === "animalitos"
-                      ? "bg-emerald-500/20 border-emerald-500 text-emerald-300"
-                      : "bg-slate-900 border-slate-800 text-slate-400"
+                      ? "bg-emerald-100/80 dark:bg-emerald-500/20 border-emerald-500 text-emerald-700 dark:text-emerald-300"
+                      : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400"
                   }`}
                 >
                   Animalitos (Bs. {formatBs(animalitosIgf16, 0)})
@@ -1418,13 +1418,13 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
               </div>
             </div>
 
-            <div className="px-5 py-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between">
+            <div className="px-5 py-3 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => setShowArcModal(false)}
-                className="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs flex items-center gap-1.5 font-mono border border-slate-700"
+                className="px-3.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 font-mono border border-slate-300 dark:border-slate-700"
               >
-                <X className="w-3.5 h-3.5 text-red-400" />
+                <X className="w-3.5 h-3.5 text-red-700 dark:text-red-400" />
                 CERRAR / SALIR
               </button>
               <button

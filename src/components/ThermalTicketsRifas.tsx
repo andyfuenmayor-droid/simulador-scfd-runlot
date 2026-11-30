@@ -100,11 +100,11 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
               <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-100 dark:bg-red-500/20 border border-red-300 dark:border-red-500/40 text-red-700 dark:text-red-400 text-xs font-bold font-mono">
                 1
               </span>
-              <h4 className="text-sm font-bold text-white tracking-wide uppercase font-mono">
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white tracking-wide uppercase font-mono">
                 Modelo 1: Ticket Actual Rígido (CONALOT 2025-001)
               </h4>
             </div>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-950/80 border border-rose-800 text-rose-300 font-mono">
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-mono">
               Art. 27 Prohibición
             </span>
           </div>
@@ -325,11 +325,11 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
               <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-500/20 border border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-400 text-xs font-bold font-mono">
                 2
               </span>
-              <h4 className="text-sm font-bold text-white tracking-wide uppercase font-mono">
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white tracking-wide uppercase font-mono">
                 Modelo 2: Boleto Propuesto con Reforma SCFD
               </h4>
             </div>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-800 text-emerald-300 font-mono">
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-mono">
               Arts. 32-33 SENIAT
             </span>
           </div>
@@ -608,7 +608,7 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
 
               {/* QR y Firma Criptográfica SCFD */}
               <div className="flex items-center justify-between pt-1 border-t border-dashed !border-slate-400">
-                <div className="w-14 h-14 bg-slate-900 rounded p-1 flex items-center justify-center text-white shrink-0">
+                <div className="w-14 h-14 bg-white dark:bg-slate-900 rounded p-1 flex items-center justify-center text-slate-900 dark:text-white shrink-0">
                   <QrCode className="w-12 h-12" />
                 </div>
                 <div className="ml-2 flex-1 text-[8.5px] !text-slate-600 font-mono leading-tight">
@@ -653,7 +653,7 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
         <button
           type="button"
           onClick={handleCopyHash}
-          className="text-xs font-mono text-slate-400 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <Copy className="w-3.5 h-3.5" />
           <span>

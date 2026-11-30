@@ -65,7 +65,7 @@ export const ThermalTickets: React.FC<ThermalTicketsProps> = ({
           <button
             type="button"
             onClick={() => setExpandAllAnimalitos(!expandAllAnimalitos)}
-            className="text-xs font-mono px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-blue-400 hover:text-blue-300 transition-colors"
+            className="text-xs font-mono px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-blue-700 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
           >
             {expandAllAnimalitos
               ? "Compactar Rollo Térmico (Vista Ejecutiva)"

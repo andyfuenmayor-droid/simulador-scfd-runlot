@@ -450,7 +450,7 @@ export const Module5TransactionalHub: React.FC<
               {/* FLECHA 1 (Col 4) */}
               <div className="lg:col-span-1 flex flex-col items-center justify-center py-2 lg:py-0 text-indigo-500">
                 <div className="hidden lg:flex flex-col items-center gap-2">
-                  <span className="text-[9px] font-mono font-bold uppercase text-slate-400 rotate-90 my-2">mTLS 1.3</span>
+                  <span className="text-[9px] font-mono font-bold uppercase text-slate-600 dark:text-slate-400 rotate-90 my-2">mTLS 1.3</span>
                   <ArrowRight className="w-6 h-6 animate-pulse" />
                 </div>
                 <div className="lg:hidden flex items-center gap-2 my-1">
@@ -502,7 +502,7 @@ export const Module5TransactionalHub: React.FC<
               {/* FLECHA 2 (Col 8) */}
               <div className="lg:col-span-1 flex flex-col items-center justify-center py-2 lg:py-0 text-emerald-500">
                 <div className="hidden lg:flex flex-col items-center gap-2">
-                  <span className="text-[9px] font-mono font-bold uppercase text-slate-400 rotate-90 my-2">Enrutamiento</span>
+                  <span className="text-[9px] font-mono font-bold uppercase text-slate-600 dark:text-slate-400 rotate-90 my-2">Enrutamiento</span>
                   <ArrowRight className="w-6 h-6 animate-pulse" />
                 </div>
                 <div className="lg:hidden flex items-center gap-2 my-1">
@@ -944,7 +944,7 @@ export const Module5TransactionalHub: React.FC<
               </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-emerald-400 overflow-x-auto">
+            <div className="p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-emerald-700 dark:text-emerald-400 overflow-x-auto">
               <pre className="leading-relaxed">
                 {JSON.stringify(activeTx.rawPayload, null, 2)}
               </pre>

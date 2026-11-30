@@ -149,27 +149,27 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
   ];
 
   return (
-    <div className="bg-slate-900 border-2 border-amber-500/40 rounded-2xl shadow-2xl overflow-hidden transition-all">
+    <div className="bg-white dark:bg-slate-900 border-2 border-amber-300 dark:border-amber-500/40 rounded-2xl shadow-2xl overflow-hidden transition-all">
       {/* BARRA DE ENCABEZADO COLAPSABLE */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex flex-col md:flex-row md:items-center justify-between gap-3 px-5 py-4 bg-slate-950 hover:bg-slate-950/80 transition-all text-left border-b border-slate-800"
+        className="w-full flex flex-col md:flex-row md:items-center justify-between gap-3 px-5 py-4 bg-slate-100 dark:bg-slate-950 hover:bg-slate-950/80 transition-all text-left border-b border-slate-200 dark:border-slate-800"
       >
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300">
+          <div className="p-2.5 rounded-xl bg-amber-100/80 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-300">
             <Sliders className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-extrabold text-white flex items-center gap-1.5">
+              <span className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
                 Configuración Dinámica: Escalas de Comisión por Volumen y Participación Net Win
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold uppercase">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-100/80 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-300 font-bold uppercase">
                 En Vivo
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
               Simulador paramétrico de acuerdos comerciales y tramos de rentabilidad para la red CDAPUESTAS
             </p>
           </div>
@@ -177,18 +177,18 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
 
         <div className="flex items-center gap-2.5 self-end md:self-center">
           <div className="hidden sm:flex items-center gap-2 font-mono text-[11px]">
-            <span className="px-2.5 py-1 rounded-lg bg-blue-950/70 border border-blue-500/40 text-blue-300 font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-950/70 border border-blue-300 dark:border-blue-500/40 text-blue-700 dark:text-blue-300 font-bold">
               Taquilla: {taquillaPct}%
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-500/40 text-amber-300 font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/70 border border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-300 font-bold">
               Spread: {spreadPct}%
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 border border-emerald-300 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-bold">
               Reparto: {comercializadoraSharePct}% / {operadoraSharePct}%
             </span>
           </div>
 
-          <div className="p-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
+          <div className="p-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
             {isOpen ? (
               <ChevronUp className="w-5 h-5" />
             ) : (
@@ -204,16 +204,16 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* SUB-ÁREA A: COMISIONES POR ESCALA (TIERS POR VOLUMEN) */}
             <div className="lg:col-span-7 space-y-3.5">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
                 <div className="flex items-center gap-2">
-                  <Store className="w-4 h-4 text-blue-400" />
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                  <Store className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
                     A. Escalas de Comisión por Volumen Facial (Tiers)
                   </h4>
                 </div>
-                <span className="text-[10.5px] font-mono text-slate-400">
+                <span className="text-[10.5px] font-mono text-slate-600 dark:text-slate-400">
                   Venta actual:{" "}
-                  <strong className="text-emerald-400 font-bold">
+                  <strong className="text-emerald-700 dark:text-emerald-400 font-bold">
                     Bs. {formatBs(grossSales, 2)}
                   </strong>
                 </span>
@@ -226,42 +226,42 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
                   onClick={() => handleTierClick("tramo1")}
                   className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
                     selectedTier === "tramo1"
-                      ? "bg-blue-950/40 border-blue-500 shadow-lg shadow-blue-950/50 ring-1 ring-blue-500/50"
-                      : "bg-slate-950/60 border-slate-800 hover:border-slate-700 opacity-80 hover:opacity-100"
+                      ? "bg-blue-50 dark:bg-blue-950/40 border-blue-500 shadow-lg shadow-blue-950/50 ring-1 ring-blue-500/50"
+                      : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-slate-400">
+                      <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-slate-600 dark:text-slate-400">
                         {COMMISSION_TIERS.tramo1.label}
                       </span>
                       {autoTierId === "tramo1" && (
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">
+                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/40 font-bold">
                           Rango Activo
                         </span>
                       )}
                     </div>
-                    <div className="text-xs font-extrabold text-white">
+                    <div className="text-xs font-extrabold text-slate-900 dark:text-white">
                       Hasta Bs. 500k
                     </div>
-                    <div className="text-[11px] text-slate-400 font-mono mt-1 space-y-0.5">
+                    <div className="text-[11px] text-slate-600 dark:text-slate-400 font-mono mt-1 space-y-0.5">
                       <div>
                         Taquilla:{" "}
-                        <strong className="text-blue-400">
+                        <strong className="text-blue-700 dark:text-blue-400">
                           {COMMISSION_TIERS.tramo1.taquillaCommPct}%
                         </strong>
                       </div>
                       <div>
                         Spread Máster:{" "}
-                        <strong className="text-amber-400">
+                        <strong className="text-amber-700 dark:text-amber-400">
                           {COMMISSION_TIERS.tramo1.spreadMasterPct}%
                         </strong>
                       </div>
                     </div>
                   </div>
-                  <div className="mt-2 pt-1.5 border-t border-slate-800 text-[10px] font-mono text-slate-300 font-bold flex justify-between">
+                  <div className="mt-2 pt-1.5 border-t border-slate-200 dark:border-slate-800 text-[10px] font-mono text-slate-700 dark:text-slate-300 font-bold flex justify-between">
                     <span>Total Red:</span>
-                    <span className="text-emerald-400">26% Total</span>
+                    <span className="text-emerald-700 dark:text-emerald-400">26% Total</span>
                   </div>
                 </div>
 
@@ -270,40 +270,40 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
                   onClick={() => handleTierClick("tramo2")}
                   className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
                     selectedTier === "tramo2"
-                      ? "bg-amber-950/40 border-amber-500 shadow-lg shadow-amber-950/50 ring-1 ring-amber-500/50"
-                      : "bg-slate-950/60 border-slate-800 hover:border-slate-700 opacity-80 hover:opacity-100"
+                      ? "bg-amber-50 dark:bg-amber-950/40 border-amber-500 shadow-lg shadow-amber-950/50 ring-1 ring-amber-500/50"
+                      : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-amber-300">
+                      <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-amber-700 dark:text-amber-300">
                         {COMMISSION_TIERS.tramo2.label}
                       </span>
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-100/80 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40 font-bold">
                         Nivel CDAPUESTAS
                       </span>
                     </div>
-                    <div className="text-xs font-extrabold text-white">
+                    <div className="text-xs font-extrabold text-slate-900 dark:text-white">
                       Bs. 500k a 2.000k
                     </div>
-                    <div className="text-[11px] text-slate-400 font-mono mt-1 space-y-0.5">
+                    <div className="text-[11px] text-slate-600 dark:text-slate-400 font-mono mt-1 space-y-0.5">
                       <div>
                         Taquilla:{" "}
-                        <strong className="text-blue-400">
+                        <strong className="text-blue-700 dark:text-blue-400">
                           {COMMISSION_TIERS.tramo2.taquillaCommPct}%
                         </strong>
                       </div>
                       <div>
                         Spread Máster:{" "}
-                        <strong className="text-amber-400">
+                        <strong className="text-amber-700 dark:text-amber-400">
                           {COMMISSION_TIERS.tramo2.spreadMasterPct}%
                         </strong>
                       </div>
                     </div>
                   </div>
-                  <div className="mt-2 pt-1.5 border-t border-slate-800 text-[10px] font-mono text-slate-300 font-bold flex justify-between">
+                  <div className="mt-2 pt-1.5 border-t border-slate-200 dark:border-slate-800 text-[10px] font-mono text-slate-700 dark:text-slate-300 font-bold flex justify-between">
                     <span>Total Red:</span>
-                    <span className="text-emerald-400">30% Total</span>
+                    <span className="text-emerald-700 dark:text-emerald-400">30% Total</span>
                   </div>
                 </div>
 
@@ -312,40 +312,40 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
                   onClick={() => handleTierClick("tramo3")}
                   className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
                     selectedTier === "tramo3"
-                      ? "bg-purple-950/40 border-purple-500 shadow-lg shadow-purple-950/50 ring-1 ring-purple-500/50"
-                      : "bg-slate-950/60 border-slate-800 hover:border-slate-700 opacity-80 hover:opacity-100"
+                      ? "bg-purple-50 dark:bg-purple-950/40 border-purple-500 shadow-lg shadow-purple-950/50 ring-1 ring-purple-500/50"
+                      : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-purple-300">
+                      <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-purple-700 dark:text-purple-300">
                         {COMMISSION_TIERS.tramo3.label}
                       </span>
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 font-bold">
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-purple-100/80 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-300 dark:border-purple-500/40 font-bold">
                         Exclusivo
                       </span>
                     </div>
-                    <div className="text-xs font-extrabold text-white">
+                    <div className="text-xs font-extrabold text-slate-900 dark:text-white">
                       Más de Bs. 2.000k
                     </div>
-                    <div className="text-[11px] text-slate-400 font-mono mt-1 space-y-0.5">
+                    <div className="text-[11px] text-slate-600 dark:text-slate-400 font-mono mt-1 space-y-0.5">
                       <div>
                         Taquilla:{" "}
-                        <strong className="text-blue-400">
+                        <strong className="text-blue-700 dark:text-blue-400">
                           {COMMISSION_TIERS.tramo3.taquillaCommPct}%
                         </strong>
                       </div>
                       <div>
                         Spread Máster:{" "}
-                        <strong className="text-amber-400">
+                        <strong className="text-amber-700 dark:text-amber-400">
                           {COMMISSION_TIERS.tramo3.spreadMasterPct}%
                         </strong>
                       </div>
                     </div>
                   </div>
-                  <div className="mt-2 pt-1.5 border-t border-slate-800 text-[10px] font-mono text-slate-300 font-bold flex justify-between">
+                  <div className="mt-2 pt-1.5 border-t border-slate-200 dark:border-slate-800 text-[10px] font-mono text-slate-700 dark:text-slate-300 font-bold flex justify-between">
                     <span>Total Red:</span>
-                    <span className="text-emerald-400">34% Total</span>
+                    <span className="text-emerald-700 dark:text-emerald-400">34% Total</span>
                   </div>
                 </div>
 
@@ -354,51 +354,51 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
                   onClick={() => handleTierClick("tramo_master_34")}
                   className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
                     selectedTier === "tramo_master_34"
-                      ? "bg-emerald-950/40 border-emerald-500 shadow-lg shadow-emerald-950/50 ring-1 ring-emerald-500/50"
-                      : "bg-slate-950/60 border-slate-800 hover:border-slate-700 opacity-80 hover:opacity-100"
+                      ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 shadow-lg shadow-emerald-950/50 ring-1 ring-emerald-500/50"
+                      : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-emerald-300">
+                      <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-emerald-700 dark:text-emerald-300">
                         {COMMISSION_TIERS.tramo_master_34.label}
                       </span>
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/40 font-bold">
                         Ref. Imagen
                       </span>
                     </div>
-                    <div className="text-xs font-extrabold text-white">
+                    <div className="text-xs font-extrabold text-slate-900 dark:text-white">
                       Bs. 1.000k (34% Total)
                     </div>
-                    <div className="text-[11px] text-slate-400 font-mono mt-1 space-y-0.5">
+                    <div className="text-[11px] text-slate-600 dark:text-slate-400 font-mono mt-1 space-y-0.5">
                       <div>
                         Taquilla:{" "}
-                        <strong className="text-blue-400">
+                        <strong className="text-blue-700 dark:text-blue-400">
                           {COMMISSION_TIERS.tramo_master_34.taquillaCommPct}%
                         </strong>
                       </div>
                       <div>
                         Spread Máster:{" "}
-                        <strong className="text-amber-400 font-bold">
+                        <strong className="text-amber-700 dark:text-amber-400 font-bold">
                           {COMMISSION_TIERS.tramo_master_34.spreadMasterPct}%
                         </strong>
                       </div>
                     </div>
                   </div>
-                  <div className="mt-2 pt-1.5 border-t border-slate-800 text-[10px] font-mono text-slate-300 font-bold flex justify-between">
+                  <div className="mt-2 pt-1.5 border-t border-slate-200 dark:border-slate-800 text-[10px] font-mono text-slate-700 dark:text-slate-300 font-bold flex justify-between">
                     <span>Resultado Triples:</span>
-                    <span className="text-emerald-400 font-bold">+Bs. 210.250</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-bold">+Bs. 210.250</span>
                   </div>
                 </div>
               </div>
 
               {/* DETALLE DEL TRAMO ACTIVO */}
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono flex flex-wrap items-center justify-between gap-2">
+              <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-mono flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span className="text-slate-300">
+                  <Award className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
+                  <span className="text-slate-700 dark:text-slate-300">
                     Tramo Seleccionado:{" "}
-                    <strong className="text-white">
+                    <strong className="text-slate-900 dark:text-white">
                       {selectedTier === "tramo1"
                         ? COMMISSION_TIERS.tramo1.name
                         : selectedTier === "tramo2"
@@ -410,9 +410,9 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-slate-400">
+                  <span className="text-slate-600 dark:text-slate-400">
                     Comisión Total de Red:{" "}
-                    <strong className="text-emerald-400 font-bold">
+                    <strong className="text-emerald-700 dark:text-emerald-400 font-bold">
                       {totalCommPct}%
                     </strong>
                   </span>
@@ -422,41 +422,41 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
 
             {/* SUB-ÁREA B: EDITOR DESLIZANTE DE PARTICIPACIÓN SOCIETARIA (NET WIN SHARES) */}
             <div className="lg:col-span-5 space-y-3.5">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
                 <div className="flex items-center gap-2">
-                  <Scale className="w-4 h-4 text-emerald-400" />
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                  <Scale className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
                     B. Reparto Societario Net Win / GGR
                   </h4>
                 </div>
-                <span className="text-[10.5px] font-mono text-amber-300 font-bold">
+                <span className="text-[10.5px] font-mono text-amber-700 dark:text-amber-300 font-bold">
                   Suma: 100%
                 </span>
               </div>
 
               {/* VISUALIZADOR DE BARRAS DE REPARTO */}
-              <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+              <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <div className="flex items-center gap-1.5">
-                    <Building2 className="w-4 h-4 text-amber-400" />
-                    <span className="text-slate-300 font-bold">
+                    <Building2 className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+                    <span className="text-slate-700 dark:text-slate-300 font-bold">
                       Comercializadora:
                     </span>
-                    <span className="text-amber-400 font-extrabold text-sm">
+                    <span className="text-amber-700 dark:text-amber-400 font-extrabold text-sm">
                       {comercializadoraSharePct}%
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Landmark className="w-4 h-4 text-emerald-400" />
-                    <span className="text-slate-300 font-bold">Operadora:</span>
-                    <span className="text-emerald-400 font-extrabold text-sm">
+                    <Landmark className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                    <span className="text-slate-700 dark:text-slate-300 font-bold">Operadora:</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-extrabold text-sm">
                       {operadoraSharePct}%
                     </span>
                   </div>
                 </div>
 
                 {/* BARRA BICOLOR DE REPARTO */}
-                <div className="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex shadow-inner">
+                <div className="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex shadow-inner">
                   <div
                     style={{ width: `${comercializadoraSharePct}%` }}
                     className="h-full bg-gradient-to-r from-amber-600 to-amber-400 transition-all duration-200"
@@ -471,9 +471,9 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
 
                 {/* SLIDER INTERACTIVO */}
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-600 dark:text-slate-400">
                     <span>30% Máster</span>
-                    <span className="text-slate-300 font-bold">
+                    <span className="text-slate-700 dark:text-slate-300 font-bold">
                       Deslizar para ajustar proporción
                     </span>
                     <span>70% Máster</span>
@@ -485,13 +485,13 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
                     step={1}
                     value={comercializadoraSharePct}
                     onChange={handleSliderChange}
-                    className="w-full accent-amber-500 cursor-pointer h-2 bg-slate-800 rounded-lg appearance-none"
+                    className="w-full accent-amber-500 cursor-pointer h-2 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none"
                   />
                 </div>
 
                 {/* PRESETS RÁPIDOS */}
-                <div className="pt-2 border-t border-slate-800/80">
-                  <div className="text-[10px] font-mono text-slate-400 uppercase font-bold mb-1.5">
+                <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80">
+                  <div className="text-[10px] font-mono text-slate-600 dark:text-slate-400 uppercase font-bold mb-1.5">
                     Acuerdos Comerciales Frecuentes:
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -504,8 +504,8 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
                           onClick={() => onUpdateShares(p.comer)}
                           className={`text-[10px] font-mono px-2 py-1 rounded border transition-all ${
                             isSelected
-                              ? "bg-amber-500/25 border-amber-500 text-amber-300 font-bold"
-                              : "bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                              ? "bg-amber-100/80 dark:bg-amber-500/25 border-amber-500 text-amber-700 dark:text-amber-300 font-bold"
+                              : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700"
                           }`}
                         >
                           {p.label}
@@ -519,39 +519,39 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
           </div>
 
           {/* IMPACTO EN VIVO: TARJETA RESUMEN DE RESULTADOS COMPARATIVOS */}
-          <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-            <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-              <span className="text-[10px] font-sans font-bold uppercase text-slate-400">
+          <div className="p-4 rounded-xl bg-slate-100 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+            <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span className="text-[10px] font-sans font-bold uppercase text-slate-600 dark:text-slate-400">
                 Pote Net Win / GGR a Repartir
               </span>
-              <div className="text-base font-extrabold text-white mt-0.5">
+              <div className="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
                 Bs. {formatBs(netWinAmount, 2)}
               </div>
-              <div className="text-[10px] font-sans text-slate-400 mt-0.5">
+              <div className="text-[10px] font-sans text-slate-600 dark:text-slate-400 mt-0.5">
                 Base calculada tras premios y comisiones
               </div>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-900 border border-amber-800/40">
-              <span className="text-[10px] font-sans font-bold uppercase text-amber-400">
+            <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/40">
+              <span className="text-[10px] font-sans font-bold uppercase text-amber-700 dark:text-amber-400">
                 Resultado Neto Comercializadora ({comercializadoraSharePct}% NW)
               </span>
-              <div className="text-base font-extrabold text-amber-300 mt-0.5">
+              <div className="text-base font-extrabold text-amber-700 dark:text-amber-300 mt-0.5">
                 +Bs. {formatBs(comercializadoraTotalResult, 2)}
               </div>
-              <div className="text-[10px] font-sans text-slate-300 mt-0.5">
+              <div className="text-[10px] font-sans text-slate-700 dark:text-slate-300 mt-0.5">
                 Comisión Final Bs. {formatBs(comercializadoraFinalCommTotal, 2)} + NW Bs. {formatBs(comercializadoraNetWinShareAmount, 2)}
               </div>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-900 border border-emerald-800/40">
-              <span className="text-[10px] font-sans font-bold uppercase text-emerald-400">
+            <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/40">
+              <span className="text-[10px] font-sans font-bold uppercase text-emerald-700 dark:text-emerald-400">
                 Superávit Operadora ({operadoraSharePct}% NW)
               </span>
-              <div className="text-base font-extrabold text-emerald-300 mt-0.5">
+              <div className="text-base font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">
                 +Bs. {formatBs(operadoraSurplusReforma, 2)}
               </div>
-              <div className="text-[10px] font-sans text-slate-300 mt-0.5">
+              <div className="text-[10px] font-sans text-slate-700 dark:text-slate-300 mt-0.5">
                 Superávit neto sostenible tras impuestos de juego
               </div>
             </div>

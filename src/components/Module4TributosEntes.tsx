@@ -710,25 +710,25 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
       {/* ====================================================================
           CABECERA EJECUTIVA DEL MÓDULO 4
       ==================================================================== */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-blue-600/10 via-emerald-600/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-300 dark:border-blue-500/20">
                 MÓDULO 4
               </span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 flex items-center gap-1 font-bold">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/20 flex items-center gap-1 font-bold">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                 Alimentado con Datos de la Taquilla POS
               </span>
             </div>
-            <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
-              <Building2 className="w-7 h-7 text-blue-400" />
+            <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+              <Building2 className="w-7 h-7 text-blue-700 dark:text-blue-400" />
               Tributos en 4 Subniveles & Simulador Multi-Actor
             </h1>
-            <p className="text-sm text-slate-400 mt-1 max-w-3xl">
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-3xl">
               Auditoría fiscal en tiempo real calculada con los tickets de la
               taquilla (Alcaldías, IOBPAS, SENIAT, CONALOT) y proyecciones
               escalables multi-red con exportación directa a Google Sheets.
@@ -739,22 +739,22 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
         {/* ====================================================================
             BARRA DE FILTRO Y SINCRONIZACIÓN DE TICKETS DE TAQUILLA
         ==================================================================== */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950/80 p-3 rounded-xl border border-slate-800 mt-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-100 dark:bg-slate-950/80 p-3 rounded-xl border border-slate-200 dark:border-slate-800 mt-5">
           <div className="flex items-center gap-2">
-            <Store className="w-4 h-4 text-blue-400" />
-            <span className="text-xs font-bold text-white">
+            <Store className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+            <span className="text-xs font-bold text-slate-900 dark:text-white">
               Venta en Taquilla:
             </span>
-            <span className="text-sm font-extrabold font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+            <span className="text-sm font-extrabold font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-300 dark:border-emerald-500/20">
               Bs. {formatBs(totalSales, 2)}
             </span>
             {hasRealTickets ? (
-              <span className="text-[11px] font-mono text-emerald-300 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-600/30">
+              <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-600/30">
                 {sourceTickets.length} ticket(s) en memoria de taquilla
               </span>
             ) : (
-              <span className="text-[11px] font-mono text-amber-300 bg-amber-950/50 px-2 py-0.5 rounded border border-amber-600/30 flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-[11px] font-mono text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 px-2 py-0.5 rounded border border-amber-600/30 flex items-center gap-1">
+                <AlertCircle className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                 Taquilla en Blanco: Sin jugadas cargadas en POS (Bs. 0,00)
               </span>
             )}
@@ -766,7 +766,7 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
                 selectedTicketFilter === "ALL"
                   ? "bg-blue-600 text-white shadow"
-                  : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                  : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800"
               }`}
             >
               Todos ({sourceTickets.length})
@@ -776,7 +776,7 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
                 selectedTicketFilter === "MOD_TRIPLES"
                   ? "bg-blue-600 text-white shadow"
-                  : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                  : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800"
               }`}
             >
               Solo Triples
@@ -786,7 +786,7 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
                 selectedTicketFilter === "MOD_ANIMALITOS"
                   ? "bg-blue-600 text-white shadow"
-                  : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                  : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800"
               }`}
             >
               Solo Animalitos
@@ -794,7 +794,7 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             {onGoToPOS && (
               <button
                 onClick={onGoToPOS}
-                className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600/30 transition-all flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100/80 dark:bg-emerald-600/20 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 hover:bg-emerald-600/30 transition-all flex items-center gap-1 cursor-pointer"
               >
                 <Store className="w-3 h-3" />
                 + Cargar en Taquilla
@@ -804,25 +804,25 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
         </div>
 
         {/* NAVEGACIÓN POR CARPETAS / SUBNIVELES */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 mt-5 pt-4 border-t border-slate-800">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
           <button
             type="button"
             onClick={() => setActiveSubTab("tablas_hub")}
             className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer col-span-2 sm:col-span-1 ${
               activeSubTab === "tablas_hub"
-                ? "bg-gradient-to-r from-blue-600/30 via-emerald-600/30 to-indigo-600/30 border-emerald-400 text-white shadow-md shadow-emerald-950/50 ring-1 ring-emerald-500/40"
-                : "bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                ? "bg-gradient-to-r from-blue-600/30 via-emerald-600/30 to-indigo-600/30 border-emerald-400 text-slate-900 dark:text-white shadow-md shadow-emerald-950/50 ring-1 ring-emerald-500/40"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700"
             }`}
           >
             <Table
               className={`w-4 h-4 shrink-0 ${
                 activeSubTab === "tablas_hub"
-                  ? "text-emerald-400"
+                  ? "text-emerald-700 dark:text-emerald-400"
                   : "text-slate-500"
               }`}
             />
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase text-emerald-400 font-bold flex items-center gap-1">
+              <div className="text-[10px] font-mono uppercase text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
                 <span>Tablas</span>
               </div>
               <div className="text-xs font-bold truncate">Tablas Maestras</div>
@@ -834,17 +834,17 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             onClick={() => setActiveSubTab("alcaldias")}
             className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
               activeSubTab === "alcaldias"
-                ? "bg-blue-600/20 border-blue-500 text-white shadow-md shadow-blue-950/50"
-                : "bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                ? "bg-blue-100/80 dark:bg-blue-600/20 border-blue-500 text-slate-900 dark:text-white shadow-md shadow-blue-950/50"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700"
             }`}
           >
             <Landmark
               className={`w-4 h-4 shrink-0 ${
-                activeSubTab === "alcaldias" ? "text-blue-400" : "text-slate-500"
+                activeSubTab === "alcaldias" ? "text-blue-700 dark:text-blue-400" : "text-slate-500"
               }`}
             />
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase text-blue-400 font-bold">
+              <div className="text-[10px] font-mono uppercase text-blue-700 dark:text-blue-400 font-bold">
                 Subnivel 1
               </div>
               <div className="text-xs font-bold truncate">1. Alcaldías (IAE)</div>
@@ -856,19 +856,19 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             onClick={() => setActiveSubTab("iobpas")}
             className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
               activeSubTab === "iobpas"
-                ? "bg-emerald-600/20 border-emerald-500 text-white shadow-md shadow-emerald-950/50"
-                : "bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                ? "bg-emerald-100/80 dark:bg-emerald-600/20 border-emerald-500 text-slate-900 dark:text-white shadow-md shadow-emerald-950/50"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700"
             }`}
           >
             <ShieldCheck
               className={`w-4 h-4 shrink-0 ${
                 activeSubTab === "iobpas"
-                  ? "text-emerald-400"
+                  ? "text-emerald-700 dark:text-emerald-400"
                   : "text-slate-500"
               }`}
             />
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase text-emerald-400 font-bold">
+              <div className="text-[10px] font-mono uppercase text-emerald-700 dark:text-emerald-400 font-bold">
                 Subnivel 2
               </div>
               <div className="text-xs font-bold truncate">2. IOBPAS (Canon)</div>
@@ -880,17 +880,17 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             onClick={() => setActiveSubTab("seniat")}
             className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
               activeSubTab === "seniat"
-                ? "bg-amber-600/20 border-amber-500 text-white shadow-md shadow-amber-950/50"
-                : "bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                ? "bg-amber-100/80 dark:bg-amber-600/20 border-amber-500 text-slate-900 dark:text-white shadow-md shadow-amber-950/50"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700"
             }`}
           >
             <Coins
               className={`w-4 h-4 shrink-0 ${
-                activeSubTab === "seniat" ? "text-amber-400" : "text-slate-500"
+                activeSubTab === "seniat" ? "text-amber-700 dark:text-amber-400" : "text-slate-500"
               }`}
             />
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase text-amber-400 font-bold">
+              <div className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-400 font-bold">
                 Subnivel 3
               </div>
               <div className="text-xs font-bold truncate">3. SENIAT (GGR+IGF)</div>
@@ -902,17 +902,17 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             onClick={() => setActiveSubTab("conalot")}
             className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
               activeSubTab === "conalot"
-                ? "bg-purple-600/20 border-purple-500 text-white shadow-md shadow-purple-950/50"
-                : "bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                ? "bg-purple-100/80 dark:bg-purple-600/20 border-purple-500 text-slate-900 dark:text-white shadow-md shadow-purple-950/50"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700"
             }`}
           >
             <Layers
               className={`w-4 h-4 shrink-0 ${
-                activeSubTab === "conalot" ? "text-purple-400" : "text-slate-500"
+                activeSubTab === "conalot" ? "text-purple-700 dark:text-purple-400" : "text-slate-500"
               }`}
             />
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase text-purple-400 font-bold">
+              <div className="text-[10px] font-mono uppercase text-purple-700 dark:text-purple-400 font-bold">
                 Subnivel 4
               </div>
               <div className="text-xs font-bold truncate">4. CONALOT & RUNLOT</div>
@@ -925,19 +925,19 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             onClick={() => setActiveSubTab("proyecciones")}
             className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
               activeSubTab === "proyecciones"
-                ? "bg-gradient-to-r from-blue-600/30 to-indigo-600/30 border-blue-400 text-white shadow-md shadow-blue-950/50"
-                : "bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                ? "bg-gradient-to-r from-blue-600/30 to-indigo-600/30 border-blue-400 text-slate-900 dark:text-white shadow-md shadow-blue-950/50"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700"
             }`}
           >
             <TrendingUp
               className={`w-4 h-4 shrink-0 ${
                 activeSubTab === "proyecciones"
-                  ? "text-cyan-400 animate-pulse"
+                  ? "text-cyan-700 dark:text-cyan-400 animate-pulse"
                   : "text-slate-500"
               }`}
             />
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase text-cyan-400 font-bold">
+              <div className="text-[10px] font-mono uppercase text-cyan-700 dark:text-cyan-400 font-bold">
                 Subcarpeta
               </div>
               <div className="text-xs font-bold truncate">Simulador Multi-Actor</div>
@@ -949,19 +949,19 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             onClick={() => setActiveSubTab("colision_rifas")}
             className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer col-span-2 sm:col-span-1 ${
               activeSubTab === "colision_rifas"
-                ? "bg-gradient-to-r from-rose-950/80 to-purple-950/80 border-rose-500 text-white shadow-md shadow-rose-950/50 ring-1 ring-rose-500/50"
-                : "bg-slate-950/60 border-slate-800 text-slate-400 hover:text-rose-300 hover:border-rose-900/60"
+                ? "bg-gradient-to-r from-rose-50 dark:from-rose-950/80 to-purple-50 dark:to-purple-950/80 border-rose-500 text-slate-900 dark:text-white shadow-md shadow-rose-950/50 ring-1 ring-rose-500/50"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-rose-700 dark:hover:text-rose-300 hover:border-rose-900/60"
             }`}
           >
             <Scale
               className={`w-4 h-4 shrink-0 ${
                 activeSubTab === "colision_rifas"
-                  ? "text-rose-400 animate-pulse"
+                  ? "text-rose-700 dark:text-rose-400 animate-pulse"
                   : "text-slate-500"
               }`}
             />
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase text-rose-400 font-bold flex items-center gap-1">
+              <div className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-400 font-bold flex items-center gap-1">
                 <span>Dictamen</span>
               </div>
               <div className="text-xs font-bold truncate">Colisión Rifas</div>
@@ -979,30 +979,30 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
           {/* ====================================================================
               TABLA MAESTRA 1: LIQUIDACIÓN FISCAL Y FLUJO EN VIVO DE LA TAQUILLA
           ==================================================================== */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl">
+          <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Table className="w-5 h-5 text-blue-400" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Table className="w-5 h-5 text-blue-700 dark:text-blue-400" />
                   <span>Tabla Maestra 1: Matriz de Liquidación Fiscal y Flujo de Fondos (Alimentada por Taquilla)</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
                   Desglose exacto de los {sourceTickets.length} ticket(s) cargados en taquilla (Venta Total: Bs. {formatBs(totalSales, 2)})
                 </p>
               </div>
-              <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20 self-start sm:self-auto">
+              <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-300 dark:border-emerald-500/20 self-start sm:self-auto">
                 Modelo GGR (CIAT) + Arts. 32-33
               </span>
             </div>
 
             {/* AVISO CUANDO LA TAQUILLA ESTÁ EN BLANCO */}
             {!hasRealTickets && (
-              <div className="bg-slate-950 border border-amber-500/40 rounded-xl p-3.5 mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-amber-300">
+              <div className="bg-slate-100 dark:bg-slate-950 border border-amber-300 dark:border-amber-500/40 rounded-xl p-3.5 mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-amber-700 dark:text-amber-300">
                 <div className="flex items-center gap-2.5">
-                  <AlertCircle className="w-5 h-5 text-amber-400 shrink-0" />
+                  <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0" />
                   <div>
-                    <span className="font-bold text-white">Taquilla en Blanco (Bs. 0,00):</span>
-                    <span className="text-slate-300 ml-1.5">
+                    <span className="font-bold text-slate-900 dark:text-white">Taquilla en Blanco (Bs. 0,00):</span>
+                    <span className="text-slate-700 dark:text-slate-300 ml-1.5">
                       No has cargado jugadas ni emitido tickets en la Taquilla (Módulo 1). Todas las bases imponibles y liquidaciones tributarias están estrictamente en <strong>Bs. 0,00</strong>.
                     </span>
                   </div>
@@ -1020,218 +1020,218 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               </div>
             )}
 
-            <div className="overflow-x-auto rounded-xl border border-slate-800">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-950 text-slate-400 font-mono text-[11px] border-b border-slate-800">
+                <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-mono text-[11px] border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="p-3">Concepto Financiero / Tributario</th>
                     <th className="p-3 text-right">Base Imponible (Bs.)</th>
                     <th className="p-3 text-right">Tasa / Alícuota</th>
-                    <th className="p-3 text-right text-emerald-400">Monto Liquidado (Bs.)</th>
+                    <th className="p-3 text-right text-emerald-700 dark:text-emerald-400">Monto Liquidado (Bs.)</th>
                     <th className="p-3">Destino / Beneficiario</th>
                     <th className="p-3">Blindaje Legal</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 bg-slate-900/40 text-slate-300">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 bg-white dark:bg-slate-900/40 text-slate-700 dark:text-slate-300">
                   {/* Venta Bruta Facial */}
-                  <tr className="bg-blue-950/20 font-bold">
-                    <td className="p-3 text-white flex items-center gap-2">
-                      <Store className="w-4 h-4 text-blue-400" /> Venta Captada en Taquilla (Valor Facial)
+                  <tr className="bg-blue-50/70 dark:bg-blue-950/20 font-bold">
+                    <td className="p-3 text-slate-900 dark:text-white flex items-center gap-2">
+                      <Store className="w-4 h-4 text-blue-700 dark:text-blue-400" /> Venta Captada en Taquilla (Valor Facial)
                     </td>
-                    <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(totalSales, 2)}</td>
-                    <td className="p-3 text-right font-mono text-slate-400">100,00%</td>
-                    <td className="p-3 text-right font-mono text-cyan-300 font-extrabold text-sm">
+                    <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(totalSales, 2)}</td>
+                    <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">100,00%</td>
+                    <td className="p-3 text-right font-mono text-cyan-700 dark:text-cyan-300 font-extrabold text-sm">
                       Bs. {formatBs(totalSales, 2)}
                     </td>
-                    <td className="p-3 text-slate-300">Custodia en Caja Taquilla</td>
-                    <td className="p-3 text-slate-400">Arts. 32 y 33 Prov. 00093</td>
+                    <td className="p-3 text-slate-700 dark:text-slate-300">Custodia en Caja Taquilla</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Arts. 32 y 33 Prov. 00093</td>
                   </tr>
 
                   {/* Premios Acertados */}
                   <tr>
-                    <td className="p-3 text-slate-300 pl-6">(−) Premios Brutos Acertados</td>
-                    <td className="p-3 text-right font-mono text-slate-400">Bs. {formatBs(totalSales, 2)}</td>
-                    <td className="p-3 text-right font-mono text-slate-400">
+                    <td className="p-3 text-slate-700 dark:text-slate-300 pl-6">(−) Premios Brutos Acertados</td>
+                    <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">Bs. {formatBs(totalSales, 2)}</td>
+                    <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">
                       {totalSales > 0 ? ((totalGrossPrize / totalSales) * 100).toFixed(1) : "0"}%
                     </td>
-                    <td className="p-3 text-right font-mono text-rose-400 font-semibold">
+                    <td className="p-3 text-right font-mono text-rose-700 dark:text-rose-400 font-semibold">
                       -Bs. {formatBs(totalGrossPrize, 2)}
                     </td>
-                    <td className="p-3 text-slate-400">Apostadores Acertados</td>
-                    <td className="p-3 text-slate-400">Tabla de Pagos Homologada</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Apostadores Acertados</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Tabla de Pagos Homologada</td>
                   </tr>
 
                   {/* Premios Efectivo 84% */}
                   <tr>
-                    <td className="p-3 text-slate-400 pl-10">↳ Efectivo Pagado al Apostador (84%)</td>
-                    <td className="p-3 text-right font-mono text-slate-400">Bs. {formatBs(totalGrossPrize, 2)}</td>
-                    <td className="p-3 text-right font-mono text-slate-400">84,00%</td>
-                    <td className="p-3 text-right font-mono text-slate-300">
+                    <td className="p-3 text-slate-600 dark:text-slate-400 pl-10">↳ Efectivo Pagado al Apostador (84%)</td>
+                    <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">Bs. {formatBs(totalGrossPrize, 2)}</td>
+                    <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">84,00%</td>
+                    <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">
                       -Bs. {formatBs(totalNetPaidToWinner, 2)}
                     </td>
-                    <td className="p-3 text-emerald-400">Ganadores en Efectivo</td>
-                    <td className="p-3 text-slate-400">Art. 18 Prov. SNAT/2026/00093</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-400">Ganadores en Efectivo</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Art. 18 Prov. SNAT/2026/00093</td>
                   </tr>
 
                   {/* Retención 16% IGF */}
-                  <tr className="bg-amber-950/10">
-                    <td className="p-3 text-amber-300 font-semibold pl-10">
+                  <tr className="bg-amber-50/70 dark:bg-amber-950/10">
+                    <td className="p-3 text-amber-700 dark:text-amber-300 font-semibold pl-10">
                       ↳ Retención 16% IGF al Apostador (Planilla 99029)
                     </td>
-                    <td className="p-3 text-right font-mono text-amber-400">Bs. {formatBs(totalGrossPrize, 2)}</td>
-                    <td className="p-3 text-right font-mono text-amber-400">16,00%</td>
-                    <td className="p-3 text-right font-mono text-amber-400 font-bold">
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400">Bs. {formatBs(totalGrossPrize, 2)}</td>
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400">16,00%</td>
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400 font-bold">
                       -Bs. {formatBs(totalIgf16, 2)}
                     </td>
-                    <td className="p-3 text-amber-300 font-bold">SENIAT (Tesoro Nacional)</td>
-                    <td className="p-3 text-slate-400">Art. 65 LISLR / Dcto. 1.808</td>
+                    <td className="p-3 text-amber-700 dark:text-amber-300 font-bold">SENIAT (Tesoro Nacional)</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Art. 65 LISLR / Dcto. 1.808</td>
                   </tr>
 
                   {/* GGR Neto del Juego */}
-                  <tr className="bg-slate-950/80 font-bold border-t border-slate-700">
-                    <td className="p-3 text-emerald-300">(=) GGR del Neto de la Red (Venta − Premios)</td>
-                    <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(totalSales, 2)}</td>
-                    <td className="p-3 text-right font-mono text-emerald-400">
+                  <tr className="bg-slate-100 dark:bg-slate-950/80 font-bold border-t border-slate-300 dark:border-slate-700">
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300">(=) GGR del Neto de la Red (Venta − Premios)</td>
+                    <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(totalSales, 2)}</td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">
                       {totalSales > 0 ? ((totalGgrNeto / totalSales) * 100).toFixed(1) : "0"}%
                     </td>
-                    <td className="p-3 text-right font-mono text-emerald-400 text-sm">
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 text-sm">
                       Bs. {formatBs(totalGgrNeto, 2)}
                     </td>
-                    <td className="p-3 text-slate-300">Base Imponible Industria</td>
-                    <td className="p-3 text-slate-400">Estándar Técnico CIAT</td>
+                    <td className="p-3 text-slate-700 dark:text-slate-300">Base Imponible Industria</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Estándar Técnico CIAT</td>
                   </tr>
 
                   {/* Taquilla Comisión Bruta */}
                   <tr>
-                    <td className="p-3 text-slate-300 pl-6">(−) Comisión Bruta Taquilla (Punto de Venta)</td>
-                    <td className="p-3 text-right font-mono text-slate-400">Bs. {formatBs(totalSales, 2)}</td>
-                    <td className="p-3 text-right font-mono text-slate-400">20% Trip / 12% Anim</td>
-                    <td className="p-3 text-right font-mono text-blue-300">
+                    <td className="p-3 text-slate-700 dark:text-slate-300 pl-6">(−) Comisión Bruta Taquilla (Punto de Venta)</td>
+                    <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">Bs. {formatBs(totalSales, 2)}</td>
+                    <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">20% Trip / 12% Anim</td>
+                    <td className="p-3 text-right font-mono text-blue-700 dark:text-blue-300">
                       -Bs. {formatBs(totalTaquillaComm, 2)}
                     </td>
-                    <td className="p-3 text-blue-300">Centro de Apuestas / Taquilla</td>
-                    <td className="p-3 text-slate-400">Contrato de Intermediación</td>
+                    <td className="p-3 text-blue-700 dark:text-blue-300">Centro de Apuestas / Taquilla</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Contrato de Intermediación</td>
                   </tr>
 
                   {/* Taquilla IAE */}
-                  <tr className="bg-blue-950/10">
-                    <td className="p-3 text-blue-300 font-semibold pl-10">
+                  <tr className="bg-blue-50/70 dark:bg-blue-950/10">
+                    <td className="p-3 text-blue-700 dark:text-blue-300 font-semibold pl-10">
                       ↳ IAE Alcaldía sobre Taquilla (2,5% s/ Comisión)
                     </td>
-                    <td className="p-3 text-right font-mono text-blue-400">Bs. {formatBs(totalTaquillaComm, 2)}</td>
-                    <td className="p-3 text-right font-mono text-blue-400">2,50%</td>
-                    <td className="p-3 text-right font-mono text-blue-400 font-bold">
+                    <td className="p-3 text-right font-mono text-blue-700 dark:text-blue-400">Bs. {formatBs(totalTaquillaComm, 2)}</td>
+                    <td className="p-3 text-right font-mono text-blue-700 dark:text-blue-400">2,50%</td>
+                    <td className="p-3 text-right font-mono text-blue-700 dark:text-blue-400 font-bold">
                       -Bs. {formatBs(totalTaquillaIae, 2)}
                     </td>
-                    <td className="p-3 text-blue-300 font-bold">Alcaldía Municipal</td>
-                    <td className="p-3 text-slate-400">LOCAPTEM Art. 29 num. 1</td>
+                    <td className="p-3 text-blue-700 dark:text-blue-300 font-bold">Alcaldía Municipal</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">LOCAPTEM Art. 29 num. 1</td>
                   </tr>
 
                   {/* Taquilla Margen Libre */}
-                  <tr className="bg-emerald-950/10 font-bold">
-                    <td className="p-3 text-emerald-300 pl-10">(=) Margen Libre Neto de la Taquilla</td>
-                    <td className="p-3 text-right font-mono text-emerald-400">Bs. {formatBs(totalTaquillaComm, 2)}</td>
-                    <td className="p-3 text-right font-mono text-emerald-400">97,50%</td>
-                    <td className="p-3 text-right font-mono text-emerald-400">
+                  <tr className="bg-emerald-50/70 dark:bg-emerald-950/10 font-bold">
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300 pl-10">(=) Margen Libre Neto de la Taquilla</td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">Bs. {formatBs(totalTaquillaComm, 2)}</td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">97,50%</td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">
                       +Bs. {formatBs(totalTaquillaNetMargin, 2)}
                     </td>
-                    <td className="p-3 text-emerald-300">Punto de Venta Bancarizado</td>
-                    <td className="p-3 text-slate-400">Protección Art. 29.1</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300">Punto de Venta Bancarizado</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Protección Art. 29.1</td>
                   </tr>
 
                   {/* Comercializadora Spread */}
                   <tr>
-                    <td className="p-3 text-slate-300 pl-6">(−) Spread Bruto Comercializadora Intermediaria</td>
-                    <td className="p-3 text-right font-mono text-slate-400">Bs. {formatBs(totalSales, 2)}</td>
-                    <td className="p-3 text-right font-mono text-slate-400">5% Trip / 6% Anim</td>
-                    <td className="p-3 text-right font-mono text-amber-300">
+                    <td className="p-3 text-slate-700 dark:text-slate-300 pl-6">(−) Spread Bruto Comercializadora Intermediaria</td>
+                    <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">Bs. {formatBs(totalSales, 2)}</td>
+                    <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">5% Trip / 6% Anim</td>
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-300">
                       -Bs. {formatBs(totalSpreadAmount, 2)}
                     </td>
-                    <td className="p-3 text-amber-300">Comercializadora Máster</td>
-                    <td className="p-3 text-slate-400">Arts. 32 y 33 Prov. 00093</td>
+                    <td className="p-3 text-amber-700 dark:text-amber-300">Comercializadora Máster</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Arts. 32 y 33 Prov. 00093</td>
                   </tr>
 
                   {/* Comercializadora IAE */}
-                  <tr className="bg-blue-950/10">
-                    <td className="p-3 text-blue-300 font-semibold pl-10">
+                  <tr className="bg-blue-50/70 dark:bg-blue-950/10">
+                    <td className="p-3 text-blue-700 dark:text-blue-300 font-semibold pl-10">
                       ↳ IAE Alcaldía sobre Comercializadora (2,5% s/ Spread)
                     </td>
-                    <td className="p-3 text-right font-mono text-blue-400">Bs. {formatBs(totalSpreadAmount, 2)}</td>
-                    <td className="p-3 text-right font-mono text-blue-400">2,50%</td>
-                    <td className="p-3 text-right font-mono text-blue-400 font-bold">
+                    <td className="p-3 text-right font-mono text-blue-700 dark:text-blue-400">Bs. {formatBs(totalSpreadAmount, 2)}</td>
+                    <td className="p-3 text-right font-mono text-blue-700 dark:text-blue-400">2,50%</td>
+                    <td className="p-3 text-right font-mono text-blue-700 dark:text-blue-400 font-bold">
                       -Bs. {formatBs(totalComerIae, 2)}
                     </td>
-                    <td className="p-3 text-blue-300 font-bold">Alcaldía Municipal</td>
-                    <td className="p-3 text-slate-400">LOCAPTEM Art. 29 num. 1</td>
+                    <td className="p-3 text-blue-700 dark:text-blue-300 font-bold">Alcaldía Municipal</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">LOCAPTEM Art. 29 num. 1</td>
                   </tr>
 
                   {/* Comercializadora Comisión Final */}
-                  <tr className="bg-amber-950/10 font-bold">
-                    <td className="p-3 text-amber-300 pl-10">(=) Comisión Final Neta Comercializadora</td>
-                    <td className="p-3 text-right font-mono text-amber-400">Bs. {formatBs(totalSpreadAmount, 2)}</td>
-                    <td className="p-3 text-right font-mono text-amber-400">97,50%</td>
-                    <td className="p-3 text-right font-mono text-amber-400">
+                  <tr className="bg-amber-50/70 dark:bg-amber-950/10 font-bold">
+                    <td className="p-3 text-amber-700 dark:text-amber-300 pl-10">(=) Comisión Final Neta Comercializadora</td>
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400">Bs. {formatBs(totalSpreadAmount, 2)}</td>
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400">97,50%</td>
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400">
                       +Bs. {formatBs(totalComerFinalComm, 2)}
                     </td>
-                    <td className="p-3 text-amber-300">Comercializadora Máster</td>
-                    <td className="p-3 text-slate-400">Ingreso Propio Declarable</td>
+                    <td className="p-3 text-amber-700 dark:text-amber-300">Comercializadora Máster</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Ingreso Propio Declarable</td>
                   </tr>
 
                   {/* SENIAT Impuesto s/ Juegos (10% GGR) */}
-                  <tr className="bg-amber-950/20 font-bold">
-                    <td className="p-3 text-amber-300 pl-6">
+                  <tr className="bg-amber-50/70 dark:bg-amber-950/20 font-bold">
+                    <td className="p-3 text-amber-700 dark:text-amber-300 pl-6">
                       (−) Impuesto SENIAT sobre Juegos de Envite (10% Universal s/ GGR)
                     </td>
-                    <td className="p-3 text-right font-mono text-amber-400">Bs. {formatBs(totalGgrNeto, 2)}</td>
-                    <td className="p-3 text-right font-mono text-amber-400">10,00%</td>
-                    <td className="p-3 text-right font-mono text-amber-400 text-sm">
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400">Bs. {formatBs(totalGgrNeto, 2)}</td>
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400">10,00%</td>
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400 text-sm">
                       -Bs. {formatBs(totalSeniatGGR, 2)}
                     </td>
-                    <td className="p-3 text-amber-300 font-extrabold">SENIAT (Tesoro Nacional)</td>
-                    <td className="p-3 text-slate-400">Ley de Juegos de Envite / CIAT</td>
+                    <td className="p-3 text-amber-700 dark:text-amber-300 font-extrabold">SENIAT (Tesoro Nacional)</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Ley de Juegos de Envite / CIAT</td>
                   </tr>
 
                   {/* IOBPAS Beneficencia */}
-                  <tr className="bg-emerald-950/20 font-bold">
-                    <td className="p-3 text-emerald-300 pl-6">
+                  <tr className="bg-emerald-50/70 dark:bg-emerald-950/20 font-bold">
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300 pl-6">
                       <div>(−) Canon IOBPAS Beneficencia Pública (Propuesta: 5,00% s/ GGR Todos)</div>
-                      <div className="text-[10.5px] font-normal text-slate-400 mt-0.5">
+                      <div className="text-[10.5px] font-normal text-slate-600 dark:text-slate-400 mt-0.5">
                         Hoy en día s/ Valor Facial: 5% Triples (Bs. {formatBs(triplesVigenteIobpas, 2)}) + 1% Animalitos (Bs. {formatBs(animalitosVigenteIobpas, 2)}) = -Bs. {formatBs(totalVigenteIobpas, 2)}
                       </div>
                     </td>
-                    <td className="p-3 text-right font-mono text-emerald-400">Bs. {formatBs(totalGgrNeto, 2)}</td>
-                    <td className="p-3 text-right font-mono text-emerald-400">5,00% s/ GGR</td>
-                    <td className="p-3 text-right font-mono text-emerald-400 text-sm">
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">Bs. {formatBs(totalGgrNeto, 2)}</td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">5,00% s/ GGR</td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 text-sm">
                       -Bs. {formatBs(totalIobpasRoyalty, 2)}
                     </td>
-                    <td className="p-3 text-emerald-300 font-extrabold">IOBPAS (Hospitales & Salud)</td>
-                    <td className="p-3 text-slate-400">Ley Nacional Lotería Art. 23</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300 font-extrabold">IOBPAS (Hospitales & Salud)</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Ley Nacional Lotería Art. 23</td>
                   </tr>
 
                   {/* Operadora Net Win */}
-                  <tr className="bg-slate-950/80 font-bold">
-                    <td className="p-3 text-white pl-6">(=) Superávit Operativo Operadora (50% Net Win Distribuible)</td>
-                    <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(totalGgrNeto, 2)}</td>
-                    <td className="p-3 text-right font-mono text-slate-400">50,00%</td>
-                    <td className="p-3 text-right font-mono text-emerald-400 text-sm font-black">
+                  <tr className="bg-slate-100 dark:bg-slate-950/80 font-bold">
+                    <td className="p-3 text-slate-900 dark:text-white pl-6">(=) Superávit Operativo Operadora (50% Net Win Distribuible)</td>
+                    <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(totalGgrNeto, 2)}</td>
+                    <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">50,00%</td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 text-sm font-black">
                       +Bs. {formatBs(totalOperSurplus, 2)}
                     </td>
-                    <td className="p-3 text-emerald-300">Operadora Concesionaria</td>
-                    <td className="p-3 text-slate-400">Solvencia de Fianza</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300">Operadora Concesionaria</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Solvencia de Fianza</td>
                   </tr>
 
                   {/* Operadora IAE: 0% */}
-                  <tr className="bg-emerald-950/30 font-bold">
-                    <td className="p-3 text-emerald-400 pl-10">
+                  <tr className="bg-emerald-50 dark:bg-emerald-950/30 font-bold">
+                    <td className="p-3 text-emerald-700 dark:text-emerald-400 pl-10">
                       ↳ IAE Municipal sobre Operadora: Bs. 0,00 (0,00% No Sujeto)
                     </td>
-                    <td className="p-3 text-right font-mono text-emerald-400">Bs. 0,00</td>
-                    <td className="p-3 text-right font-mono text-emerald-400">0,00%</td>
-                    <td className="p-3 text-right font-mono text-emerald-300 font-black">
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">Bs. 0,00</td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">0,00%</td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-300 font-black">
                       Bs. 0,00 (Exento)
                     </td>
-                    <td className="p-3 text-emerald-300 font-bold">Sin Doble Tributación</td>
-                    <td className="p-3 text-slate-400">CRBV Arts. 180 y 183</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300 font-bold">Sin Doble Tributación</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">CRBV Arts. 180 y 183</td>
                   </tr>
                 </tbody>
               </table>
@@ -1241,93 +1241,93 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
           {/* ====================================================================
               TABLA MAESTRA 2: MATRIZ COMPARATIVA ESQUEMA VIGENTE VS REFORMA
           ==================================================================== */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl">
+          <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Table className="w-5 h-5 text-amber-400" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Table className="w-5 h-5 text-amber-700 dark:text-amber-400" />
                   <span>Tabla Maestra 2: Comparativa Financiera y Tributaria (Vigente vs. Reforma Propuesta)</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
                   Demostración de inviabilidad técnica del esquema actual vs. solvencia con GGR y comisiones reales
                 </p>
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-800">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-950 text-slate-400 font-mono text-[11px] border-b border-slate-800">
+                <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-mono text-[11px] border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="p-3">Sujeto Gravado / Actor</th>
-                    <th className="p-3 text-right text-rose-400">Esquema Vigente (5% Facial Confiscatorio)</th>
-                    <th className="p-3 text-right text-emerald-400">Reforma Propuesta (2,5% LOCAPTEM / GGR)</th>
+                    <th className="p-3 text-right text-rose-700 dark:text-rose-400">Esquema Vigente (5% Facial Confiscatorio)</th>
+                    <th className="p-3 text-right text-emerald-700 dark:text-emerald-400">Reforma Propuesta (2,5% LOCAPTEM / GGR)</th>
                     <th className="p-3 text-center">Diferencia / Ahorro</th>
                     <th className="p-3">Efecto Técnico y Legal</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 bg-slate-900/40 text-slate-300">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 bg-white dark:bg-slate-900/40 text-slate-700 dark:text-slate-300">
                   <tr>
-                    <td className="p-3 font-bold text-white flex items-center gap-2">
-                      <Store className="w-3.5 h-3.5 text-blue-400" /> Taquilla / Centro de Apuestas
+                    <td className="p-3 font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Store className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" /> Taquilla / Centro de Apuestas
                     </td>
-                    <td className="p-3 text-right font-mono text-rose-400 font-bold">
+                    <td className="p-3 text-right font-mono text-rose-700 dark:text-rose-400 font-bold">
                       -Bs. {formatBs(totalVigenteTaquillaIae, 2)} (25% de su comisión)
                     </td>
-                    <td className="p-3 text-right font-mono text-emerald-400 font-bold">
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-bold">
                       -Bs. {formatBs(totalTaquillaIae, 2)} (Retiene el 97,5% neto)
                     </td>
-                    <td className="p-3 text-center font-mono text-cyan-300 font-bold">
+                    <td className="p-3 text-center font-mono text-cyan-700 dark:text-cyan-300 font-bold">
                       +Bs. {formatBs(totalVigenteTaquillaIae - totalTaquillaIae, 2)}
                     </td>
-                    <td className="p-3 text-emerald-300">Bancarización total; elimina incentivo a la informalidad</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300">Bancarización total; elimina incentivo a la informalidad</td>
                   </tr>
 
                   <tr>
-                    <td className="p-3 font-bold text-white flex items-center gap-2">
-                      <Building2 className="w-3.5 h-3.5 text-amber-400" /> Comercializadora Intermediaria
+                    <td className="p-3 font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Building2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" /> Comercializadora Intermediaria
                     </td>
-                    <td className="p-3 text-right font-mono text-rose-400 font-bold">
+                    <td className="p-3 text-right font-mono text-rose-700 dark:text-rose-400 font-bold">
                       -Bs. {formatBs(totalVigenteComerIae, 2)} (Confisca el 100% del spread)
                     </td>
-                    <td className="p-3 text-right font-mono text-emerald-400 font-bold">
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-bold">
                       -Bs. {formatBs(totalComerIae, 2)} (2,5% s/ spread propio)
                     </td>
-                    <td className="p-3 text-center font-mono text-cyan-300 font-bold">
+                    <td className="p-3 text-center font-mono text-cyan-700 dark:text-cyan-300 font-bold">
                       +Bs. {formatBs(totalVigenteComerIae - totalComerIae, 2)}
                     </td>
-                    <td className="p-3 text-emerald-300">Custodia blindada por Arts. 32 y 33 Providencia 00093</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300">Custodia blindada por Arts. 32 y 33 Providencia 00093</td>
                   </tr>
 
                   <tr>
-                    <td className="p-3 font-bold text-white flex items-center gap-2">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Operadora de Juegos de Lotería
+                    <td className="p-3 font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> Operadora de Juegos de Lotería
                     </td>
-                    <td className="p-3 text-right font-mono text-rose-400 font-bold">
+                    <td className="p-3 text-right font-mono text-rose-700 dark:text-rose-400 font-bold">
                       -Bs. {formatBs(totalVigenteOperIae, 2)} (Ilegal / Doble Tributación)
                     </td>
-                    <td className="p-3 text-right font-mono text-emerald-400 font-bold">
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-bold">
                       Bs. 0,00 (0,00% No Sujeto)
                     </td>
-                    <td className="p-3 text-center font-mono text-cyan-300 font-bold">
+                    <td className="p-3 text-center font-mono text-cyan-700 dark:text-cyan-300 font-bold">
                       +Bs. {formatBs(totalVigenteOperIae, 2)}
                     </td>
-                    <td className="p-3 text-emerald-300">Protege solvencia de fianza y fondo de contingencia</td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300">Protege solvencia de fianza y fondo de contingencia</td>
                   </tr>
 
-                  <tr className="bg-slate-950/70 font-bold border-t-2 border-slate-700">
-                    <td className="p-3 text-cyan-300 font-extrabold flex items-center gap-2">
-                      <Landmark className="w-4 h-4 text-cyan-400" /> TOTAL RECAUDADO POR ALCALDÍAS
+                  <tr className="bg-slate-100 dark:bg-slate-950/70 font-bold border-t-2 border-slate-300 dark:border-slate-700">
+                    <td className="p-3 text-cyan-700 dark:text-cyan-300 font-extrabold flex items-center gap-2">
+                      <Landmark className="w-4 h-4 text-cyan-700 dark:text-cyan-400" /> TOTAL RECAUDADO POR ALCALDÍAS
                     </td>
-                    <td className="p-3 text-right font-mono text-rose-400 text-sm">
+                    <td className="p-3 text-right font-mono text-rose-700 dark:text-rose-400 text-sm">
                       -Bs. {formatBs(totalVigenteAlcaldia, 2)} (Ficción incobrable / Quiebra)
                     </td>
-                    <td className="p-3 text-right font-mono text-emerald-400 text-sm">
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 text-sm">
                       +Bs. {formatBs(totalAlcaldia, 2)} (100% Cobrable en tiempo real)
                     </td>
-                    <td className="p-3 text-center font-mono text-emerald-400 font-black">
+                    <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-black">
                       Recaudación Efectiva
                     </td>
-                    <td className="p-3 text-slate-300">Flujo financiero legal continuo y verificable por SCFD</td>
+                    <td className="p-3 text-slate-700 dark:text-slate-300">Flujo financiero legal continuo y verificable por SCFD</td>
                   </tr>
                 </tbody>
               </table>
@@ -1337,22 +1337,22 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
           {/* ====================================================================
               TABLA MAESTRA 3: CENSO RUNLOT DE LAS 7 CATEGORÍAS OBLIGADAS
           ==================================================================== */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl">
+          <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Layers className="w-5 h-5 text-purple-400" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Layers className="w-5 h-5 text-purple-700 dark:text-purple-400" />
                   <span>Tabla Maestra 3: Censo de las 7 Categorías de Sujetos Obligados RUNLOT (CONALOT / SENIAT)</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
                   Estructura canónica de sujetos homologados bajo la Providencia SNAT/2026/00093 y normativa CONALOT
                 </p>
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-800">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-950 text-slate-400 font-mono text-[11px] border-b border-slate-800">
+                <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-mono text-[11px] border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="p-3">Categoría RUNLOT</th>
                     <th className="p-3">Código RUNLOT</th>
@@ -1362,82 +1362,82 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                     <th className="p-3">Rol Técnico en el Sistema</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 bg-slate-900/40 text-slate-300">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 bg-white dark:bg-slate-900/40 text-slate-700 dark:text-slate-300">
                   <tr>
-                    <td className="p-3 font-semibold text-white flex items-center gap-2">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> 1. IOBPAS (Beneficencia)
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> 1. IOBPAS (Beneficencia)
                     </td>
-                    <td className="p-3 font-mono text-cyan-300 font-bold">RUN-IOBPAS-001</td>
-                    <td className="p-3 font-mono text-slate-300">G-20000303-0</td>
-                    <td className="p-3 text-slate-200">Lotería Oficial del Estado Zulia</td>
-                    <td className="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-500/10">VIGENTE</td>
-                    <td className="p-3 text-slate-400">Ente emisor oficial del juego de beneficencia pública</td>
+                    <td className="p-3 font-mono text-cyan-700 dark:text-cyan-300 font-bold">RUN-IOBPAS-001</td>
+                    <td className="p-3 font-mono text-slate-700 dark:text-slate-300">G-20000303-0</td>
+                    <td className="p-3 text-slate-800 dark:text-slate-200">Lotería Oficial del Estado Zulia</td>
+                    <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-500/10">VIGENTE</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Ente emisor oficial del juego de beneficencia pública</td>
                   </tr>
 
                   <tr>
-                    <td className="p-3 font-semibold text-white flex items-center gap-2">
-                      <Store className="w-3.5 h-3.5 text-blue-400" /> 2. Centro de Apuestas
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Store className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" /> 2. Centro de Apuestas
                     </td>
-                    <td className="p-3 font-mono text-cyan-300 font-bold">RUN-AG-0412</td>
-                    <td className="p-3 font-mono text-slate-300">J-12345678-9</td>
-                    <td className="p-3 text-slate-200">Centro de Apuestas La Favorita C.A.</td>
-                    <td className="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-500/10">HOMOLOGADO</td>
-                    <td className="p-3 text-slate-400">Punto de venta y terminal POS que capta y paga apuestas</td>
+                    <td className="p-3 font-mono text-cyan-700 dark:text-cyan-300 font-bold">RUN-AG-0412</td>
+                    <td className="p-3 font-mono text-slate-700 dark:text-slate-300">J-12345678-9</td>
+                    <td className="p-3 text-slate-800 dark:text-slate-200">Centro de Apuestas La Favorita C.A.</td>
+                    <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-500/10">HOMOLOGADO</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Punto de venta y terminal POS que capta y paga apuestas</td>
                   </tr>
 
                   <tr>
-                    <td className="p-3 font-semibold text-white flex items-center gap-2">
-                      <Building2 className="w-3.5 h-3.5 text-amber-400" /> 3. Comercializadora Intermediaria
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Building2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" /> 3. Comercializadora Intermediaria
                     </td>
-                    <td className="p-3 font-mono text-cyan-300 font-bold">RUN-COM-0021</td>
-                    <td className="p-3 font-mono text-slate-300">J-98765432-1</td>
-                    <td className="p-3 text-slate-200">Loterías del Sur Comercializadora C.A.</td>
-                    <td className="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-500/10">HOMOLOGADO</td>
-                    <td className="p-3 text-slate-400">Custodia fondos de terceros (Arts. 32 y 33) y gestiona red</td>
+                    <td className="p-3 font-mono text-cyan-700 dark:text-cyan-300 font-bold">RUN-COM-0021</td>
+                    <td className="p-3 font-mono text-slate-700 dark:text-slate-300">J-98765432-1</td>
+                    <td className="p-3 text-slate-800 dark:text-slate-200">Loterías del Sur Comercializadora C.A.</td>
+                    <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-500/10">HOMOLOGADO</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Custodia fondos de terceros (Arts. 32 y 33) y gestiona red</td>
                   </tr>
 
                   <tr>
-                    <td className="p-3 font-semibold text-white flex items-center gap-2">
-                      <Cpu className="w-3.5 h-3.5 text-purple-400" /> 4. Sistemas Informáticos
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Cpu className="w-3.5 h-3.5 text-purple-700 dark:text-purple-400" /> 4. Sistemas Informáticos
                     </td>
-                    <td className="p-3 font-mono text-cyan-300 font-bold">RUN-SYS-009</td>
-                    <td className="p-3 font-mono text-slate-300">J-40998877-2</td>
-                    <td className="p-3 text-slate-200">CDAPUESTAS / RUNLOT Core Engine v4.2</td>
-                    <td className="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-500/10">CERTIFICADO ISO</td>
-                    <td className="p-3 text-slate-400">Plataforma telemática que firma tickets con HMAC-SHA256</td>
+                    <td className="p-3 font-mono text-cyan-700 dark:text-cyan-300 font-bold">RUN-SYS-009</td>
+                    <td className="p-3 font-mono text-slate-700 dark:text-slate-300">J-40998877-2</td>
+                    <td className="p-3 text-slate-800 dark:text-slate-200">CDAPUESTAS / RUNLOT Core Engine v4.2</td>
+                    <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-500/10">CERTIFICADO ISO</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Plataforma telemática que firma tickets con HMAC-SHA256</td>
                   </tr>
 
                   <tr>
-                    <td className="p-3 font-semibold text-white flex items-center gap-2">
-                      <UserCheck className="w-3.5 h-3.5 text-cyan-400" /> 5. Responsables Informáticos
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                      <UserCheck className="w-3.5 h-3.5 text-cyan-700 dark:text-cyan-400" /> 5. Responsables Informáticos
                     </td>
-                    <td className="p-3 font-mono text-cyan-300 font-bold">RUN-IT-0045</td>
-                    <td className="p-3 font-mono text-slate-300">V-18765432</td>
-                    <td className="p-3 text-slate-200">Ing. Auditor Técnico y Custodio Criptográfico</td>
-                    <td className="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-500/10">HABILITADO</td>
-                    <td className="p-3 text-slate-400">Responsable de las claves privadas y custodia de logs SCFD</td>
+                    <td className="p-3 font-mono text-cyan-700 dark:text-cyan-300 font-bold">RUN-IT-0045</td>
+                    <td className="p-3 font-mono text-slate-700 dark:text-slate-300">V-18765432</td>
+                    <td className="p-3 text-slate-800 dark:text-slate-200">Ing. Auditor Técnico y Custodio Criptográfico</td>
+                    <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-500/10">HABILITADO</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Responsable de las claves privadas y custodia de logs SCFD</td>
                   </tr>
 
                   <tr>
-                    <td className="p-3 font-semibold text-white flex items-center gap-2">
-                      <Server className="w-3.5 h-3.5 text-emerald-400" /> 6. Operadoras de Juegos
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Server className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> 6. Operadoras de Juegos
                     </td>
-                    <td className="p-3 font-mono text-cyan-300 font-bold">RUN-OP-0089</td>
-                    <td className="p-3 font-mono text-slate-300">J-31415926-5</td>
-                    <td className="p-3 text-slate-200">Operadora Oficial de Loterías C.A.</td>
-                    <td className="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-500/10">CONCESIONARIO</td>
-                    <td className="p-3 text-slate-400">Garante del Net Win y solvencia de la fianza bancaria</td>
+                    <td className="p-3 font-mono text-cyan-700 dark:text-cyan-300 font-bold">RUN-OP-0089</td>
+                    <td className="p-3 font-mono text-slate-700 dark:text-slate-300">J-31415926-5</td>
+                    <td className="p-3 text-slate-800 dark:text-slate-200">Operadora Oficial de Loterías C.A.</td>
+                    <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-500/10">CONCESIONARIO</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Garante del Net Win y solvencia de la fianza bancaria</td>
                   </tr>
 
                   <tr>
-                    <td className="p-3 font-semibold text-white flex items-center gap-2">
-                      <Dices className="w-3.5 h-3.5 text-amber-400" /> 7. Juegos Homologados
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Dices className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" /> 7. Juegos Homologados
                     </td>
-                    <td className="p-3 font-mono text-cyan-300 font-bold">RUN-JG-001</td>
-                    <td className="p-3 font-mono text-slate-300">G-20000303-0</td>
-                    <td className="p-3 text-slate-200">Sorteos de Triples (600x) y Animalitos (30x)</td>
-                    <td className="p-3 text-center font-mono text-emerald-400 font-bold bg-emerald-500/10">AUTORIZADO</td>
-                    <td className="p-3 text-slate-400">Reglas matemáticas y factores de premio certificados</td>
+                    <td className="p-3 font-mono text-cyan-700 dark:text-cyan-300 font-bold">RUN-JG-001</td>
+                    <td className="p-3 font-mono text-slate-700 dark:text-slate-300">G-20000303-0</td>
+                    <td className="p-3 text-slate-800 dark:text-slate-200">Sorteos de Triples (600x) y Animalitos (30x)</td>
+                    <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-500/10">AUTORIZADO</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">Reglas matemáticas y factores de premio certificados</td>
                   </tr>
                 </tbody>
               </table>
@@ -1451,19 +1451,19 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
       ==================================================================== */}
       {activeSubTab === "alcaldias" && (
         <div className="space-y-6">
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-300 dark:border-blue-500/20 flex items-center justify-center text-blue-700 dark:text-blue-400">
                   <Landmark className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     Subnivel 1: Alcaldías Municipales (Impuesto sobre Actividades Económicas)
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
                     Alimentado con la venta actual de taquilla:{" "}
-                    <span className="font-mono text-emerald-400 font-bold">
+                    <span className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">
                       Bs. {formatBs(totalSales, 2)}
                     </span>{" "}
                     • LOCAPTEM Art. 29 num. 1
@@ -1471,10 +1471,10 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-500/10 text-blue-300 border border-blue-500/30">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-500/30">
                   Alícuota Armonizada: 2,50%
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">
                   Operadora: 0,00% No Sujeto
                 </span>
               </div>
@@ -1483,30 +1483,30 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             {/* 3 Tarjetas de los 3 Niveles frente al Municipio con datos reales de taquilla */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 items-stretch">
               {/* Nivel 1: Taquilla */}
-              <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between h-full">
+              <div className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 rounded-xl p-4 flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center justify-between text-xs mb-2">
-                    <span className="text-slate-400 font-bold flex items-center gap-1.5">
-                      <Store className="w-3.5 h-3.5 text-blue-400" /> Nivel 1: Taquilla / Centro Apuestas
+                    <span className="text-slate-600 dark:text-slate-400 font-bold flex items-center gap-1.5">
+                      <Store className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" /> Nivel 1: Taquilla / Centro Apuestas
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded">
                       2,5% s/ Comisión Bruta
                     </span>
                   </div>
-                  <div className="text-xs text-slate-400 space-y-1.5 mt-3">
+                  <div className="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 mt-3">
                     <div className="flex justify-between">
                       <span>Base Gravable (Comisión Ganada):</span>
-                      <span className="font-mono text-white font-bold">
+                      <span className="font-mono text-slate-900 dark:text-white font-bold">
                         Bs. {formatBs(totalTaquillaComm, 2)}
                       </span>
                     </div>
-                    <div className="flex justify-between text-rose-400">
+                    <div className="flex justify-between text-rose-700 dark:text-rose-400">
                       <span>(−) IAE Municipal (2,50%):</span>
                       <span className="font-mono font-bold">
                         -Bs. {formatBs(totalTaquillaIae, 2)}
                       </span>
                     </div>
-                    <div className="pt-2 border-t border-slate-800 flex justify-between font-bold text-emerald-400">
+                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between font-bold text-emerald-700 dark:text-emerald-400">
                       <span>(=) Margen Neto Libre:</span>
                       <span className="font-mono">
                         +Bs. {formatBs(totalTaquillaNetMargin, 2)}
@@ -1521,42 +1521,42 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               </div>
 
               {/* Nivel 2: Comercializadora */}
-              <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4 flex flex-col justify-between h-full">
+              <div className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 rounded-xl p-4 flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center justify-between text-xs mb-2">
-                    <span className="text-slate-400 font-bold flex items-center gap-1.5">
-                      <Building2 className="w-3.5 h-3.5 text-amber-400" /> Nivel 2: Comercializadora
+                    <span className="text-slate-600 dark:text-slate-400 font-bold flex items-center gap-1.5">
+                      <Building2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" /> Nivel 2: Comercializadora
                     </span>
-                    <span className="text-[10px] font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 px-2 py-0.5 rounded">
                       2,5% s/ Spread Propio
                     </span>
                   </div>
-                  <div className="text-xs text-slate-400 space-y-1.5 mt-3">
+                  <div className="text-xs text-slate-600 dark:text-slate-400 space-y-1.5 mt-3">
                     <div className="flex justify-between">
                       <span>Comisión Asignada por Operadora:</span>
-                      <span className="font-mono text-white">
+                      <span className="font-mono text-slate-900 dark:text-white">
                         Bs. {formatBs(totalOperAssignedComm, 2)}
                       </span>
                     </div>
-                    <div className="flex justify-between text-slate-400">
+                    <div className="flex justify-between text-slate-600 dark:text-slate-400">
                       <span>(−) Cedida a Taquilla:</span>
-                      <span className="font-mono text-slate-300">
+                      <span className="font-mono text-slate-700 dark:text-slate-300">
                         -Bs. {formatBs(totalTaquillaComm, 2)}
                       </span>
                     </div>
-                    <div className="flex justify-between text-amber-300 font-bold">
+                    <div className="flex justify-between text-amber-700 dark:text-amber-300 font-bold">
                       <span>(=) Spread Propio Gravable:</span>
                       <span className="font-mono">
                         Bs. {formatBs(totalSpreadAmount, 2)}
                       </span>
                     </div>
-                    <div className="flex justify-between text-rose-400">
+                    <div className="flex justify-between text-rose-700 dark:text-rose-400">
                       <span>(−) IAE Municipal (2,50%):</span>
                       <span className="font-mono font-bold">
                         -Bs. {formatBs(totalComerIae, 2)}
                       </span>
                     </div>
-                    <div className="pt-2 border-t border-slate-800 flex justify-between font-bold text-emerald-400">
+                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between font-bold text-emerald-700 dark:text-emerald-400">
                       <span>(=) Spread Neto Libre:</span>
                       <span className="font-mono">
                         +Bs. {formatBs(totalComerFinalComm, 2)}
@@ -1571,28 +1571,28 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               </div>
 
               {/* Nivel 3: Operadora */}
-              <div className="bg-slate-950/70 border border-emerald-500/30 rounded-xl p-4 flex flex-col justify-between h-full relative overflow-hidden">
+              <div className="bg-slate-100 dark:bg-slate-950/70 border border-emerald-300 dark:border-emerald-500/30 rounded-xl p-4 flex flex-col justify-between h-full relative overflow-hidden">
                 <div>
                   <div className="flex items-center justify-between text-xs mb-2">
-                    <span className="text-slate-400 font-bold flex items-center gap-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Nivel 3: Operadora
+                    <span className="text-slate-600 dark:text-slate-400 font-bold flex items-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> Nivel 3: Operadora
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded font-bold border border-emerald-500/30">
+                    <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-100/80 dark:bg-emerald-500/20 px-2 py-0.5 rounded font-bold border border-emerald-300 dark:border-emerald-500/30">
                       0,00% No Sujeto
                     </span>
                   </div>
-                  <div className="text-xs text-slate-400 space-y-2 mt-3">
+                  <div className="text-xs text-slate-600 dark:text-slate-400 space-y-2 mt-3">
                     <div className="flex justify-between">
                       <span>Naturaleza de la Operadora:</span>
-                      <span className="font-semibold text-slate-200">Ente Concesionario</span>
+                      <span className="font-semibold text-slate-800 dark:text-slate-200">Ente Concesionario</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Comisión Mercantil Percibida:</span>
-                      <span className="font-mono text-slate-200">Bs. 0,00 (Ninguna)</span>
+                      <span className="font-mono text-slate-800 dark:text-slate-200">Bs. 0,00 (Ninguna)</span>
                     </div>
-                    <div className="flex justify-between text-emerald-300 font-bold pt-1">
+                    <div className="flex justify-between text-emerald-700 dark:text-emerald-300 font-bold pt-1">
                       <span>Pago IAE Municipal:</span>
-                      <span className="font-mono text-emerald-400 font-black">Bs. 0,00</span>
+                      <span className="font-mono text-emerald-700 dark:text-emerald-400 font-black">Bs. 0,00</span>
                     </div>
                   </div>
                 </div>
@@ -1605,60 +1605,60 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
 
             {/* TABLA COMPARATIVA CON LOS DATOS REALES DE LA TAQUILLA */}
             <div className="mt-8">
-              <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-blue-400" />
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                <Layers className="w-4 h-4 text-blue-700 dark:text-blue-400" />
                 Matriz Comparativa de Recaudación Municipal (Base Venta Taquilla: Bs. {formatBs(totalSales, 2)})
               </h3>
-              <div className="overflow-x-auto rounded-xl border border-slate-800">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-950 text-slate-400 font-mono text-[11px] border-b border-slate-800">
+                  <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-mono text-[11px] border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="p-3">Sujeto Gravado</th>
                       <th className="p-3">Esquema Vigente (5% s/ Facial Confiscatorio)</th>
-                      <th className="p-3 text-emerald-400">Reforma Propuesta (2,5% LOCAPTEM s/ Comisiones)</th>
+                      <th className="p-3 text-emerald-700 dark:text-emerald-400">Reforma Propuesta (2,5% LOCAPTEM s/ Comisiones)</th>
                       <th className="p-3">Impacto en la Cobrabilidad</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 bg-slate-900/40 text-slate-300">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 bg-white dark:bg-slate-900/40 text-slate-700 dark:text-slate-300">
                     <tr>
-                      <td className="p-3 font-semibold text-white">Taquilla / Centro de Apuestas</td>
-                      <td className="p-3 text-rose-400 font-mono">
+                      <td className="p-3 font-semibold text-slate-900 dark:text-white">Taquilla / Centro de Apuestas</td>
+                      <td className="p-3 text-rose-700 dark:text-rose-400 font-mono">
                         -Bs. {formatBs(totalVigenteTaquillaIae, 2)} (5% s/ Facial)
                       </td>
-                      <td className="p-3 text-emerald-400 font-mono font-bold">
+                      <td className="p-3 text-emerald-700 dark:text-emerald-400 font-mono font-bold">
                         -Bs. {formatBs(totalTaquillaIae, 2)} (Retiene el 97,5% neto)
                       </td>
-                      <td className="p-3 text-emerald-300">100% cobrable y bancarizado</td>
+                      <td className="p-3 text-emerald-700 dark:text-emerald-300">100% cobrable y bancarizado</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-white">Comercializadora Intermediaria</td>
-                      <td className="p-3 text-rose-400 font-mono">
+                      <td className="p-3 font-semibold text-slate-900 dark:text-white">Comercializadora Intermediaria</td>
+                      <td className="p-3 text-rose-700 dark:text-rose-400 font-mono">
                         -Bs. {formatBs(totalVigenteComerIae, 2)} (5% s/ Facial)
                       </td>
-                      <td className="p-3 text-emerald-400 font-mono font-bold">
+                      <td className="p-3 text-emerald-700 dark:text-emerald-400 font-mono font-bold">
                         -Bs. {formatBs(totalComerIae, 2)} (2,5% s/ Spread propio)
                       </td>
-                      <td className="p-3 text-emerald-300">Formalidad sostenible</td>
+                      <td className="p-3 text-emerald-700 dark:text-emerald-300">Formalidad sostenible</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-white">Operadora de Juegos de Lotería</td>
-                      <td className="p-3 text-rose-400 font-mono">
+                      <td className="p-3 font-semibold text-slate-900 dark:text-white">Operadora de Juegos de Lotería</td>
+                      <td className="p-3 text-rose-700 dark:text-rose-400 font-mono">
                         -Bs. {formatBs(totalVigenteOperIae, 2)} (Triple gravamen s/ Facial)
                       </td>
-                      <td className="p-3 text-emerald-400 font-mono font-bold">
+                      <td className="p-3 text-emerald-700 dark:text-emerald-400 font-mono font-bold">
                         Bs. 0,00 (No Sujeto - Prohibición CRBV)
                       </td>
-                      <td className="p-3 text-blue-300">Garantía de solvencia de fianza</td>
+                      <td className="p-3 text-blue-700 dark:text-blue-300">Garantía de solvencia de fianza</td>
                     </tr>
-                    <tr className="bg-slate-950/80 font-bold border-t-2 border-slate-700">
-                      <td className="p-3 text-white">TOTAL RECAUDADO POR ALCALDÍAS</td>
-                      <td className="p-3 text-rose-400 font-mono">
+                    <tr className="bg-slate-100 dark:bg-slate-950/80 font-bold border-t-2 border-slate-300 dark:border-slate-700">
+                      <td className="p-3 text-slate-900 dark:text-white">TOTAL RECAUDADO POR ALCALDÍAS</td>
+                      <td className="p-3 text-rose-700 dark:text-rose-400 font-mono">
                         -Bs. {formatBs(totalVigenteAlcaldia, 2)} (Ficción incobrable)
                       </td>
-                      <td className="p-3 text-emerald-400 font-mono text-sm font-black">
+                      <td className="p-3 text-emerald-700 dark:text-emerald-400 font-mono text-sm font-black">
                         +Bs. {formatBs(totalAlcaldia, 2)} (Recaudación Real en Tiempo Real)
                       </td>
-                      <td className="p-3 text-emerald-400">Flujo continuo para el Municipio</td>
+                      <td className="p-3 text-emerald-700 dark:text-emerald-400">Flujo continuo para el Municipio</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1673,17 +1673,17 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
       ==================================================================== */}
       {activeSubTab === "iobpas" && (
         <div className="space-y-6">
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-300 dark:border-emerald-500/20 flex items-center justify-center text-emerald-700 dark:text-emerald-400">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     Subnivel 2: IOBPAS (Institutos Oficiales de Beneficencia Pública)
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
                     Art. 23 Ley Nacional de Lotería • Comparativa Hoy en Día (5% Triples / 1% Animalitos s/ Valor Facial) vs. Propuesta Reforma (5% Armonizado s/ GGR para todos)
                   </p>
                 </div>
@@ -1692,41 +1692,41 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
 
             {/* BANNER COMPARATIVO: HOY EN DÍA (SOBRE VALOR FACIAL) vs. PROPUESTA (5% SOBRE GGR TODOS) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-              <div className="p-4 rounded-xl bg-rose-950/25 border border-rose-500/40 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-300 dark:border-rose-500/40 flex items-center justify-between">
                 <div>
-                  <div className="text-[11px] font-mono uppercase font-extrabold text-rose-300">
+                  <div className="text-[11px] font-mono uppercase font-extrabold text-rose-700 dark:text-rose-300">
                     Como está Hoy en Día (Sobre Valor Facial Bruto)
                   </div>
-                  <div className="text-xs text-slate-300 mt-1 font-mono">
+                  <div className="text-xs text-slate-700 dark:text-slate-300 mt-1 font-mono">
                     • Triples (5% s/ Facial): <strong>Bs. {formatBs(triplesVigenteIobpas, 2)}</strong>
                   </div>
-                  <div className="text-xs text-slate-300 font-mono">
+                  <div className="text-xs text-slate-700 dark:text-slate-300 font-mono">
                     • Animalitos (1% s/ Facial): <strong>Bs. {formatBs(animalitosVigenteIobpas, 2)}</strong>
                   </div>
                 </div>
                 <div className="text-right font-mono">
-                  <div className="text-[10px] uppercase text-rose-300 font-bold">Total Hoy (Facial)</div>
-                  <div className="text-lg font-black text-rose-400">
+                  <div className="text-[10px] uppercase text-rose-700 dark:text-rose-300 font-bold">Total Hoy (Facial)</div>
+                  <div className="text-lg font-black text-rose-700 dark:text-rose-400">
                     Bs. {formatBs(totalVigenteIobpas, 2)}
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/40 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-500/40 flex items-center justify-between">
                 <div>
-                  <div className="text-[11px] font-mono uppercase font-extrabold text-emerald-300">
+                  <div className="text-[11px] font-mono uppercase font-extrabold text-emerald-700 dark:text-emerald-300">
                     Propuesta de Reforma (5,00% sobre GGR para Todos)
                   </div>
-                  <div className="text-xs text-slate-300 mt-1 font-mono">
+                  <div className="text-xs text-slate-700 dark:text-slate-300 mt-1 font-mono">
                     • Triples (5% s/ GGR): <strong>Bs. {formatBs(triplesIobpas, 2)}</strong>
                   </div>
-                  <div className="text-xs text-slate-300 font-mono">
+                  <div className="text-xs text-slate-700 dark:text-slate-300 font-mono">
                     • Animalitos (5% s/ GGR): <strong>Bs. {formatBs(animalitosIobpas, 2)}</strong>
                   </div>
                 </div>
                 <div className="text-right font-mono">
-                  <div className="text-[10px] uppercase text-emerald-300 font-bold">Total Propuesta (GGR)</div>
-                  <div className="text-lg font-black text-emerald-400">
+                  <div className="text-[10px] uppercase text-emerald-700 dark:text-emerald-300 font-bold">Total Propuesta (GGR)</div>
+                  <div className="text-lg font-black text-emerald-700 dark:text-emerald-400">
                     Bs. {formatBs(totalIobpasRoyalty, 2)}
                   </div>
                 </div>
@@ -1736,34 +1736,34 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             {/* Tarjetas de Canon por Modalidad con datos reales: HOY EN DÍA vs PROPUESTA 5% GGR */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
               {/* TARJETA 1: TRIPLES */}
-              <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-5">
+              <div className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="text-xs font-bold text-white flex items-center gap-2">
-                    <Dices className="w-4 h-4 text-emerald-400" /> Triples y Terminales Tradicionales
+                  <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Dices className="w-4 h-4 text-emerald-700 dark:text-emerald-400" /> Triples y Terminales Tradicionales
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10.5px] font-mono font-bold text-rose-300 bg-rose-500/15 px-2 py-0.5 rounded-full border border-rose-500/30">
+                    <span className="text-[10.5px] font-mono font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 px-2 py-0.5 rounded-full border border-rose-300 dark:border-rose-500/30">
                       Hoy: 5% Valor Facial
                     </span>
-                    <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                    <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-500/20">
                       Propuesta: 5,00% sobre GGR
                     </span>
                   </div>
                 </div>
-                <div className="space-y-2 text-xs text-slate-400">
+                <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                   <div className="flex justify-between">
                     <span>Venta Facial Triples en Taquilla:</span>
-                    <span className="font-mono text-white font-bold">
+                    <span className="font-mono text-slate-900 dark:text-white font-bold">
                       Bs. {formatBs(triplesSales, 2)}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>(−) Premios Brutos Estimados:</span>
-                    <span className="font-mono text-slate-300">
+                    <span className="font-mono text-slate-700 dark:text-slate-300">
                       -Bs. {formatBs(triplesGrossPrize, 2)}
                     </span>
                   </div>
-                  <div className="flex justify-between font-bold text-emerald-300 pt-1 border-t border-slate-800">
+                  <div className="flex justify-between font-bold text-emerald-700 dark:text-emerald-300 pt-1 border-t border-slate-200 dark:border-slate-800">
                     <span>(=) GGR Triples (Venta − Premios):</span>
                     <span className="font-mono">
                       Bs. {formatBs(triplesGGR, 2)}
@@ -1771,14 +1771,14 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                   </div>
 
                   {/* Comparativa Hoy en Día vs Propuesta */}
-                  <div className="pt-2 border-t border-slate-700 space-y-1.5">
-                    <div className="flex justify-between items-center text-xs font-semibold text-rose-400 bg-rose-950/20 px-2.5 py-1.5 rounded-lg border border-rose-500/30">
+                  <div className="pt-2 border-t border-slate-300 dark:border-slate-700 space-y-1.5">
+                    <div className="flex justify-between items-center text-xs font-semibold text-rose-700 dark:text-rose-400 bg-rose-50/70 dark:bg-rose-950/20 px-2.5 py-1.5 rounded-lg border border-rose-300 dark:border-rose-500/30">
                       <span>Hoy en Día (5% s/ Valor Facial):</span>
                       <span className="font-mono font-bold">
                         Bs. {formatBs(triplesVigenteIobpas, 2)}
                       </span>
                     </div>
-                    <div className="flex justify-between items-center text-sm sm:text-base font-bold text-emerald-400 bg-emerald-950/25 px-2.5 py-2 rounded-lg border border-emerald-500/40">
+                    <div className="flex justify-between items-center text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/25 px-2.5 py-2 rounded-lg border border-emerald-300 dark:border-emerald-500/40">
                       <span>Propuesta Canon IOBPAS (5% s/ GGR):</span>
                       <span className="font-mono font-black">
                         Bs. {formatBs(triplesIobpas, 2)}
@@ -1789,34 +1789,34 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               </div>
 
               {/* TARJETA 2: ANIMALITOS */}
-              <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-5">
+              <div className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="text-xs font-bold text-white flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-400" /> Sorteos de Animalitos (Figuras)
+                  <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-amber-700 dark:text-amber-400" /> Sorteos de Animalitos (Figuras)
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10.5px] font-mono font-bold text-rose-300 bg-rose-500/15 px-2 py-0.5 rounded-full border border-rose-500/30">
+                    <span className="text-[10.5px] font-mono font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 px-2 py-0.5 rounded-full border border-rose-300 dark:border-rose-500/30">
                       Hoy: 1% Valor Facial
                     </span>
-                    <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                    <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-500/20">
                       Propuesta: 5,00% sobre GGR
                     </span>
                   </div>
                 </div>
-                <div className="space-y-2 text-xs text-slate-400">
+                <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                   <div className="flex justify-between">
                     <span>Venta Facial Animalitos en Taquilla:</span>
-                    <span className="font-mono text-white font-bold">
+                    <span className="font-mono text-slate-900 dark:text-white font-bold">
                       Bs. {formatBs(animalitosSales, 2)}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>(−) Premios Brutos Estimados:</span>
-                    <span className="font-mono text-slate-300">
+                    <span className="font-mono text-slate-700 dark:text-slate-300">
                       -Bs. {formatBs(animalitosGrossPrize, 2)}
                     </span>
                   </div>
-                  <div className="flex justify-between font-bold text-amber-300 pt-1 border-t border-slate-800">
+                  <div className="flex justify-between font-bold text-amber-700 dark:text-amber-300 pt-1 border-t border-slate-200 dark:border-slate-800">
                     <span>(=) GGR Animalitos (Venta − Premios):</span>
                     <span className="font-mono">
                       Bs. {formatBs(animalitosGGR, 2)}
@@ -1824,14 +1824,14 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                   </div>
 
                   {/* Comparativa Hoy en Día vs Propuesta */}
-                  <div className="pt-2 border-t border-slate-700 space-y-1.5">
-                    <div className="flex justify-between items-center text-xs font-semibold text-rose-400 bg-rose-950/20 px-2.5 py-1.5 rounded-lg border border-rose-500/30">
+                  <div className="pt-2 border-t border-slate-300 dark:border-slate-700 space-y-1.5">
+                    <div className="flex justify-between items-center text-xs font-semibold text-rose-700 dark:text-rose-400 bg-rose-50/70 dark:bg-rose-950/20 px-2.5 py-1.5 rounded-lg border border-rose-300 dark:border-rose-500/30">
                       <span>Hoy en Día (1% s/ Valor Facial):</span>
                       <span className="font-mono font-bold">
                         Bs. {formatBs(animalitosVigenteIobpas, 2)}
                       </span>
                     </div>
-                    <div className="flex justify-between items-center text-sm sm:text-base font-bold text-emerald-400 bg-emerald-950/25 px-2.5 py-2 rounded-lg border border-emerald-500/40">
+                    <div className="flex justify-between items-center text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/25 px-2.5 py-2 rounded-lg border border-emerald-300 dark:border-emerald-500/40">
                       <span>Propuesta Canon IOBPAS (5% s/ GGR):</span>
                       <span className="font-mono font-black">
                         Bs. {formatBs(animalitosIobpas, 2)}
@@ -1843,16 +1843,16 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             </div>
 
             {/* Panel de Destino Social del Fondo de Beneficencia */}
-            <div className="mt-8 bg-slate-950/90 border border-emerald-500/20 rounded-xl p-5">
+            <div className="mt-8 bg-slate-100 dark:bg-slate-950/90 border border-emerald-300 dark:border-emerald-500/20 rounded-xl p-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                 <div>
-                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                    <Landmark className="w-4 h-4 text-emerald-400" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Landmark className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                     Distribución Auditada del Fondo Social Recaudado (Propuesta 5% sobre GGR Todos)
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
                     Fondo generado por los tickets actuales bajo la Propuesta (5% s/ GGR):{" "}
-                    <span className="font-mono text-emerald-400 font-bold">
+                    <span className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">
                       Bs. {formatBs(totalIobpasRoyalty, 2)}
                     </span>{" "}
                     <span className="text-slate-500 font-mono">
@@ -1863,117 +1863,117 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-800 text-center">
-                  <div className="text-base font-black text-emerald-400 font-mono">
+                <div className="bg-white dark:bg-slate-900/80 p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-center">
+                  <div className="text-base font-black text-emerald-700 dark:text-emerald-400 font-mono">
                     Bs. {formatBs(totalIobpasRoyalty * 0.4, 2)}
                   </div>
-                  <div className="text-xs font-bold text-white mt-1">40% Salud y Hospitales</div>
-                  <div className="text-[10px] text-slate-400 mt-1">Insumos quirúrgicos y oncología</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">40% Salud y Hospitales</div>
+                  <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-1">Insumos quirúrgicos y oncología</div>
                 </div>
-                <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-800 text-center">
-                  <div className="text-base font-black text-blue-400 font-mono">
+                <div className="bg-white dark:bg-slate-900/80 p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-center">
+                  <div className="text-base font-black text-blue-700 dark:text-blue-400 font-mono">
                     Bs. {formatBs(totalIobpasRoyalty * 0.3, 2)}
                   </div>
-                  <div className="text-xs font-bold text-white mt-1">30% Deporte Comunitario</div>
-                  <div className="text-[10px] text-slate-400 mt-1">Canchas y escuelas infantiles</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">30% Deporte Comunitario</div>
+                  <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-1">Canchas y escuelas infantiles</div>
                 </div>
-                <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-800 text-center">
-                  <div className="text-base font-black text-amber-400 font-mono">
+                <div className="bg-white dark:bg-slate-900/80 p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-center">
+                  <div className="text-base font-black text-amber-700 dark:text-amber-400 font-mono">
                     Bs. {formatBs(totalIobpasRoyalty * 0.2, 2)}
                   </div>
-                  <div className="text-xs font-bold text-white mt-1">20% Educación y Becas</div>
-                  <div className="text-[10px] text-slate-400 mt-1">Becas universitarias</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">20% Educación y Becas</div>
+                  <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-1">Becas universitarias</div>
                 </div>
-                <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-800 text-center">
-                  <div className="text-base font-black text-purple-400 font-mono">
+                <div className="bg-white dark:bg-slate-900/80 p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-center">
+                  <div className="text-base font-black text-purple-700 dark:text-purple-400 font-mono">
                     Bs. {formatBs(totalIobpasRoyalty * 0.1, 2)}
                   </div>
-                  <div className="text-xs font-bold text-white mt-1">10% Adulto Mayor</div>
-                  <div className="text-[10px] text-slate-400 mt-1">Comedores y geriátricos</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">10% Adulto Mayor</div>
+                  <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-1">Comedores y geriátricos</div>
                 </div>
               </div>
             </div>
 
             {/* TABLA DE LIQUIDACIÓN POR MODALIDAD Y DESTINO SOCIAL */}
             <div className="mt-8">
-              <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
-                <Table className="w-4 h-4 text-emerald-400" />
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                <Table className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 Matriz de Liquidación IOBPAS: Hoy en Día (5% / 1% Facial) vs. Propuesta (5% s/ GGR Todos)
               </h3>
-              <div className="overflow-x-auto rounded-xl border border-slate-800">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-950 text-slate-400 font-mono text-[11px] border-b border-slate-800">
+                  <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-mono text-[11px] border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="p-3">Modalidad Oficial</th>
                       <th className="p-3 text-right">Venta Facial</th>
-                      <th className="p-3 text-right text-rose-400">Hoy en Día (s/ Facial)</th>
+                      <th className="p-3 text-right text-rose-700 dark:text-rose-400">Hoy en Día (s/ Facial)</th>
                       <th className="p-3 text-right">Premios Brutos</th>
                       <th className="p-3 text-right">GGR (Base Propuesta)</th>
-                      <th className="p-3 text-center text-emerald-400">Alícuota Propuesta</th>
-                      <th className="p-3 text-right text-emerald-400">Propuesta IOBPAS (5% GGR)</th>
+                      <th className="p-3 text-center text-emerald-700 dark:text-emerald-400">Alícuota Propuesta</th>
+                      <th className="p-3 text-right text-emerald-700 dark:text-emerald-400">Propuesta IOBPAS (5% GGR)</th>
                       <th className="p-3 text-right">Salud (40%)</th>
                       <th className="p-3 text-right">Deporte (30%)</th>
                       <th className="p-3 text-right">Educación (20%)</th>
                       <th className="p-3 text-right">Geriátricos (10%)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 bg-slate-900/40 text-slate-300">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 bg-white dark:bg-slate-900/40 text-slate-700 dark:text-slate-300">
                     <tr>
-                      <td className="p-3 font-semibold text-white flex items-center gap-2">
-                        <Dices className="w-3.5 h-3.5 text-emerald-400" /> Triples y Terminales
+                      <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                        <Dices className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> Triples y Terminales
                       </td>
-                      <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(triplesSales, 2)}</td>
-                      <td className="p-3 text-right font-mono text-rose-400 font-bold">
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(triplesSales, 2)}</td>
+                      <td className="p-3 text-right font-mono text-rose-700 dark:text-rose-400 font-bold">
                         Bs. {formatBs(triplesVigenteIobpas, 2)}
-                        <span className="block text-[10px] text-slate-400 font-normal">5,00% s/ Facial</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">5,00% s/ Facial</span>
                       </td>
-                      <td className="p-3 text-right font-mono text-slate-400">-Bs. {formatBs(triplesGrossPrize, 2)}</td>
-                      <td className="p-3 text-right font-mono text-emerald-300 font-bold">Bs. {formatBs(triplesGGR, 2)}</td>
-                      <td className="p-3 text-center font-mono text-emerald-400 font-bold">5,00% s/ GGR</td>
-                      <td className="p-3 text-right font-mono text-emerald-400 font-bold text-sm">
+                      <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">-Bs. {formatBs(triplesGrossPrize, 2)}</td>
+                      <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-300 font-bold">Bs. {formatBs(triplesGGR, 2)}</td>
+                      <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold">5,00% s/ GGR</td>
+                      <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-bold text-sm">
                         Bs. {formatBs(triplesIobpas, 2)}
                       </td>
-                      <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(triplesIobpas * 0.4, 2)}</td>
-                      <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(triplesIobpas * 0.3, 2)}</td>
-                      <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(triplesIobpas * 0.2, 2)}</td>
-                      <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(triplesIobpas * 0.1, 2)}</td>
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(triplesIobpas * 0.4, 2)}</td>
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(triplesIobpas * 0.3, 2)}</td>
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(triplesIobpas * 0.2, 2)}</td>
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(triplesIobpas * 0.1, 2)}</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-white flex items-center gap-2">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Sorteos de Animalitos
+                      <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                        <Sparkles className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" /> Sorteos de Animalitos
                       </td>
-                      <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(animalitosSales, 2)}</td>
-                      <td className="p-3 text-right font-mono text-rose-400 font-bold">
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(animalitosSales, 2)}</td>
+                      <td className="p-3 text-right font-mono text-rose-700 dark:text-rose-400 font-bold">
                         Bs. {formatBs(animalitosVigenteIobpas, 2)}
-                        <span className="block text-[10px] text-slate-400 font-normal">1,00% s/ Facial</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">1,00% s/ Facial</span>
                       </td>
-                      <td className="p-3 text-right font-mono text-slate-400">-Bs. {formatBs(animalitosGrossPrize, 2)}</td>
-                      <td className="p-3 text-right font-mono text-amber-300 font-bold">Bs. {formatBs(animalitosGGR, 2)}</td>
-                      <td className="p-3 text-center font-mono text-emerald-400 font-bold">5,00% s/ GGR</td>
-                      <td className="p-3 text-right font-mono text-emerald-400 font-bold text-sm">
+                      <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">-Bs. {formatBs(animalitosGrossPrize, 2)}</td>
+                      <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-300 font-bold">Bs. {formatBs(animalitosGGR, 2)}</td>
+                      <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold">5,00% s/ GGR</td>
+                      <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-bold text-sm">
                         Bs. {formatBs(animalitosIobpas, 2)}
                       </td>
-                      <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(animalitosIobpas * 0.4, 2)}</td>
-                      <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(animalitosIobpas * 0.3, 2)}</td>
-                      <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(animalitosIobpas * 0.2, 2)}</td>
-                      <td className="p-3 text-right font-mono text-slate-300">Bs. {formatBs(animalitosIobpas * 0.1, 2)}</td>
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(animalitosIobpas * 0.4, 2)}</td>
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(animalitosIobpas * 0.3, 2)}</td>
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(animalitosIobpas * 0.2, 2)}</td>
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">Bs. {formatBs(animalitosIobpas * 0.1, 2)}</td>
                     </tr>
-                    <tr className="bg-slate-950/80 font-bold border-t-2 border-slate-700">
-                      <td className="p-3 text-white">TOTAL CONSOLIDADO IOBPAS</td>
-                      <td className="p-3 text-right font-mono text-white">Bs. {formatBs(totalSales, 2)}</td>
-                      <td className="p-3 text-right font-mono text-rose-400 font-black text-sm">
+                    <tr className="bg-slate-100 dark:bg-slate-950/80 font-bold border-t-2 border-slate-300 dark:border-slate-700">
+                      <td className="p-3 text-slate-900 dark:text-white">TOTAL CONSOLIDADO IOBPAS</td>
+                      <td className="p-3 text-right font-mono text-slate-900 dark:text-white">Bs. {formatBs(totalSales, 2)}</td>
+                      <td className="p-3 text-right font-mono text-rose-700 dark:text-rose-400 font-black text-sm">
                         Bs. {formatBs(totalVigenteIobpas, 2)}
                       </td>
-                      <td className="p-3 text-right font-mono text-slate-300">-Bs. {formatBs(totalGrossPrize, 2)}</td>
-                      <td className="p-3 text-right font-mono text-emerald-300 font-extrabold">Bs. {formatBs(totalGgrNeto, 2)}</td>
-                      <td className="p-3 text-center font-mono text-emerald-400 font-bold">5,00% Todos</td>
-                      <td className="p-3 text-right font-mono text-emerald-400 font-black text-sm">
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">-Bs. {formatBs(totalGrossPrize, 2)}</td>
+                      <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-300 font-extrabold">Bs. {formatBs(totalGgrNeto, 2)}</td>
+                      <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold">5,00% Todos</td>
+                      <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-black text-sm">
                         Bs. {formatBs(totalIobpasRoyalty, 2)}
                       </td>
-                      <td className="p-3 text-right font-mono text-emerald-400 font-bold">Bs. {formatBs(totalIobpasRoyalty * 0.4, 2)}</td>
-                      <td className="p-3 text-right font-mono text-blue-400 font-bold">Bs. {formatBs(totalIobpasRoyalty * 0.3, 2)}</td>
-                      <td className="p-3 text-right font-mono text-amber-400 font-bold">Bs. {formatBs(totalIobpasRoyalty * 0.2, 2)}</td>
-                      <td className="p-3 text-right font-mono text-purple-400 font-bold">Bs. {formatBs(totalIobpasRoyalty * 0.1, 2)}</td>
+                      <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-bold">Bs. {formatBs(totalIobpasRoyalty * 0.4, 2)}</td>
+                      <td className="p-3 text-right font-mono text-blue-700 dark:text-blue-400 font-bold">Bs. {formatBs(totalIobpasRoyalty * 0.3, 2)}</td>
+                      <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400 font-bold">Bs. {formatBs(totalIobpasRoyalty * 0.2, 2)}</td>
+                      <td className="p-3 text-right font-mono text-purple-700 dark:text-purple-400 font-bold">Bs. {formatBs(totalIobpasRoyalty * 0.1, 2)}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1988,19 +1988,19 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
       ==================================================================== */}
       {activeSubTab === "seniat" && (
         <div className="space-y-6">
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/20 flex items-center justify-center text-amber-700 dark:text-amber-400">
                   <Coins className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     Subnivel 3: SENIAT (Impuesto s/ Juegos + Retención 16% IGF)
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
                     Alimentado con la venta actual de taquilla:{" "}
-                    <span className="font-mono text-emerald-400 font-bold">
+                    <span className="font-mono text-emerald-700 dark:text-emerald-400 font-bold">
                       Bs. {formatBs(totalSales, 2)}
                     </span>{" "}
                     • Planilla 99029 (XML)
@@ -2008,10 +2008,10 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30">
                   Juegos: 10% s/ GGR Universal
                 </span>
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">
                   IGF: 16% Pago Único
                 </span>
               </div>
@@ -2020,27 +2020,27 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             {/* Dos pilares de recaudación SENIAT alimentados con taquilla */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
               {/* Pilar 1: Impuesto sobre Juegos 10% GGR */}
-              <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-5">
+              <div className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-white flex items-center gap-2">
-                    <Coins className="w-4 h-4 text-amber-400" /> 1. Impuesto a Juegos de Envite o Azar
+                  <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Coins className="w-4 h-4 text-amber-700 dark:text-amber-400" /> 1. Impuesto a Juegos de Envite o Azar
                   </span>
-                  <span className="text-xs font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">
+                  <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 px-2 py-0.5 rounded">
                     10% s/ GGR del Neto
                   </span>
                 </div>
-                <div className="space-y-2 text-xs text-slate-400">
+                <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                   <div className="flex justify-between">
                     <span>Base Imponible CIAT (GGR Venta − Premios):</span>
-                    <span className="font-mono text-white font-bold">
+                    <span className="font-mono text-slate-900 dark:text-white font-bold">
                       Bs. {formatBs(totalGgrNeto, 2)}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>Alícuota Armonizada (Para Todos los Juegos):</span>
-                    <span className="font-mono text-amber-300">10,00%</span>
+                    <span className="font-mono text-amber-700 dark:text-amber-300">10,00%</span>
                   </div>
-                  <div className="pt-2 border-t border-slate-800 flex justify-between font-bold text-amber-400 text-sm">
+                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between font-bold text-amber-700 dark:text-amber-400 text-sm">
                     <span>Recaudación Directa SENIAT:</span>
                     <span className="font-mono">
                       Bs. {formatBs(totalSeniatGGR, 2)}
@@ -2053,29 +2053,29 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               </div>
 
               {/* Pilar 2: Retención 16% IGF */}
-              <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-5">
+              <div className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-white flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" /> 2. Ganancias Fortuitas (16% IGF)
+                  <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" /> 2. Ganancias Fortuitas (16% IGF)
                   </span>
-                  <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                  <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded">
                     Concepto 077
                   </span>
                 </div>
-                <div className="space-y-2 text-xs text-slate-400">
+                <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                   <div className="flex justify-between">
                     <span>Premios Brutos Acertados (100%):</span>
-                    <span className="font-mono text-white font-bold">
+                    <span className="font-mono text-slate-900 dark:text-white font-bold">
                       Bs. {formatBs(totalGrossPrize, 2)}
                     </span>
                   </div>
-                  <div className="flex justify-between text-slate-400">
+                  <div className="flex justify-between text-slate-600 dark:text-slate-400">
                     <span>Efectivo Pagado al Apostador (84%):</span>
-                    <span className="font-mono text-emerald-400">
+                    <span className="font-mono text-emerald-700 dark:text-emerald-400">
                       Bs. {formatBs(totalNetPaidToWinner, 2)}
                     </span>
                   </div>
-                  <div className="pt-2 border-t border-slate-800 flex justify-between font-bold text-emerald-400 text-sm">
+                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between font-bold text-emerald-700 dark:text-emerald-400 text-sm">
                     <span>Retención 16% Enterada por Operadora:</span>
                     <span className="font-mono">
                       Bs. {formatBs(totalIgf16, 2)}
@@ -2135,13 +2135,13 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
 
             {/* TABLA RESUMEN DE OBLIGACIONES FISCALES SENIAT */}
             <div className="mt-8">
-              <h3 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
-                <Table className="w-4 h-4 text-amber-400" />
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                <Table className="w-4 h-4 text-amber-700 dark:text-amber-400" />
                 Matriz de Obligaciones Tributarias Nacionales SENIAT
               </h3>
-              <div className="overflow-x-auto rounded-xl border border-slate-800">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-950 text-slate-400 font-mono text-[11px] border-b border-slate-800">
+                  <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-mono text-[11px] border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="p-3">Concepto Tributario</th>
                       <th className="p-3">Hecho Imponible</th>
@@ -2149,51 +2149,51 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                       <th className="p-3 text-center">Alícuota</th>
                       <th className="p-3">Agente de Retención / Enteramiento</th>
                       <th className="p-3">Formulario / Canal</th>
-                      <th className="p-3 text-right text-amber-400">Monto Liquidado (Bs.)</th>
+                      <th className="p-3 text-right text-amber-700 dark:text-amber-400">Monto Liquidado (Bs.)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 bg-slate-900/40 text-slate-300">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 bg-white dark:bg-slate-900/40 text-slate-700 dark:text-slate-300">
                     <tr>
-                      <td className="p-3 font-semibold text-white flex items-center gap-2">
-                        <Coins className="w-3.5 h-3.5 text-amber-400" /> Impuesto s/ Actividades de Juegos
+                      <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                        <Coins className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" /> Impuesto s/ Actividades de Juegos
                       </td>
-                      <td className="p-3 text-slate-400">Explotación de juegos de envite y azar</td>
-                      <td className="p-3 text-right font-mono text-emerald-300 font-bold">Bs. {formatBs(totalGgrNeto, 2)}</td>
-                      <td className="p-3 text-center font-mono text-amber-400 font-bold">10,00%</td>
-                      <td className="p-3 text-slate-300">Operadora de Juegos de Lotería</td>
-                      <td className="p-3 text-slate-400">Declaración Mensual Juegos</td>
-                      <td className="p-3 text-right font-mono text-amber-400 font-bold text-sm">
+                      <td className="p-3 text-slate-600 dark:text-slate-400">Explotación de juegos de envite y azar</td>
+                      <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-300 font-bold">Bs. {formatBs(totalGgrNeto, 2)}</td>
+                      <td className="p-3 text-center font-mono text-amber-700 dark:text-amber-400 font-bold">10,00%</td>
+                      <td className="p-3 text-slate-700 dark:text-slate-300">Operadora de Juegos de Lotería</td>
+                      <td className="p-3 text-slate-600 dark:text-slate-400">Declaración Mensual Juegos</td>
+                      <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400 font-bold text-sm">
                         Bs. {formatBs(totalSeniatGGR, 2)}
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-white flex items-center gap-2">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Retención 16% IGF (Concepto 077)
+                      <td className="p-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> Retención 16% IGF (Concepto 077)
                       </td>
-                      <td className="p-3 text-slate-400">Ganancias fortuitas en pago de premios</td>
-                      <td className="p-3 text-right font-mono text-slate-300 font-bold">Bs. {formatBs(totalGrossPrize, 2)}</td>
-                      <td className="p-3 text-center font-mono text-emerald-400 font-bold">16,00%</td>
-                      <td className="p-3 text-emerald-300">Operadora (Agente Único de Red)</td>
-                      <td className="p-3 text-slate-400">Planilla SENIAT 99029 (XML)</td>
-                      <td className="p-3 text-right font-mono text-emerald-400 font-bold text-sm">
+                      <td className="p-3 text-slate-600 dark:text-slate-400">Ganancias fortuitas en pago de premios</td>
+                      <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300 font-bold">Bs. {formatBs(totalGrossPrize, 2)}</td>
+                      <td className="p-3 text-center font-mono text-emerald-700 dark:text-emerald-400 font-bold">16,00%</td>
+                      <td className="p-3 text-emerald-700 dark:text-emerald-300">Operadora (Agente Único de Red)</td>
+                      <td className="p-3 text-slate-600 dark:text-slate-400">Planilla SENIAT 99029 (XML)</td>
+                      <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-bold text-sm">
                         Bs. {formatBs(totalIgf16, 2)}
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-400 flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" /> Impuesto al Valor Agregado (IVA)
+                      <td className="p-3 font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" /> Impuesto al Valor Agregado (IVA)
                       </td>
-                      <td className="p-3 text-slate-400">Venta de boletos y billetes de lotería</td>
-                      <td className="p-3 text-right font-mono text-slate-400">Bs. {formatBs(totalSales, 2)}</td>
-                      <td className="p-3 text-center font-mono text-blue-400">0,00% (Exento)</td>
-                      <td className="p-3 text-slate-400">No Sujeto / Exento de IVA</td>
-                      <td className="p-3 text-slate-400">Art. 16 num. 7 Ley de IVA</td>
-                      <td className="p-3 text-right font-mono text-slate-400">Bs. 0,00</td>
+                      <td className="p-3 text-slate-600 dark:text-slate-400">Venta de boletos y billetes de lotería</td>
+                      <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">Bs. {formatBs(totalSales, 2)}</td>
+                      <td className="p-3 text-center font-mono text-blue-700 dark:text-blue-400">0,00% (Exento)</td>
+                      <td className="p-3 text-slate-600 dark:text-slate-400">No Sujeto / Exento de IVA</td>
+                      <td className="p-3 text-slate-600 dark:text-slate-400">Art. 16 num. 7 Ley de IVA</td>
+                      <td className="p-3 text-right font-mono text-slate-600 dark:text-slate-400">Bs. 0,00</td>
                     </tr>
-                    <tr className="bg-slate-950/80 font-bold border-t-2 border-slate-700">
-                      <td className="p-3 text-white" colSpan={2}>TOTAL RECAUDACIÓN FISCAL TESORO NACIONAL</td>
-                      <td className="p-3 text-right font-mono text-emerald-300" colSpan={4}>Efectividad de Cobro: 100% Criptográfica</td>
-                      <td className="p-3 text-right font-mono text-amber-400 font-black text-base">
+                    <tr className="bg-slate-100 dark:bg-slate-950/80 font-bold border-t-2 border-slate-300 dark:border-slate-700">
+                      <td className="p-3 text-slate-900 dark:text-white" colSpan={2}>TOTAL RECAUDACIÓN FISCAL TESORO NACIONAL</td>
+                      <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-300" colSpan={4}>Efectividad de Cobro: 100% Criptográfica</td>
+                      <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400 font-black text-base">
                         Bs. {formatBs(totalSeniatFiscal, 2)}
                       </td>
                     </tr>
@@ -2210,23 +2210,23 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
       ==================================================================== */}
       {activeSubTab === "conalot" && (
         <div className="space-y-6">
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-300 dark:border-purple-500/20 flex items-center justify-center text-purple-700 dark:text-purple-400">
                   <Layers className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     Subnivel 4: CONALOT (Comisión Nacional de Lotería)
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
                     Ente Regulador MPPEF • Supervisión Telemática • Homologación en el RUNLOT • Control Antifraude
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/10 text-purple-300 border border-purple-500/30">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-300 dark:border-purple-500/30">
                   Punto Taquilla: RUN-AG-0412
                 </span>
               </div>
@@ -2234,56 +2234,56 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
 
             {/* 3 Pilares Regulatorios de la CONALOT */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-              <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-white mb-2">
-                  <Cpu className="w-4 h-4 text-purple-400" /> Tasas de Supervisión y Registro Anual
+              <div className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white mb-2">
+                  <Cpu className="w-4 h-4 text-purple-700 dark:text-purple-400" /> Tasas de Supervisión y Registro Anual
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   Cánones reglamentarios anuales (1 vez al año) por sujeto y elemento registrado en el RUNLOT conectado a la nube del SCFD para costear la infraestructura de auditoría y monitoreo continuo del Estado.
                 </p>
-                <div className="mt-3 text-[11px] font-mono text-purple-300 bg-purple-500/10 p-2 rounded border border-purple-500/20">
+                <div className="mt-3 text-[11px] font-mono text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-500/10 p-2 rounded border border-purple-300 dark:border-purple-500/20">
                   Punto de Venta Homologado: RUN-AG-0412 (Tasa Anual)
                 </div>
               </div>
 
-              <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-white mb-2">
-                  <Server className="w-4 h-4 text-blue-400" /> Homologación RUNLOT de Quioscos
+              <div className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white mb-2">
+                  <Server className="w-4 h-4 text-blue-700 dark:text-blue-400" /> Homologación RUNLOT de Quioscos
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   Certificación técnica de hardware y software: soporte estricto de papel térmico de 80 mm (48 columnas), formato de 15 líneas y sello criptográfico SHA-256 en cada ticket.
                 </p>
-                <div className="mt-3 text-[11px] font-mono text-blue-300 bg-blue-500/10 p-2 rounded border border-blue-500/20">
+                <div className="mt-3 text-[11px] font-mono text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-500/10 p-2 rounded border border-blue-300 dark:border-blue-500/20">
                   Hash Sorteo: {activeTickets[0]?.sha256Hash?.slice(0, 16) || "BFF803FCB670E689"}...
                 </div>
               </div>
 
-              <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-white mb-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" /> Control Antifraude y Auditoría RNG
+              <div className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white mb-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" /> Control Antifraude y Auditoría RNG
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   Cierre de apuestas telemático previo al sorteo, trazabilidad de timestamp e inviolabilidad criptográfica de jugadas para erradicar el juego clandestino y post-sellado.
                 </p>
-                <div className="mt-3 text-[11px] font-mono text-emerald-300 bg-emerald-500/10 p-2 rounded border border-emerald-500/20">
+                <div className="mt-3 text-[11px] font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 p-2 rounded border border-emerald-300 dark:border-emerald-500/20">
                   Estado SCFD: [HTTP 201] Certificado Válido
                 </div>
               </div>
             </div>
 
             {/* SECCIÓN DEL REGISTRO OBLIGATORIO DE LOS 7 SUJETOS / ELEMENTOS RUNLOT */}
-            <div className="mt-8 pt-6 border-t border-slate-800">
+            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
-                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-purple-400" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-purple-700 dark:text-purple-400" />
                     Registro Obligatorio de Sujetos y Elementos en el RUNLOT (7 Categorías)
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
                     Censo y certificación técnica ante la Comisión Nacional de Lotería
                   </p>
                 </div>
-                <span className="text-[11px] font-mono text-purple-300 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+                <span className="text-[11px] font-mono text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-500/10 px-3 py-1 rounded-full border border-purple-300 dark:border-purple-500/20">
                   Resolución CONALOT 002-2026
                 </span>
               </div>
@@ -2309,7 +2309,7 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                         active
                           ? "bg-purple-600 text-white shadow-md shadow-purple-900/40"
-                          : "bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800 hover:border-slate-700"
+                          : "bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
@@ -2320,41 +2320,41 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               </div>
 
               {/* Ficha Detallada de la Categoría RUNLOT Seleccionada */}
-              <div className="bg-slate-950/90 border border-slate-800 rounded-xl p-5">
+              <div className="bg-slate-100 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
                 {activeRunlotCategory === "iobpas" && (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                        <Landmark className="w-4 h-4 text-emerald-400" />
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <Landmark className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                         Categoría 1: Institutos Oficiales de Beneficencia Pública y Asistencia Social (IOBPAS)
                       </h4>
-                      <span className="text-[10px] font-mono text-purple-300 bg-purple-500/15 px-2.5 py-0.5 rounded border border-purple-500/30 font-bold">
+                      <span className="text-[10px] font-mono text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-500/15 px-2.5 py-0.5 rounded border border-purple-300 dark:border-purple-500/30 font-bold">
                         Tasa RUNLOT Anual (1 Vez/Año): Bs. {formatBs(costoRunlotIobpas, 2)} / año
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                       Loterías oficiales creadas mediante Leyes y Decretos Estadales, titulares exclusivos del monopolio de explotación de juegos de envite y azar en sus respectivas jurisdicciones. Sujetas a registro obligatorio anual en el RUNLOT ante la CONALOT.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Requisito RUNLOT:</div>
-                        <div className="text-xs font-bold text-white mt-1">Gaceta Oficial de Creación</div>
-                        <div className="text-[10px] text-emerald-400 font-mono mt-0.5">RUN-IOB-001 • Vigente</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Requisito RUNLOT:</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">Gaceta Oficial de Creación</div>
+                        <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">RUN-IOB-001 • Vigente</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Supervisión CONALOT:</div>
-                        <div className="text-xs font-bold text-white mt-1">Reglamentos de Sorteos</div>
-                        <div className="text-[10px] text-blue-400 font-mono mt-0.5">Homologación Previa</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Supervisión CONALOT:</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">Reglamentos de Sorteos</div>
+                        <div className="text-[10px] text-blue-700 dark:text-blue-400 font-mono mt-0.5">Homologación Previa</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Tasa Registro RUNLOT:</div>
-                        <div className="text-xs font-bold text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotIobpas, 2)} / año</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Tasa Registro RUNLOT:</div>
+                        <div className="text-xs font-bold text-purple-700 dark:text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotIobpas, 2)} / año</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Recaudación Social IOBPAS:</div>
-                        <div className="text-xs font-bold text-emerald-400 font-mono mt-1">5% s/ GGR + Licencias</div>
-                        <div className="text-[10px] text-amber-400 font-mono mt-0.5">Licencias Red: Bs. {formatBs(totalAnualIobpasRed, 0)} / año</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Recaudación Social IOBPAS:</div>
+                        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 font-mono mt-1">5% s/ GGR + Licencias</div>
+                        <div className="text-[10px] text-amber-700 dark:text-amber-400 font-mono mt-0.5">Licencias Red: Bs. {formatBs(totalAnualIobpasRed, 0)} / año</div>
                       </div>
                     </div>
                   </div>
@@ -2363,37 +2363,37 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                 {activeRunlotCategory === "centros_apuestas" && (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                        <Store className="w-4 h-4 text-blue-400" />
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <Store className="w-4 h-4 text-blue-700 dark:text-blue-400" />
                         Categoría 2: Centros de Apuestas (Taquillas y Agencias Emisoras)
                       </h4>
-                      <span className="text-[10px] font-mono text-blue-300 bg-blue-500/15 px-2.5 py-0.5 rounded border border-blue-500/30 font-bold">
+                      <span className="text-[10px] font-mono text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-500/15 px-2.5 py-0.5 rounded border border-blue-300 dark:border-blue-500/30 font-bold">
                         Total Tasas Anuales (1 Vez/Año): Bs. {formatBs(costoRunlotTaquilla + costoIobpasTaquilla, 2)} / año
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                       Locales comerciales abiertos al público donde operan los terminales de venta físicos. Cada taquilla cuenta con un código único de registro (ej. <code>RUN-AG-0412</code>), geolocalización catastral y certificación técnica de la impresora térmica homologada de 80 mm.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Código RUNLOT:</div>
-                        <div className="text-xs font-bold text-white mt-1">RUN-AG-0412</div>
-                        <div className="text-[10px] text-blue-400 font-mono mt-0.5">Centro Apuestas La Favorita</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Código RUNLOT:</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">RUN-AG-0412</div>
+                        <div className="text-[10px] text-blue-700 dark:text-blue-400 font-mono mt-0.5">Centro Apuestas La Favorita</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Tasa RUNLOT (CONALOT):</div>
-                        <div className="text-xs font-bold text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotTaquilla, 2)} / año</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Tasa RUNLOT (CONALOT):</div>
+                        <div className="text-xs font-bold text-purple-700 dark:text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotTaquilla, 2)} / año</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Licencia IOBPAS (Taquilla):</div>
-                        <div className="text-xs font-bold text-emerald-400 font-mono mt-1">Bs. {formatBs(costoIobpasTaquilla, 2)} / año</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Licencia IOBPAS (Taquilla):</div>
+                        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 font-mono mt-1">Bs. {formatBs(costoIobpasTaquilla, 2)} / año</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Carga Total Anual Taquilla:</div>
-                        <div className="text-xs font-bold text-cyan-300 font-mono mt-1">Bs. {formatBs(costoRunlotTaquilla + costoIobpasTaquilla, 2)} / año</div>
-                        <div className="text-[10px] text-emerald-400 font-mono mt-0.5">100% Anual (RUNLOT + IOBPAS)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Carga Total Anual Taquilla:</div>
+                        <div className="text-xs font-bold text-cyan-700 dark:text-cyan-300 font-mono mt-1">Bs. {formatBs(costoRunlotTaquilla + costoIobpasTaquilla, 2)} / año</div>
+                        <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">100% Anual (RUNLOT + IOBPAS)</div>
                       </div>
                     </div>
                   </div>
@@ -2402,37 +2402,37 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                 {activeRunlotCategory === "comercializadoras" && (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                        <Building2 className="w-4 h-4 text-amber-400" />
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <Building2 className="w-4 h-4 text-amber-700 dark:text-amber-400" />
                         Categoría 3: Comercializadoras Intermediarias (Agentes Máster y Redes)
                       </h4>
-                      <span className="text-[10px] font-mono text-amber-300 bg-amber-500/15 px-2.5 py-0.5 rounded border border-amber-500/30 font-bold">
+                      <span className="text-[10px] font-mono text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-2.5 py-0.5 rounded border border-amber-300 dark:border-amber-500/30 font-bold">
                         Total Tasas Anuales (1 Vez/Año): Bs. {formatBs(costoRunlotComercializadora + costoIobpasComercializadora, 2)} / año
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                       Empresas mercantiles encargadas de la distribución, soporte logístico, suministro de consumibles y liquidación de saldos de las taquillas y agencias. Actúan bajo contrato de intermediación por cuenta de terceros (Arts. 32 y 33 de la Providencia SNAT/2026/00093).
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Código RUNLOT:</div>
-                        <div className="text-xs font-bold text-white mt-1">RUN-COM-0089</div>
-                        <div className="text-[10px] text-amber-400 font-mono mt-0.5">Corporación Máster Central C.A.</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Código RUNLOT:</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">RUN-COM-0089</div>
+                        <div className="text-[10px] text-amber-700 dark:text-amber-400 font-mono mt-0.5">Corporación Máster Central C.A.</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Tasa RUNLOT (CONALOT):</div>
-                        <div className="text-xs font-bold text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotComercializadora, 2)} / año</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Tasa RUNLOT (CONALOT):</div>
+                        <div className="text-xs font-bold text-purple-700 dark:text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotComercializadora, 2)} / año</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Licencia IOBPAS:</div>
-                        <div className="text-xs font-bold text-emerald-400 font-mono mt-1">Bs. {formatBs(costoIobpasComercializadora, 2)} / año</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Licencia IOBPAS:</div>
+                        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 font-mono mt-1">Bs. {formatBs(costoIobpasComercializadora, 2)} / año</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Carga Total Anual Comercializadora:</div>
-                        <div className="text-xs font-bold text-amber-300 font-mono mt-1">Bs. {formatBs(costoRunlotComercializadora + costoIobpasComercializadora, 2)} / año</div>
-                        <div className="text-[10px] text-emerald-400 font-mono mt-0.5">100% Anual (RUNLOT + IOBPAS)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Carga Total Anual Comercializadora:</div>
+                        <div className="text-xs font-bold text-amber-700 dark:text-amber-300 font-mono mt-1">Bs. {formatBs(costoRunlotComercializadora + costoIobpasComercializadora, 2)} / año</div>
+                        <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">100% Anual (RUNLOT + IOBPAS)</div>
                       </div>
                     </div>
                   </div>
@@ -2441,37 +2441,37 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                 {activeRunlotCategory === "sistemas_informaticos" && (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                        <Cpu className="w-4 h-4 text-purple-400" />
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <Cpu className="w-4 h-4 text-purple-700 dark:text-purple-400" />
                         Categoría 4: Sistemas Informáticos (Software de Lotería y Plataformas de Apuestas)
                       </h4>
-                      <span className="text-[10px] font-mono text-purple-300 bg-purple-500/15 px-2.5 py-0.5 rounded border border-purple-500/30 font-bold">
+                      <span className="text-[10px] font-mono text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-500/15 px-2.5 py-0.5 rounded border border-purple-300 dark:border-purple-500/30 font-bold">
                         Homologación RUNLOT Anual: Bs. {formatBs(costoRunlotSistemaIT, 2)} / año + Canon {pctGastoITOperadora}%
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                       Plataformas informáticas y servidores centrales transaccionales donde se capturan, procesan y almacenan las jugadas. Requieren certificación de inalterabilidad, timestampping criptográfico, auditoría de hash SHA-256 de compilación y conexión nativa al API SCFD del Estado.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Identificador RUNLOT:</div>
-                        <div className="text-xs font-bold text-white mt-1">SYS-CDAPUESTAS-v4.2</div>
-                        <div className="text-[10px] text-purple-400 font-mono mt-0.5">Certificado RUN-SYS-019</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Identificador RUNLOT:</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">SYS-CDAPUESTAS-v4.2</div>
+                        <div className="text-[10px] text-purple-700 dark:text-purple-400 font-mono mt-0.5">Certificado RUN-SYS-019</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Homologación RUNLOT:</div>
-                        <div className="text-xs font-bold text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotSistemaIT, 2)} / año</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Homologación RUNLOT:</div>
+                        <div className="text-xs font-bold text-purple-700 dark:text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotSistemaIT, 2)} / año</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Canon Tecnológico IT:</div>
-                        <div className="text-xs font-bold text-amber-300 font-mono mt-1">{pctGastoITOperadora}% s/ Venta Facial</div>
-                        <div className="text-[10px] text-emerald-400 font-mono mt-0.5">Asumido por la Operadora</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Canon Tecnológico IT:</div>
+                        <div className="text-xs font-bold text-amber-700 dark:text-amber-300 font-mono mt-1">{pctGastoITOperadora}% s/ Venta Facial</div>
+                        <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">Asumido por la Operadora</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Estándar de Seguridad:</div>
-                        <div className="text-xs font-bold text-white mt-1">ISO/IEC 27001 + SCFD REST</div>
-                        <div className="text-[10px] text-blue-400 font-mono mt-0.5">TLS 1.3 / SHA-256</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Estándar de Seguridad:</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">ISO/IEC 27001 + SCFD REST</div>
+                        <div className="text-[10px] text-blue-700 dark:text-blue-400 font-mono mt-0.5">TLS 1.3 / SHA-256</div>
                       </div>
                     </div>
                   </div>
@@ -2480,37 +2480,37 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                 {activeRunlotCategory === "responsables_informaticos" && (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                        <UserCheck className="w-4 h-4 text-cyan-400" />
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <UserCheck className="w-4 h-4 text-cyan-700 dark:text-cyan-400" />
                         Categoría 5: Responsables Informáticos (Ingenieros y Peritos de Sistemas)
                       </h4>
-                      <span className="text-[10px] font-mono text-cyan-300 bg-cyan-500/15 px-2.5 py-0.5 rounded border border-cyan-500/30 font-bold">
+                      <span className="text-[10px] font-mono text-cyan-700 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-500/15 px-2.5 py-0.5 rounded border border-cyan-300 dark:border-cyan-500/30 font-bold">
                         Registro RUNLOT Anual (1 Vez/Año): Bs. {formatBs(costoRunlotResponsableIT, 2)} / año
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                       Profesionales colegiados (CIV) legalmente juramentados ante la CONALOT como custodios y garantes de la inalterabilidad de la base de datos, del código fuente del software y de la veracidad de los logs telemáticos enviados al Estado.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Registro Profesional:</div>
-                        <div className="text-xs font-bold text-white mt-1">Ing. Sistemas CIV #241.890</div>
-                        <div className="text-[10px] text-cyan-400 font-mono mt-0.5">RUN-PER-890 • Juramentado</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Registro Profesional:</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">Ing. Sistemas CIV #241.890</div>
+                        <div className="text-[10px] text-cyan-700 dark:text-cyan-400 font-mono mt-0.5">RUN-PER-890 • Juramentado</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Tasa Registro RUNLOT:</div>
-                        <div className="text-xs font-bold text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotResponsableIT, 2)} / año</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Tasa Registro RUNLOT:</div>
+                        <div className="text-xs font-bold text-purple-700 dark:text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotResponsableIT, 2)} / año</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Firma Criptográfica:</div>
-                        <div className="text-xs font-bold text-white mt-1">Clave Pública RSA 4096</div>
-                        <div className="text-[10px] text-emerald-400 font-mono mt-0.5">Certificado Digital SUSCERTE</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Firma Criptográfica:</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">Clave Pública RSA 4096</div>
+                        <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">Certificado Digital SUSCERTE</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Responsabilidad Legal:</div>
-                        <div className="text-xs font-bold text-white mt-1">Fiel Custodio / Solidaria</div>
-                        <div className="text-[10px] text-rose-400 font-mono mt-0.5">Ley de Delitos Informáticos</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Responsabilidad Legal:</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">Fiel Custodio / Solidaria</div>
+                        <div className="text-[10px] text-rose-700 dark:text-rose-400 font-mono mt-0.5">Ley de Delitos Informáticos</div>
                       </div>
                     </div>
                   </div>
@@ -2519,37 +2519,37 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                 {activeRunlotCategory === "operadoras" && (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                         Categoría 6: Operadoras de Juegos de Lotería (Concesionarias Oficiales)
                       </h4>
-                      <span className="text-[10px] font-mono text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded border border-emerald-500/30 font-bold">
+                      <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-0.5 rounded border border-emerald-300 dark:border-emerald-500/30 font-bold">
                         Total Concesión Anual (1 Vez/Año): Bs. {formatBs(costoRunlotOperadora + costoIobpasOperadora, 2)} / año
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                       Entidades jurídicas autorizadas que firman los convenios de explotación con las IOBPAS. Asumen el riesgo financiero de la premiación, garantizan el pago de boletos ganadores y actúan como Agente Único de Retención del 16% IGF ante el SENIAT.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Código RUNLOT:</div>
-                        <div className="text-xs font-bold text-white mt-1">RUN-OP-987654</div>
-                        <div className="text-[10px] text-emerald-400 font-mono mt-0.5">Operadora Oficial Lotería C.A.</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Código RUNLOT:</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">RUN-OP-987654</div>
+                        <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">Operadora Oficial Lotería C.A.</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Tasa RUNLOT Operadora:</div>
-                        <div className="text-xs font-bold text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotOperadora, 2)} / año</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Tasa RUNLOT Operadora:</div>
+                        <div className="text-xs font-bold text-purple-700 dark:text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotOperadora, 2)} / año</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Licencia IOBPAS Operadora:</div>
-                        <div className="text-xs font-bold text-emerald-400 font-mono mt-1">Bs. {formatBs(costoIobpasOperadora, 2)} / año</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Licencia IOBPAS Operadora:</div>
+                        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 font-mono mt-1">Bs. {formatBs(costoIobpasOperadora, 2)} / año</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">Pago Único Anual (1 vez/año)</div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Total Cargas Concesión:</div>
-                        <div className="text-xs font-bold text-emerald-300 font-mono mt-1">Bs. {formatBs(costoRunlotOperadora + costoIobpasOperadora, 2)} / año</div>
-                        <div className="text-[10px] text-amber-400 font-mono mt-0.5">100% Anual (RUNLOT + IOBPAS)</div>
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Total Cargas Concesión:</div>
+                        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300 font-mono mt-1">Bs. {formatBs(costoRunlotOperadora + costoIobpasOperadora, 2)} / año</div>
+                        <div className="text-[10px] text-amber-700 dark:text-amber-400 font-mono mt-0.5">100% Anual (RUNLOT + IOBPAS)</div>
                       </div>
                     </div>
                   </div>
@@ -2558,45 +2558,45 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                 {activeRunlotCategory === "juegos" && (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                        <Dices className="w-4 h-4 text-rose-400" />
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <Dices className="w-4 h-4 text-rose-700 dark:text-rose-400" />
                         Categoría 7: Juegos y Modalidades Homologadas ({numJuegos} Juegos: {numJuegosDigital} Digital + {numJuegosEsferas} Esferas)
                       </h4>
-                      <span className="text-[10px] font-mono text-rose-300 bg-rose-500/15 px-2.5 py-0.5 rounded border border-rose-500/30 font-bold">
+                      <span className="text-[10px] font-mono text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 px-2.5 py-0.5 rounded border border-rose-300 dark:border-rose-500/30 font-bold">
                         RUNLOT + SENCAMER ({numJuegos} jgs • 1 Vez/Año): Bs. {formatBs(numJuegos * costoRunlotJuegoOperadora + totalAnualSencamerRed, 2)} / año
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                       Catálogo oficial de modalidades reglamentadas y publicadas en Gaceta Oficial. Cada juego paga su registro anual en Categoría 7 del RUNLOT y su certificación metrológica anual ante SENCAMER (Premiador Digital RNG o Esferas/Balotas).
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Tasa RUNLOT por Juego:</div>
-                        <div className="text-xs font-bold text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotJuegoOperadora, 2)} / año c/u</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Tasa RUNLOT por Juego:</div>
+                        <div className="text-xs font-bold text-purple-700 dark:text-purple-300 font-mono mt-1">Bs. {formatBs(costoRunlotJuegoOperadora, 2)} / año c/u</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">
                           {numJuegos} jgs: Bs. {formatBs(numJuegos * costoRunlotJuegoOperadora, 0)} / año (1 vez/año)
                         </div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">SENCAMER Premiador Digital:</div>
-                        <div className="text-xs font-bold text-cyan-300 font-mono mt-1">Bs. {formatBs(costoSencamerSistemaPremiador, 2)} / año c/u</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">SENCAMER Premiador Digital:</div>
+                        <div className="text-xs font-bold text-cyan-700 dark:text-cyan-300 font-mono mt-1">Bs. {formatBs(costoSencamerSistemaPremiador, 2)} / año c/u</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">
                           Pago Único Anual ({numJuegosDigital} jg. digital)
                         </div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">SENCAMER Esferas / Balotas:</div>
-                        <div className="text-xs font-bold text-cyan-300 font-mono mt-1">Bs. {formatBs(costoSencamerEsferas, 2)} / año c/u</div>
-                        <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">SENCAMER Esferas / Balotas:</div>
+                        <div className="text-xs font-bold text-cyan-700 dark:text-cyan-300 font-mono mt-1">Bs. {formatBs(costoSencamerEsferas, 2)} / año c/u</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono mt-0.5">
                           Pago Único Anual ({numJuegosEsferas} jg. esferas)
                         </div>
                       </div>
-                      <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-800">
-                        <div className="text-[11px] text-slate-400">Total Anual {numJuegos} Juegos Homologados:</div>
-                        <div className="text-xs font-bold text-rose-300 font-mono mt-1">
+                      <div className="bg-white dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400">Total Anual {numJuegos} Juegos Homologados:</div>
+                        <div className="text-xs font-bold text-rose-700 dark:text-rose-300 font-mono mt-1">
                           Bs. {formatBs(numJuegos * costoRunlotJuegoOperadora + totalAnualSencamerRed, 2)} / año
                         </div>
-                        <div className="text-[10px] text-emerald-400 font-mono mt-0.5">
+                        <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">
                           100% Anual (RUNLOT + SENCAMER)
                         </div>
                       </div>
@@ -2609,252 +2609,252 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             {/* TABLA CENSO MAESTRO RUNLOT DE LOS 7 SUJETOS (SOLO TASAS ANUALES - 1 VEZ AL AÑO) */}
             <div className="mt-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Table className="w-4 h-4 text-purple-400" />
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Table className="w-4 h-4 text-purple-700 dark:text-purple-400" />
                   Censo Maestro de Sujetos y Elementos Registrados en el RUNLOT (Todos con Tasa Anual Oficial)
                 </h3>
-                <span className="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/30 font-bold">
+                <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-300 dark:border-emerald-500/30 font-bold">
                   Tasas Grabadas Solo Anualmente (1 Vez al Año • Sincronizadas con Panel de Costos)
                 </span>
               </div>
-              <div className="overflow-x-auto rounded-xl border border-slate-800">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-950 text-slate-400 font-mono text-[11px] border-b border-slate-800">
+                  <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-mono text-[11px] border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="px-2.5 py-3">Categoría RUNLOT</th>
                       <th className="px-2.5 py-3">Código</th>
                       <th className="px-2.5 py-3">Denominación / Sujeto y Parámetro Homologado</th>
                       <th className="px-2.5 py-3 text-center">Estatus</th>
-                      <th className="px-2.5 py-3 text-right text-purple-300">Tasa RUNLOT (Anual)</th>
-                      <th className="px-2.5 py-3 text-right text-emerald-300">Licencia IOBPAS / SENCAMER (Anual)</th>
-                      <th className="px-2.5 py-3 text-right text-amber-300">Total Tasa Anual (1 Vez/Año)</th>
+                      <th className="px-2.5 py-3 text-right text-purple-700 dark:text-purple-300">Tasa RUNLOT (Anual)</th>
+                      <th className="px-2.5 py-3 text-right text-emerald-700 dark:text-emerald-300">Licencia IOBPAS / SENCAMER (Anual)</th>
+                      <th className="px-2.5 py-3 text-right text-amber-700 dark:text-amber-300">Total Tasa Anual (1 Vez/Año)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 bg-slate-900/40 text-slate-300">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 bg-white dark:bg-slate-900/40 text-slate-700 dark:text-slate-300">
                     {/* 1. IOBPAS */}
                     <tr>
-                      <td className="px-2.5 py-2.5 font-semibold text-white whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
-                          <Landmark className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          <Landmark className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                           <span>1. IOBPAS</span>
                         </div>
                       </td>
-                      <td className="px-2.5 py-2.5 font-mono text-emerald-300 whitespace-nowrap">RUN-IOB-001</td>
+                      <td className="px-2.5 py-2.5 font-mono text-emerald-700 dark:text-emerald-300 whitespace-nowrap">RUN-IOB-001</td>
                       <td className="px-2.5 py-2.5">
-                        <div className="font-semibold text-slate-200">Lotería del Zulia (Beneficencia Pública)</div>
-                        <div className="text-[10px] text-slate-400">Gaceta Oficial Estadal #142</div>
+                        <div className="font-semibold text-slate-800 dark:text-slate-200">Lotería del Zulia (Beneficencia Pública)</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400">Gaceta Oficial Estadal #142</div>
                       </td>
                       <td className="px-2.5 py-2.5 text-center">
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-bold">VIGENTE</span>
+                        <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">VIGENTE</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-700 dark:text-purple-300 font-bold whitespace-nowrap">
                         Bs. {formatBs(costoRunlotIobpas, 2)} / año
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-emerald-400 text-[11px] whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-emerald-700 dark:text-emerald-400 text-[11px] whitespace-nowrap">
                         <div>Ente Concedente</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">
                           (Recauda Bs. {formatBs(totalAnualIobpasRed, 0)}/año + 5% GGR)
                         </span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-700 dark:text-amber-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(costoRunlotIobpas, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Pago Único Anual</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Pago Único Anual</span>
                       </td>
                     </tr>
 
                     {/* 2. Centros de Apuestas */}
                     <tr>
-                      <td className="px-2.5 py-2.5 font-semibold text-white whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
-                          <Store className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                          <Store className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400 shrink-0" />
                           <span>2. Centros de Apuestas</span>
                         </div>
                       </td>
-                      <td className="px-2.5 py-2.5 font-mono text-blue-300 whitespace-nowrap">RUN-AG-0412</td>
+                      <td className="px-2.5 py-2.5 font-mono text-blue-700 dark:text-blue-300 whitespace-nowrap">RUN-AG-0412</td>
                       <td className="px-2.5 py-2.5">
-                        <div className="font-semibold text-slate-200">Centro de Apuestas La Favorita (POS)</div>
-                        <div className="text-[10px] text-slate-400">Impresora Térmica 80mm (15 líneas)</div>
+                        <div className="font-semibold text-slate-800 dark:text-slate-200">Centro de Apuestas La Favorita (POS)</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400">Impresora Térmica 80mm (15 líneas)</div>
                       </td>
                       <td className="px-2.5 py-2.5 text-center">
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-blue-500/20 text-blue-300 font-bold">HOMOLOGADO</span>
+                        <span className="px-2 py-0.5 rounded text-[10px] bg-blue-100/80 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 font-bold">HOMOLOGADO</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-700 dark:text-purple-300 font-bold whitespace-nowrap">
                         Bs. {formatBs(costoRunlotTaquilla, 2)} / año
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-emerald-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-emerald-700 dark:text-emerald-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(costoIobpasTaquilla, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Licencia Anual IOBPAS</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Licencia Anual IOBPAS</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-700 dark:text-amber-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(costoRunlotTaquilla + costoIobpasTaquilla, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Pago Único Anual</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Pago Único Anual</span>
                       </td>
                     </tr>
 
                     {/* 3. Comercializadoras */}
                     <tr>
-                      <td className="px-2.5 py-2.5 font-semibold text-white whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
-                          <Building2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                          <Building2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
                           <span>3. Comercializadoras</span>
                         </div>
                       </td>
-                      <td className="px-2.5 py-2.5 font-mono text-amber-300 whitespace-nowrap">RUN-COM-0089</td>
+                      <td className="px-2.5 py-2.5 font-mono text-amber-700 dark:text-amber-300 whitespace-nowrap">RUN-COM-0089</td>
                       <td className="px-2.5 py-2.5">
-                        <div className="font-semibold text-slate-200">Corporación Máster Central C.A.</div>
-                        <div className="text-[10px] text-slate-400">Intermediación Arts. 32-33 / Fianza</div>
+                        <div className="font-semibold text-slate-800 dark:text-slate-200">Corporación Máster Central C.A.</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400">Intermediación Arts. 32-33 / Fianza</div>
                       </td>
                       <td className="px-2.5 py-2.5 text-center">
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 font-bold">CERTIFICADO</span>
+                        <span className="px-2 py-0.5 rounded text-[10px] bg-amber-100/80 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold">CERTIFICADO</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-700 dark:text-purple-300 font-bold whitespace-nowrap">
                         Bs. {formatBs(costoRunlotComercializadora, 2)} / año
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-emerald-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-emerald-700 dark:text-emerald-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(costoIobpasComercializadora, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Licencia Anual IOBPAS</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Licencia Anual IOBPAS</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-700 dark:text-amber-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(costoRunlotComercializadora + costoIobpasComercializadora, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Pago Único Anual</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Pago Único Anual</span>
                       </td>
                     </tr>
 
                     {/* 4. Sistemas Informáticos */}
                     <tr>
-                      <td className="px-2.5 py-2.5 font-semibold text-white whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
-                          <Cpu className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                          <Cpu className="w-3.5 h-3.5 text-purple-700 dark:text-purple-400 shrink-0" />
                           <span>4. Sistemas Informáticos</span>
                         </div>
                       </td>
-                      <td className="px-2.5 py-2.5 font-mono text-purple-300 whitespace-nowrap">RUN-SYS-019</td>
+                      <td className="px-2.5 py-2.5 font-mono text-purple-700 dark:text-purple-300 whitespace-nowrap">RUN-SYS-019</td>
                       <td className="px-2.5 py-2.5">
-                        <div className="font-semibold text-slate-200">SYS-CDAPUESTAS-v4.2 (Motor Lotería)</div>
-                        <div className="text-[10px] text-slate-400">SHA-256: BFF803FCB670E689...</div>
+                        <div className="font-semibold text-slate-800 dark:text-slate-200">SYS-CDAPUESTAS-v4.2 (Motor Lotería)</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400">SHA-256: BFF803FCB670E689...</div>
                       </td>
                       <td className="px-2.5 py-2.5 text-center">
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-purple-500/20 text-purple-300 font-bold">AUDITADO</span>
+                        <span className="px-2 py-0.5 rounded text-[10px] bg-purple-100/80 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 font-bold">AUDITADO</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-700 dark:text-purple-300 font-bold whitespace-nowrap">
                         Bs. {formatBs(costoRunlotSistemaIT, 2)} / año
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-300 text-[11px] whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-700 dark:text-purple-300 text-[11px] whitespace-nowrap">
                         <div>Canon IT: {pctGastoITOperadora}% s/ Venta</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Homologación Anual SCFD</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Homologación Anual SCFD</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-700 dark:text-amber-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(costoRunlotSistemaIT + costoIobpasSistemaIT, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">(+ {pctGastoITOperadora}% Canon s/ Venta)</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">(+ {pctGastoITOperadora}% Canon s/ Venta)</span>
                       </td>
                     </tr>
 
                     {/* 5. Responsables Informáticos */}
                     <tr>
-                      <td className="px-2.5 py-2.5 font-semibold text-white whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
-                          <UserCheck className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                          <UserCheck className="w-3.5 h-3.5 text-cyan-700 dark:text-cyan-400 shrink-0" />
                           <span>5. Resp. Informáticos</span>
                         </div>
                       </td>
-                      <td className="px-2.5 py-2.5 font-mono text-cyan-300 whitespace-nowrap">RUN-PER-890</td>
+                      <td className="px-2.5 py-2.5 font-mono text-cyan-700 dark:text-cyan-300 whitespace-nowrap">RUN-PER-890</td>
                       <td className="px-2.5 py-2.5">
-                        <div className="font-semibold text-slate-200">Ing. de Sistemas Colegiado (CIV #241.890)</div>
-                        <div className="text-[10px] text-slate-400">Firma Digital SUSCERTE RSA-4096</div>
+                        <div className="font-semibold text-slate-800 dark:text-slate-200">Ing. de Sistemas Colegiado (CIV #241.890)</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400">Firma Digital SUSCERTE RSA-4096</div>
                       </td>
                       <td className="px-2.5 py-2.5 text-center">
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-cyan-500/20 text-cyan-300 font-bold">JURAMENTADO</span>
+                        <span className="px-2 py-0.5 rounded text-[10px] bg-cyan-100/80 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-bold">JURAMENTADO</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-700 dark:text-purple-300 font-bold whitespace-nowrap">
                         Bs. {formatBs(costoRunlotResponsableIT, 2)} / año
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-cyan-300 text-[11px] whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-cyan-700 dark:text-cyan-300 text-[11px] whitespace-nowrap">
                         <div>Fiel Custodio SUSCERTE</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Credencial Anual CIV</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Credencial Anual CIV</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-700 dark:text-amber-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(costoRunlotResponsableIT + costoIobpasResponsableIT, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Pago Único Anual</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Pago Único Anual</span>
                       </td>
                     </tr>
 
                     {/* 6. Operadoras */}
                     <tr>
-                      <td className="px-2.5 py-2.5 font-semibold text-white whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
-                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                           <span>6. Operadoras</span>
                         </div>
                       </td>
-                      <td className="px-2.5 py-2.5 font-mono text-emerald-300 whitespace-nowrap">RUN-OP-987654</td>
+                      <td className="px-2.5 py-2.5 font-mono text-emerald-700 dark:text-emerald-300 whitespace-nowrap">RUN-OP-987654</td>
                       <td className="px-2.5 py-2.5">
-                        <div className="font-semibold text-slate-200">Operadora Oficial de Lotería C.A.</div>
-                        <div className="text-[10px] text-slate-400">Agente Único SENIAT / Convenio IOBPAS</div>
+                        <div className="font-semibold text-slate-800 dark:text-slate-200">Operadora Oficial de Lotería C.A.</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400">Agente Único SENIAT / Convenio IOBPAS</div>
                       </td>
                       <td className="px-2.5 py-2.5 text-center">
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-bold">AUTORIZADO</span>
+                        <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold">AUTORIZADO</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-700 dark:text-purple-300 font-bold whitespace-nowrap">
                         Bs. {formatBs(costoRunlotOperadora, 2)} / año
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-emerald-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-emerald-700 dark:text-emerald-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(costoIobpasOperadora, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Licencia Anual IOBPAS</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Licencia Anual IOBPAS</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-700 dark:text-amber-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(costoRunlotOperadora + costoIobpasOperadora, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Pago Único Anual</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Pago Único Anual</span>
                       </td>
                     </tr>
 
                     {/* 7. Juegos y Sorteos */}
                     <tr>
-                      <td className="px-2.5 py-2.5 font-semibold text-white whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
-                          <Dices className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                          <Dices className="w-3.5 h-3.5 text-rose-700 dark:text-rose-400 shrink-0" />
                           <span>7. Juegos y Sorteos</span>
                         </div>
                       </td>
-                      <td className="px-2.5 py-2.5 font-mono text-rose-300 whitespace-nowrap">RUN-MOD-TRIPLES</td>
+                      <td className="px-2.5 py-2.5 font-mono text-rose-700 dark:text-rose-300 whitespace-nowrap">RUN-MOD-TRIPLES</td>
                       <td className="px-2.5 py-2.5">
-                        <div className="font-semibold text-slate-200">Triples Tradicionales (600x) & Animalitos (30x)</div>
-                        <div className="text-[10px] text-slate-400">Tablas de Premios + Metrología SENCAMER</div>
+                        <div className="font-semibold text-slate-800 dark:text-slate-200">Triples Tradicionales (600x) & Animalitos (30x)</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400">Tablas de Premios + Metrología SENCAMER</div>
                       </td>
                       <td className="px-2.5 py-2.5 text-center">
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-rose-500/20 text-rose-300 font-bold">HOMOLOGADO</span>
+                        <span className="px-2 py-0.5 rounded text-[10px] bg-rose-100/80 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold">HOMOLOGADO</span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-purple-700 dark:text-purple-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(numJuegos * costoRunlotJuegoOperadora, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">
                           ({numJuegos} jgs × Bs. {formatBs(costoRunlotJuegoOperadora, 0)})
                         </span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-cyan-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-cyan-700 dark:text-cyan-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(totalAnualSencamerRed, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">
                           (SENCAMER: Dig. {formatBs(costoSencamerSistemaPremiador, 0)} + Esf. {formatBs(costoSencamerEsferas, 0)})
                         </span>
                       </td>
-                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-300 font-bold whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right font-mono text-amber-700 dark:text-amber-300 font-bold whitespace-nowrap">
                         <div>Bs. {formatBs(numJuegos * costoRunlotJuegoOperadora + totalAnualSencamerRed, 2)} / año</div>
-                        <span className="block text-[10px] text-slate-400 font-normal">Pago Único Anual</span>
+                        <span className="block text-[10px] text-slate-600 dark:text-slate-400 font-normal">Pago Único Anual</span>
                       </td>
                     </tr>
 
                     {/* FILA TOTALIZADORA DE LAS 7 CATEGORÍAS (SOLO ANUAL) */}
-                    <tr className="bg-slate-950/90 font-bold border-t-2 border-slate-700">
-                      <td className="px-2.5 py-3 text-white" colSpan={4}>
+                    <tr className="bg-slate-100 dark:bg-slate-950/90 font-bold border-t-2 border-slate-300 dark:border-slate-700">
+                      <td className="px-2.5 py-3 text-slate-900 dark:text-white" colSpan={4}>
                         TOTAL ANUAL CONSOLIDADO (7 CATEGORÍAS RUNLOT + LICENCIAS IOBPAS + SENCAMER • 1 VEZ AL AÑO)
                       </td>
-                      <td className="px-2.5 py-3 text-right font-mono text-purple-300 font-extrabold whitespace-nowrap">
+                      <td className="px-2.5 py-3 text-right font-mono text-purple-700 dark:text-purple-300 font-extrabold whitespace-nowrap">
                         Bs. {formatBs(totalAnualRunlotRed, 2)} / año
                       </td>
-                      <td className="px-2.5 py-3 text-right font-mono text-emerald-300 font-extrabold whitespace-nowrap">
+                      <td className="px-2.5 py-3 text-right font-mono text-emerald-700 dark:text-emerald-300 font-extrabold whitespace-nowrap">
                         Bs. {formatBs(totalAnualIobpasRed + totalAnualSencamerRed, 2)} / año
                       </td>
-                      <td className="px-2.5 py-3 text-right font-mono text-amber-300 font-black text-sm whitespace-nowrap">
+                      <td className="px-2.5 py-3 text-right font-mono text-amber-700 dark:text-amber-300 font-black text-sm whitespace-nowrap">
                         <div>Bs. {formatBs(totalAnualRunlotRed + totalAnualIobpasRed + totalAnualSencamerRed, 2)} / año</div>
-                        <span className="block text-[10px] text-emerald-400 font-mono">
+                        <span className="block text-[10px] text-emerald-700 dark:text-emerald-400 font-mono">
                           100% Tasa Anual Oficial
                         </span>
                       </td>
@@ -2873,10 +2873,10 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
       {activeSubTab === "proyecciones" && (
         <div className="space-y-6">
           {/* PANEL DE CONTROLES DESLIZANTES DINÁMICOS */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 border border-blue-500/30 flex items-center justify-center text-cyan-400">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 border border-blue-300 dark:border-blue-500/30 flex items-center justify-center text-cyan-700 dark:text-cyan-400">
                   <Sliders className="w-5 h-5" />
                 </div>
                 <div>
@@ -2894,16 +2894,16 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                 <button
                   type="button"
                   onClick={handleCopySummary}
-                  className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-xs font-bold text-white rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-sm"
+                  className="px-3.5 py-2 bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-sm"
                 >
                   {copiedSummary ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-400" />
+                      <Check className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                       <span>¡Copiado al Portapapeles!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4 text-blue-400" />
+                      <Copy className="w-4 h-4 text-blue-700 dark:text-blue-400" />
                       <span>Copiar Resumen Ejecutivo</span>
                     </>
                   )}
@@ -3146,7 +3146,7 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                         }`}
                       >
                         <span>{h.label}</span>
-                        <span className={`text-[9px] font-normal ${timeHorizonDays === h.days ? "text-blue-100" : "text-slate-400"}`}>
+                        <span className={`text-[9px] font-normal ${timeHorizonDays === h.days ? "text-blue-100" : "text-slate-600 dark:text-slate-400"}`}>
                           {h.desc}
                         </span>
                       </button>
@@ -3181,7 +3181,7 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                       onClick={() => setModoCargaAnual("contado")}
                       className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                         modoCargaAnual === "contado"
-                          ? "bg-purple-900 text-white shadow-xs font-bold"
+                          ? "bg-purple-900 text-slate-900 dark:text-white shadow-xs font-bold"
                           : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                       }`}
                       title="Graba e imputa el 100% de la tasa anual (1 vez al año)"
@@ -3194,7 +3194,7 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                       onClick={() => setModoCargaAnual("devengo")}
                       className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                         modoCargaAnual === "devengo"
-                          ? "bg-purple-900 text-white shadow-xs font-bold"
+                          ? "bg-purple-900 text-slate-900 dark:text-white shadow-xs font-bold"
                           : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                       }`}
                       title="Divide la tasa anual entre 12 meses si se desea ver el devengo mensual"
@@ -4094,38 +4094,38 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
       {activeSubTab === "colision_rifas" && (
         <div className="space-y-6 animate-fadeIn">
           {/* BANNER PRINCIPAL DE DICTAMEN LEGAL */}
-          <div className="bg-gradient-to-r from-rose-950/70 via-slate-900 to-purple-950/70 border-2 border-rose-500/40 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+          <div className="bg-gradient-to-r from-rose-50 dark:from-rose-950/70 via-slate-50 dark:via-slate-900 to-purple-50 dark:to-purple-950/70 border-2 border-rose-300 dark:border-rose-500/40 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="flex items-start gap-4">
-                <div className="p-3.5 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-400 shrink-0">
+                <div className="p-3.5 rounded-2xl bg-rose-100/80 dark:bg-rose-500/20 border border-rose-300 dark:border-rose-500/40 text-rose-700 dark:text-rose-400 shrink-0">
                   <Scale className="w-8 h-8" />
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 font-extrabold uppercase">
+                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-rose-100/80 dark:bg-rose-500/20 border border-rose-300 dark:border-rose-500/40 text-rose-700 dark:text-rose-300 font-extrabold uppercase">
                       Dictamen Jurídico • Derecho Administrativo & Tributario
                     </span>
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
                       G.O. #42.981 (CONALOT/P/2025-001)
                     </span>
                   </div>
-                  <h3 className="text-xl font-black text-white tracking-tight">
+                  <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
                     Análisis de Colisión Legal: Providencia de Rifas CONALOT/P/2025-001 vs. Ley Nacional de Lotería e IOBPAS
                   </h3>
-                  <p className="text-xs text-slate-300 mt-1 max-w-4xl leading-relaxed">
+                  <p className="text-xs text-slate-700 dark:text-slate-300 mt-1 max-w-4xl leading-relaxed">
                     Evaluación de incompatibilidad estructural entre la regulación de rifas dictada por CONALOT (09/01/2025), el mandato de beneficencia pública regional de las Instituciones Oficiales de Beneficencia Pública y Asistencia Social (IOBPAS), la Reserva Legal Tributaria (Art. 317 CRBV) y la Providencia SENIAT/2026/00093.
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch lg:items-center gap-2 font-mono text-xs shrink-0">
-                <div className="px-3 py-2 bg-slate-950/80 border border-rose-500/30 rounded-xl text-center">
-                  <div className="text-[10px] text-slate-400 uppercase font-sans">Canon IOBPAS en Rifa</div>
-                  <div className="text-rose-400 font-extrabold text-sm">0,00% (Despojo)</div>
+                <div className="px-3 py-2 bg-slate-100 dark:bg-slate-950/80 border border-rose-300 dark:border-rose-500/30 rounded-xl text-center">
+                  <div className="text-[10px] text-slate-600 dark:text-slate-400 uppercase font-sans">Canon IOBPAS en Rifa</div>
+                  <div className="text-rose-700 dark:text-rose-400 font-extrabold text-sm">0,00% (Despojo)</div>
                 </div>
-                <div className="px-3 py-2 bg-slate-950/80 border border-purple-500/30 rounded-xl text-center">
-                  <div className="text-[10px] text-slate-400 uppercase font-sans">Aporte Anticipado CONALOT</div>
-                  <div className="text-purple-400 font-extrabold text-sm">7,00% s/ 100% Emisión</div>
+                <div className="px-3 py-2 bg-slate-100 dark:bg-slate-950/80 border border-purple-300 dark:border-purple-500/30 rounded-xl text-center">
+                  <div className="text-[10px] text-slate-600 dark:text-slate-400 uppercase font-sans">Aporte Anticipado CONALOT</div>
+                  <div className="text-purple-700 dark:text-purple-400 font-extrabold text-sm">7,00% s/ 100% Emisión</div>
                 </div>
               </div>
             </div>
@@ -4134,139 +4134,139 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
           {/* 3 TARJETAS EJECUTIVAS DE CONFLICTO Y SOLUCIÓN */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* TARJETA 1: RESPONSABILIDAD SIN BENEFICIO IOBPAS */}
-            <div className="bg-slate-900 border-2 border-rose-500/30 hover:border-rose-500/60 transition-all rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+            <div className="bg-white dark:bg-slate-900 border-2 border-rose-300 dark:border-rose-500/30 hover:border-rose-500/60 transition-all rounded-2xl p-5 shadow-xl flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-black uppercase px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                  <span className="text-[10px] font-mono font-black uppercase px-2.5 py-1 rounded-lg bg-rose-100/80 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-500/40">
                     Conflicto 1 • Despojo Operativo
                   </span>
-                  <ShieldAlert className="w-5 h-5 text-rose-400" />
+                  <ShieldAlert className="w-5 h-5 text-rose-700 dark:text-rose-400" />
                 </div>
 
-                <h4 className="text-base font-bold text-white flex items-center gap-2">
+                <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>1. Responsabilidad sin Beneficio para las IOBPAS</span>
                 </h4>
 
-                <div className="space-y-3 text-xs text-slate-300 leading-relaxed font-sans">
-                  <div className="p-3 bg-slate-950/70 border border-rose-900/40 rounded-xl">
-                    <p className="font-semibold text-rose-300 mb-1">
+                <div className="space-y-3 text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
+                  <div className="p-3 bg-slate-100 dark:bg-slate-950/70 border border-rose-200 dark:border-rose-900/40 rounded-xl">
+                    <p className="font-semibold text-rose-700 dark:text-rose-300 mb-1">
                       Dependencia técnica de Sorteos Oficiales:
                     </p>
-                    <p className="text-[11px] text-slate-400">
-                      Las rifas autorizadas por CONALOT utilizan obligatoriamente los sorteos oficiales de las IOBPAS (<strong className="text-white">Triple Táchira</strong> para 1.000 números y <strong className="text-white">Súper Gana</strong> para 10.000 números, Art. 7 núms. 6 y 7). El Art. 6 (núms. 3, 5 y 11) del Reglamento de Rifas exige que la apuesta sea respaldada e interconectada al servidor de la IOBPAS para gozar de fe pública.
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                      Las rifas autorizadas por CONALOT utilizan obligatoriamente los sorteos oficiales de las IOBPAS (<strong className="text-slate-900 dark:text-white">Triple Táchira</strong> para 1.000 números y <strong className="text-slate-900 dark:text-white">Súper Gana</strong> para 10.000 números, Art. 7 núms. 6 y 7). El Art. 6 (núms. 3, 5 y 11) del Reglamento de Rifas exige que la apuesta sea respaldada e interconectada al servidor de la IOBPAS para gozar de fe pública.
                     </p>
                   </div>
 
-                  <div className="p-3 bg-slate-950/70 border border-slate-800 rounded-xl">
-                    <p className="font-semibold text-amber-300 mb-1">
+                  <div className="p-3 bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl">
+                    <p className="font-semibold text-amber-700 dark:text-amber-300 mb-1">
                       Asignación del 0% de ingresos y lavado de manos:
                     </p>
-                    <p className="text-[11px] text-slate-400">
-                      Pese a utilizar su infraestructura, marca y fe pública, la Providencia CONALOT/P/2025-001 asigna <strong className="text-rose-400">0% de ingresos</strong> a la IOBPAS. Simultáneamente, en el <strong className="text-white">Art. 31</strong>, CONALOT se exime de toda responsabilidad civil, laboral o mercantil frente a ganadores, dejando a la IOBPAS y al operador expuestos al reclamo público.
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                      Pese a utilizar su infraestructura, marca y fe pública, la Providencia CONALOT/P/2025-001 asigna <strong className="text-rose-700 dark:text-rose-400">0% de ingresos</strong> a la IOBPAS. Simultáneamente, en el <strong className="text-slate-900 dark:text-white">Art. 31</strong>, CONALOT se exime de toda responsabilidad civil, laboral o mercantil frente a ganadores, dejando a la IOBPAS y al operador expuestos al reclamo público.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-rose-400 font-bold flex items-center justify-between">
+              <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono text-rose-700 dark:text-rose-400 font-bold flex items-center justify-between">
                 <span>Vulneración:</span>
-                <span className="text-slate-400">Art. 1 Ley Nacional de Lotería</span>
+                <span className="text-slate-600 dark:text-slate-400">Art. 1 Ley Nacional de Lotería</span>
               </div>
             </div>
 
             {/* TARJETA 2: DESVÍO DEL 7% ANTICIPADO Y RESERVA LEGAL */}
-            <div className="bg-slate-900 border-2 border-purple-500/30 hover:border-purple-500/60 transition-all rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+            <div className="bg-white dark:bg-slate-900 border-2 border-purple-300 dark:border-purple-500/30 hover:border-purple-500/60 transition-all rounded-2xl p-5 shadow-xl flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-black uppercase px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                  <span className="text-[10px] font-mono font-black uppercase px-2.5 py-1 rounded-lg bg-purple-100/80 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-300 dark:border-purple-500/40">
                     Conflicto 2 • Ilegalidad Fiscal
                   </span>
-                  <AlertTriangle className="w-5 h-5 text-purple-400" />
+                  <AlertTriangle className="w-5 h-5 text-purple-700 dark:text-purple-400" />
                 </div>
 
-                <h4 className="text-base font-bold text-white flex items-center gap-2">
+                <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>2. Desvío del 7% Anticipado a CONALOT</span>
                 </h4>
 
-                <div className="space-y-3 text-xs text-slate-300 leading-relaxed font-sans">
-                  <div className="p-3 bg-slate-950/70 border border-purple-900/40 rounded-xl">
-                    <p className="font-semibold text-purple-300 mb-1">
+                <div className="space-y-3 text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
+                  <div className="p-3 bg-slate-100 dark:bg-slate-950/70 border border-purple-200 dark:border-purple-900/40 rounded-xl">
+                    <p className="font-semibold text-purple-700 dark:text-purple-300 mb-1">
                       Exacción previa s/ 100% de la emisión (Art. 28):
                     </p>
-                    <p className="text-[11px] text-slate-400">
-                      CONALOT impone el pago anticipado de un <strong className="text-white">7% sobre el 100% del valor total emitido</strong>, antes de iniciar la venta. Sumado a las tasas de RUNLOT y Solvencia en TCMMV (Art. 32) y un peaje del <strong className="text-white">1,5% s/ ventas brutas</strong> a empresas de software homologado, asfixia al operador antes de generar flujo de caja.
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                      CONALOT impone el pago anticipado de un <strong className="text-slate-900 dark:text-white">7% sobre el 100% del valor total emitido</strong>, antes de iniciar la venta. Sumado a las tasas de RUNLOT y Solvencia en TCMMV (Art. 32) y un peaje del <strong className="text-slate-900 dark:text-white">1,5% s/ ventas brutas</strong> a empresas de software homologado, asfixia al operador antes de generar flujo de caja.
                     </p>
                   </div>
 
-                  <div className="p-3 bg-slate-950/70 border border-slate-800 rounded-xl">
-                    <p className="font-semibold text-amber-300 mb-1">
+                  <div className="p-3 bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl">
+                    <p className="font-semibold text-amber-700 dark:text-amber-300 mb-1">
                       Violación de la Reserva Legal (Art. 317 CRBV):
                     </p>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400">
                       La creación de contribuciones obligatorias mediante providencia administrativa usurpa la competencia legislativa de la AN. Además, estos fondos se concentran en el ente regulador nacional, sustrayéndolos del destino legal originario: los hospitales, ambulatorios y ancianatos de los estados regionales.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-purple-400 font-bold flex items-center justify-between">
+              <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono text-purple-700 dark:text-purple-400 font-bold flex items-center justify-between">
                 <span>Vulneración:</span>
-                <span className="text-slate-400">Art. 317 CRBV & Art. 28 Providencia</span>
+                <span className="text-slate-600 dark:text-slate-400">Art. 317 CRBV & Art. 28 Providencia</span>
               </div>
             </div>
 
             {/* TARJETA 3: SOLUCIÓN DE ARMONIZACIÓN INTEGRAL */}
-            <div className="bg-slate-900 border-2 border-emerald-500/40 hover:border-emerald-500/70 transition-all rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+            <div className="bg-white dark:bg-slate-900 border-2 border-emerald-300 dark:border-emerald-500/40 hover:border-emerald-500/70 transition-all rounded-2xl p-5 shadow-xl flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-black uppercase px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                  <span className="text-[10px] font-mono font-black uppercase px-2.5 py-1 rounded-lg bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/40">
                     Solución de Estado • Propuesta SCFD
                   </span>
-                  <Gavel className="w-5 h-5 text-emerald-400" />
+                  <Gavel className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                 </div>
 
-                <h4 className="text-base font-bold text-white flex items-center gap-2">
+                <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>3. Solución de Armonización Integral (GGR)</span>
                 </h4>
 
-                <div className="space-y-3 text-xs text-slate-300 leading-relaxed font-sans">
-                  <div className="p-3 bg-slate-950/70 border border-emerald-900/40 rounded-xl">
-                    <p className="font-semibold text-emerald-300 mb-1">
+                <div className="space-y-3 text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
+                  <div className="p-3 bg-slate-100 dark:bg-slate-950/70 border border-emerald-200 dark:border-emerald-900/40 rounded-xl">
+                    <p className="font-semibold text-emerald-700 dark:text-emerald-300 mb-1">
                       Gravamen exclusivo sobre GGR Real:
                     </p>
-                    <p className="text-[11px] text-slate-400">
-                      Migrar de la base facial teórica al <strong className="text-white">Gross Gaming Revenue real</strong> (Venta efectiva de boletos menos el costo real de los premios entregados: Vehículo + $1.000 metálico). Elimina el pago anticipado sobre boletos invendidos.
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                      Migrar de la base facial teórica al <strong className="text-slate-900 dark:text-white">Gross Gaming Revenue real</strong> (Venta efectiva de boletos menos el costo real de los premios entregados: Vehículo + $1.000 metálico). Elimina el pago anticipado sobre boletos invendidos.
                     </p>
                   </div>
 
-                  <div className="p-3 bg-slate-950/70 border border-slate-800 rounded-xl">
-                    <p className="font-semibold text-cyan-300 mb-1">
+                  <div className="p-3 bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl">
+                    <p className="font-semibold text-cyan-700 dark:text-cyan-300 mb-1">
                       Restitución a IOBPAS & Red Abierta CDAPUESTAS:
                     </p>
-                    <p className="text-[11px] text-slate-400">
-                      Asignar un <strong className="text-emerald-400">5% del GGR a la IOBPAS</strong> dueña del sorteo. Reemplazar el Art. 27 autorizando a Taquillas y Comercializadoras a vender bajo <strong className="text-white">Cuentas de Terceros (Arts. 32-33 SENIAT)</strong> con fiscalización abierta en tiempo real mediante el switch SYS-CDAPUESTAS / RUNLOT sin peajes confiscatorios del 1,5%.
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                      Asignar un <strong className="text-emerald-700 dark:text-emerald-400">5% del GGR a la IOBPAS</strong> dueña del sorteo. Reemplazar el Art. 27 autorizando a Taquillas y Comercializadoras a vender bajo <strong className="text-slate-900 dark:text-white">Cuentas de Terceros (Arts. 32-33 SENIAT)</strong> con fiscalización abierta en tiempo real mediante el switch SYS-CDAPUESTAS / RUNLOT sin peajes confiscatorios del 1,5%.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-emerald-400 font-bold flex items-center justify-between">
+              <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-between">
                 <span>Fundamento:</span>
-                <span className="text-slate-400">Arts. 32-33 SENIAT / Switch SCFD</span>
+                <span className="text-slate-600 dark:text-slate-400">Arts. 32-33 SENIAT / Switch SCFD</span>
               </div>
             </div>
           </div>
 
           {/* MATRIZ COMPARATIVA DETALLADA DE IMPACTO */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl overflow-hidden">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl overflow-hidden">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <FileText className="w-5 h-5 text-blue-400" />
-                <h4 className="text-sm font-bold text-white uppercase font-mono tracking-wider">
+                <FileText className="w-5 h-5 text-blue-700 dark:text-blue-400" />
+                <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase font-mono tracking-wider">
                   Matriz Comparativa: Régimen CONALOT 2025-001 vs. Reforma Armonizada GGR (CDAPUESTAS)
                 </h4>
               </div>
-              <span className="text-[11px] font-mono text-slate-400">
+              <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
                 5 Puntos Críticos de Conflicto
               </span>
             </div>
@@ -4274,71 +4274,71 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse font-sans">
                 <thead>
-                  <tr className="bg-slate-950 text-slate-400 font-mono text-[11px] uppercase border-b border-slate-800">
+                  <tr className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-mono text-[11px] uppercase border-b border-slate-200 dark:border-slate-800">
                     <th className="p-3">Variable Regulatoria</th>
-                    <th className="p-3 text-rose-300 bg-rose-950/20">Providencia CONALOT/P/2025-001 (Vigente)</th>
-                    <th className="p-3 text-emerald-300 bg-emerald-950/20">Reforma Armonizada GGR (Propuesta CDAPUESTAS)</th>
+                    <th className="p-3 text-rose-700 dark:text-rose-300 bg-rose-50/70 dark:bg-rose-950/20">Providencia CONALOT/P/2025-001 (Vigente)</th>
+                    <th className="p-3 text-emerald-700 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/20">Reforma Armonizada GGR (Propuesta CDAPUESTAS)</th>
                     <th className="p-3">Impacto Sistémico</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y border-t border-slate-800">
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="p-3 font-semibold text-white">Sustento del Sorteo & IOBPAS</td>
-                    <td className="p-3 text-rose-300 font-mono">
+                <tbody className="divide-y border-t border-slate-200 dark:border-slate-800">
+                  <tr className="hover:bg-slate-200 dark:hover:bg-slate-800/30">
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white">Sustento del Sorteo & IOBPAS</td>
+                    <td className="p-3 text-rose-700 dark:text-rose-300 font-mono">
                       Usa sorteos IOBPAS oficiales (Triple Táchira / Súper Gana) con canon de <strong>0,00%</strong>
                     </td>
-                    <td className="p-3 text-emerald-300 font-mono">
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300 font-mono">
                       Convenio formal IOBPAS con canon directo del <strong>5,00% sobre GGR</strong> para Beneficencia
                     </td>
-                    <td className="p-3 text-slate-400">
+                    <td className="p-3 text-slate-600 dark:text-slate-400">
                       Restituye fondos a la salud regional de los estados (Art. 1 Ley Lotería).
                     </td>
                   </tr>
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="p-3 font-semibold text-white">Base de Imposición y Momento</td>
-                    <td className="p-3 text-rose-300 font-mono">
+                  <tr className="hover:bg-slate-200 dark:hover:bg-slate-800/30">
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white">Base de Imposición y Momento</td>
+                    <td className="p-3 text-rose-700 dark:text-rose-300 font-mono">
                       <strong>7% Anticipado s/ 100% Emisión</strong> (Art. 28) antes de vender boletos
                     </td>
-                    <td className="p-3 text-emerald-300 font-mono">
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300 font-mono">
                       <strong>Liquidación Mensual s/ GGR Real</strong> (Boletos efectivamente vendidos - Premios)
                     </td>
-                    <td className="p-3 text-slate-400">
+                    <td className="p-3 text-slate-600 dark:text-slate-400">
                       Garantiza solvencia operativa sin exigir liquidez previa por boletos no vendidos.
                     </td>
                   </tr>
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="p-3 font-semibold text-white">Cadena de Comercialización</td>
-                    <td className="p-3 text-rose-300 font-mono">
+                  <tr className="hover:bg-slate-200 dark:hover:bg-slate-800/30">
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white">Cadena de Comercialización</td>
+                    <td className="p-3 text-rose-700 dark:text-rose-300 font-mono">
                       <strong>Prohibida (Art. 27)</strong>: Operadora debe vender directo al público
                     </td>
-                    <td className="p-3 text-emerald-300 font-mono">
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300 font-mono">
                       <strong>Habilitada</strong>: Taquillas y Comercializadoras bajo Cuentas de Terceros (Arts. 32-33 SENIAT)
                     </td>
-                    <td className="p-3 text-slate-400">
+                    <td className="p-3 text-slate-600 dark:text-slate-400">
                       Protege los puestos de trabajo de la red comercial y formaliza la tributación IAE (2,5%).
                     </td>
                   </tr>
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="p-3 font-semibold text-white">Monitoreo Tecnológico y Costo</td>
-                    <td className="p-3 text-rose-300 font-mono">
+                  <tr className="hover:bg-slate-200 dark:hover:bg-slate-800/30">
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white">Monitoreo Tecnológico y Costo</td>
+                    <td className="p-3 text-rose-700 dark:text-rose-300 font-mono">
                       Exacción obligatoria de <strong>1,5% s/ Ventas Brutas</strong> a software privado
                     </td>
-                    <td className="p-3 text-emerald-300 font-mono">
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300 font-mono">
                       Switch API Abierta <strong>SCFD / RUNLOT</strong> con firma RSA-4096 y auditoría pública
                     </td>
-                    <td className="p-3 text-slate-400">
+                    <td className="p-3 text-slate-600 dark:text-slate-400">
                       Cero peaje confiscatorio privado; plena trazabilidad para el SENIAT e IOBPAS.
                     </td>
                   </tr>
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="p-3 font-semibold text-white">Contradicción de Sorteo Desierto</td>
-                    <td className="p-3 text-rose-300 font-mono">
+                  <tr className="hover:bg-slate-200 dark:hover:bg-slate-800/30">
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white">Contradicción de Sorteo Desierto</td>
+                    <td className="p-3 text-rose-700 dark:text-rose-300 font-mono">
                       <strong>Art. 25 inviable</strong>: Ordena repetir sorteo el mismo día en sorteo ajeno
                     </td>
-                    <td className="p-3 text-emerald-300 font-mono">
+                    <td className="p-3 text-emerald-700 dark:text-emerald-300 font-mono">
                       <strong>Protocolo Notarial</strong>: Balotas de contingencia o prórroga reglada ante Notaría
                     </td>
-                    <td className="p-3 text-slate-400">
+                    <td className="p-3 text-slate-600 dark:text-slate-400">
                       Seguridad jurídica certera para apostadores sin colapsar el sistema.
                     </td>
                   </tr>

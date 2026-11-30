@@ -507,7 +507,7 @@ export const PrizeWithholdingModal: React.FC<PrizeWithholdingModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-3.5 py-1.5 rounded-xl bg-red-100 hover:bg-red-600 dark:bg-red-600/20 border border-red-300 dark:border-red-500/40 text-red-800 hover:text-white dark:text-red-200 font-extrabold text-xs flex items-center gap-1.5 transition-all shadow-sm font-mono cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-red-100 hover:bg-red-600 dark:bg-red-600/20 border border-red-300 dark:border-red-500/40 text-red-800 hover:text-slate-900 dark:hover:text-white dark:text-red-200 font-extrabold text-xs flex items-center gap-1.5 transition-all shadow-sm font-mono cursor-pointer"
                   title="Salir / Cerrar (Esc)"
                 >
                   <X className="w-4 h-4" />
@@ -562,7 +562,7 @@ export const PrizeWithholdingModal: React.FC<PrizeWithholdingModalProps> = ({
             </div>
 
             {/* PESTAÑAS SELECTORAS DE LIQUIDACIÓN */}
-            <div className="flex items-center gap-2 pt-1 border-t border-slate-800/70">
+            <div className="flex items-center gap-2 pt-1 border-t border-slate-200 dark:border-slate-800/70">
               <button
                 type="button"
                 onClick={() => setActiveTab("both")}
@@ -803,9 +803,9 @@ export const PrizeWithholdingModal: React.FC<PrizeWithholdingModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowXmlModal(true)}
-                    className="w-full py-2 px-3 rounded-xl bg-blue-950/60 hover:bg-blue-900/60 border border-blue-500/40 text-blue-300 font-bold text-xs flex items-center justify-center gap-2 transition-all font-mono"
+                    className="w-full py-2 px-3 rounded-xl bg-blue-100 dark:bg-blue-950/60 hover:bg-blue-900/60 border border-blue-300 dark:border-blue-500/40 text-blue-700 dark:text-blue-300 font-bold text-xs flex items-center justify-center gap-2 transition-all font-mono"
                   >
-                    <FileCode2 className="w-4 h-4 text-blue-400" />
+                    <FileCode2 className="w-4 h-4 text-blue-700 dark:text-blue-400" />
                     Generar XML SENIAT Multi-Ticket (Decreto 1.808 - Concepto 077)
                   </button>
 
@@ -1031,15 +1031,15 @@ export const PrizeWithholdingModal: React.FC<PrizeWithholdingModalProps> = ({
       ==================================================================== */}
       {showXmlModal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
-            <div className="flex items-center justify-between px-5 py-3.5 bg-slate-950 border-b border-slate-800">
+          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div className="flex items-center justify-between px-5 py-3.5 bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <FileCode2 className="w-5 h-5 text-emerald-400" />
+                <FileCode2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
                 <div>
-                  <h3 className="text-sm font-bold text-white">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     Archivo XML Oficial SENIAT — Decreto 1.808 (Concepto 077)
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400">
                     {xmlItems.length} registros de retención • Planilla SENIAT 99029 • Retención Total: Bs. {formatIntBs(xmlItems.reduce((a, b) => a + b.montoRetenido, 0))}
                   </p>
                 </div>
@@ -1047,20 +1047,20 @@ export const PrizeWithholdingModal: React.FC<PrizeWithholdingModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowXmlModal(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                className="p-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-4 overflow-y-auto flex-1 font-mono text-xs bg-slate-950/90 text-emerald-300">
+            <div className="p-4 overflow-y-auto flex-1 font-mono text-xs bg-slate-100 dark:bg-slate-950/90 text-emerald-700 dark:text-emerald-300">
               <pre className="whitespace-pre-wrap select-all font-mono leading-relaxed">
                 {generatedXml}
               </pre>
             </div>
 
-            <div className="flex items-center justify-between px-5 py-3 bg-slate-950 border-t border-slate-800">
-              <span className="text-[11px] text-slate-400">
+            <div className="flex items-center justify-between px-5 py-3 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+              <span className="text-[11px] text-slate-600 dark:text-slate-400">
                 Formato UTF-8 • Agente: J-98765432-1 • Alícuota: 16% • Registros: {xmlItems.length}
               </span>
               <div className="flex items-center gap-2">
@@ -1075,7 +1075,7 @@ export const PrizeWithholdingModal: React.FC<PrizeWithholdingModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowXmlModal(false)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs cursor-pointer"
                 >
                   Cerrar
                 </button>

@@ -247,20 +247,20 @@ export default function LlaveMovilPage() {
   // ============================================================================
   if (!isUnlocked || !status) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center p-4">
-        <div className="w-full max-w-sm mx-auto bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-5">
+      <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-center p-4">
+        <div className="w-full max-w-sm mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl space-y-5">
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-300 dark:border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-700 dark:text-emerald-400">
               <Smartphone className="w-7 h-7" />
             </div>
-            <div className="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-bold">
+            <div className="text-[11px] font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-bold">
               LLAVE MÓVIL PRIVADA • PROPIETARIO
             </div>
-            <h1 className="text-lg font-black text-white">
+            <h1 className="text-lg font-black text-slate-900 dark:text-white">
               Control Remoto CDAPUESTAS
             </h1>
-            <p className="text-xs text-slate-400">
-              Ingrese su <strong className="text-white">PIN Maestro Personal</strong> para recibir el código de acceso activo o cortar sesiones en vivo.
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Ingrese su <strong className="text-slate-900 dark:text-white">PIN Maestro Personal</strong> para recibir el código de acceso activo o cortar sesiones en vivo.
             </p>
           </div>
 
@@ -268,8 +268,8 @@ export default function LlaveMovilPage() {
             <div
               className={`p-3 rounded-xl text-xs font-medium border ${
                 feedback.type === "err"
-                  ? "bg-rose-950/80 border-rose-500/50 text-rose-200"
-                  : "bg-emerald-950/80 border-emerald-500/50 text-emerald-200"
+                  ? "bg-rose-100 dark:bg-rose-950/80 border-rose-300 dark:border-rose-500/50 text-rose-800 dark:text-rose-200"
+                  : "bg-emerald-100 dark:bg-emerald-950/80 border-emerald-300 dark:border-emerald-500/50 text-emerald-800 dark:text-emerald-200"
               }`}
             >
               {feedback.text}
@@ -278,11 +278,11 @@ export default function LlaveMovilPage() {
 
           <form onSubmit={handleUnlock} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono uppercase text-slate-300 font-bold mb-1.5">
+              <label className="block text-xs font-mono uppercase text-slate-700 dark:text-slate-300 font-bold mb-1.5">
                 PIN Maestro de Propietario
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-slate-600 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={ownerPin}
@@ -296,12 +296,12 @@ export default function LlaveMovilPage() {
                       ? undefined
                       : ({ WebkitTextSecurity: "disc" } as React.CSSProperties)
                   }
-                  className="w-full pl-10 pr-11 py-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-base font-bold tracking-wider focus:outline-none focus:border-emerald-500"
+                  className="w-full pl-10 pr-11 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono text-base font-bold tracking-wider focus:outline-none focus:border-emerald-500"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPin(!showPin)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-1"
                 >
                   {showPin ? (
                     <EyeOff className="w-4 h-4" />
@@ -312,12 +312,12 @@ export default function LlaveMovilPage() {
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+            <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={rememberPin}
                 onChange={(e) => setRememberPin(e.target.checked)}
-                className="rounded border-slate-700 bg-slate-950 text-emerald-500"
+                className="rounded border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 text-emerald-500"
               />
               <span>Recordar llave maestra en este teléfono</span>
             </label>
@@ -339,19 +339,19 @@ export default function LlaveMovilPage() {
   // VISTA 2: PANEL DE CONTROL REMOTO EN EL TELÉFONO DEL PROPIETARIO
   // ============================================================================
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-3.5 sm:p-5 pb-12">
+    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 p-3.5 sm:p-5 pb-12">
       <div className="max-w-md mx-auto space-y-4">
         {/* Cabecera Móvil */}
-        <div className="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+        <div className="flex items-center justify-between bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+            <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-300 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-400">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold">
                 LLAVE MÓVIL • CDAPUESTAS
               </div>
-              <div className="text-xs font-extrabold text-white">
+              <div className="text-xs font-extrabold text-slate-900 dark:text-white">
                 Control de Acceso Remoto
               </div>
             </div>
@@ -360,7 +360,7 @@ export default function LlaveMovilPage() {
           <button
             type="button"
             onClick={handleLockPhonePanel}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-mono font-bold flex items-center gap-1 border border-slate-700 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-mono font-bold flex items-center gap-1 border border-slate-300 dark:border-slate-700 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Bloquear</span>
@@ -372,8 +372,8 @@ export default function LlaveMovilPage() {
           <div
             className={`p-3 rounded-xl text-xs font-mono font-bold border flex items-center justify-between ${
               feedback.type === "err"
-                ? "bg-rose-950/80 border-rose-500/50 text-rose-200"
-                : "bg-emerald-950/80 border-emerald-500/50 text-emerald-200"
+                ? "bg-rose-100 dark:bg-rose-950/80 border-rose-300 dark:border-rose-500/50 text-rose-800 dark:text-rose-200"
+                : "bg-emerald-100 dark:bg-emerald-950/80 border-emerald-300 dark:border-emerald-500/50 text-emerald-800 dark:text-emerald-200"
             }`}
           >
             <span>{feedback.text}</span>
@@ -388,17 +388,17 @@ export default function LlaveMovilPage() {
         )}
 
         {/* TARJETA 1: VISOR Y RECEPTOR DEL CÓDIGO DE ACCESO ACTIVO */}
-        <div className="bg-slate-900 border-2 border-blue-500/50 rounded-3xl p-5 shadow-xl space-y-4">
+        <div className="bg-white dark:bg-slate-900 border-2 border-blue-300 dark:border-blue-500/50 rounded-3xl p-5 shadow-xl space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-blue-300 font-extrabold flex items-center gap-1.5">
-              <KeyRound className="w-4 h-4 text-blue-400" />
+            <span className="text-[11px] font-mono uppercase tracking-wider text-blue-700 dark:text-blue-300 font-extrabold flex items-center gap-1.5">
+              <KeyRound className="w-4 h-4 text-blue-700 dark:text-blue-400" />
               Código de Acceso Vigente
             </span>
             <span
               className={`text-[10px] font-mono font-black px-2.5 py-0.5 rounded-full border ${
                 status.accessEnabled
-                  ? "bg-emerald-950 text-emerald-300 border-emerald-500/50"
-                  : "bg-rose-950 text-rose-300 border-rose-500/50"
+                  ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/50"
+                  : "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-500/50"
               }`}
             >
               {status.accessEnabled ? "HABILITADO" : "BLOQUEADO"}
@@ -406,16 +406,16 @@ export default function LlaveMovilPage() {
           </div>
 
           {/* Pantalla Grande del Código */}
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-center space-y-1">
-            <div className="text-[10px] font-mono uppercase text-slate-400">
+          <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center space-y-1">
+            <div className="text-[10px] font-mono uppercase text-slate-600 dark:text-slate-400">
               Entregue este código al invitado para entrar:
             </div>
-            <div className="text-2xl sm:text-3xl font-mono font-black tracking-widest text-white select-all py-1">
+            <div className="text-2xl sm:text-3xl font-mono font-black tracking-widest text-slate-900 dark:text-white select-all py-1">
               {status.accessCode}
             </div>
-            <div className="text-[10px] font-mono text-slate-400">
+            <div className="text-[10px] font-mono text-slate-600 dark:text-slate-400">
               Versión #{status.sessionVersion} • Duración:{" "}
-              <strong className="text-emerald-400">
+              <strong className="text-emerald-700 dark:text-emerald-400">
                 {status.tokenDurationMinutes} min
               </strong>
             </div>
@@ -426,16 +426,16 @@ export default function LlaveMovilPage() {
             <button
               type="button"
               onClick={handleCopyCode}
-              className="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-mono font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              className="py-3 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check className="w-4 h-4 text-emerald-400" />
-                  <span className="text-emerald-300">¡Copiado!</span>
+                  <Check className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                  <span className="text-emerald-700 dark:text-emerald-300">¡Copiado!</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-blue-400" />
+                  <Copy className="w-4 h-4 text-blue-700 dark:text-blue-400" />
                   <span>Copiar Código</span>
                 </>
               )}
@@ -465,45 +465,45 @@ export default function LlaveMovilPage() {
         </div>
 
         {/* TARJETA 2: RADAR DE CONEXIÓN EN VIVO Y BOTÓN ROJO DE EXPULSIÓN */}
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-300 font-bold flex items-center gap-1.5">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 font-bold flex items-center gap-1.5">
               <Radio
                 className={`w-4 h-4 ${
                   status.activeGuest?.isOnlineNow
-                    ? "text-emerald-400 animate-pulse"
+                    ? "text-emerald-700 dark:text-emerald-400 animate-pulse"
                     : "text-slate-500"
                 }`}
               />
               Radar de Invitado en Vivo
             </span>
-            <span className="text-[10px] font-mono text-slate-400">
+            <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400">
               Pulso cada 4s
             </span>
           </div>
 
           {status.activeGuest ? (
-            <div className="p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 space-y-1.5 text-xs font-mono">
-              <div className="flex items-center justify-between font-bold text-emerald-300">
+            <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-500/40 space-y-1.5 text-xs font-mono">
+              <div className="flex items-center justify-between font-bold text-emerald-700 dark:text-emerald-300">
                 <span>
                   {status.activeGuest.isOnlineNow
                     ? "🟢 INVITADO VIENDO EL PROYECTO AHORA"
                     : "🟡 SESIÓN ABIERTA RECIENTEMENTE"}
                 </span>
               </div>
-              <div className="text-[11px] text-slate-300">
+              <div className="text-[11px] text-slate-700 dark:text-slate-300">
                 • <strong>IP Invitado:</strong> {status.activeGuest.ip}
               </div>
-              <div className="text-[11px] text-slate-300">
+              <div className="text-[11px] text-slate-700 dark:text-slate-300">
                 • <strong>Huella SHA-256:</strong>{" "}
                 {status.activeGuest.fingerprint}
               </div>
-              <div className="text-[10.5px] text-slate-400 truncate">
+              <div className="text-[10.5px] text-slate-600 dark:text-slate-400 truncate">
                 • <strong>Equipo:</strong> {status.activeGuest.userAgent}
               </div>
             </div>
           ) : (
-            <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-center text-xs font-mono text-slate-400">
+            <div className="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center text-xs font-mono text-slate-600 dark:text-slate-400">
               Ningún invitado conectado en este instante.
             </div>
           )}
@@ -533,10 +533,10 @@ export default function LlaveMovilPage() {
         </div>
 
         {/* TARJETA 3: CLAVE MANUAL Y DURACIÓN DE LA SESIÓN */}
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-4">
           <div className="space-y-2">
-            <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-300 font-bold flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-amber-400" />
+            <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 font-bold flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
               Duración del Permiso del Invitado
             </label>
             <div className="grid grid-cols-4 gap-2 font-mono text-xs">
@@ -556,8 +556,8 @@ export default function LlaveMovilPage() {
                   }
                   className={`py-2 rounded-xl font-bold border transition-all cursor-pointer ${
                     status.tokenDurationMinutes === opt.val
-                      ? "bg-amber-500/25 border-amber-400 text-amber-300"
-                      : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white"
+                      ? "bg-amber-100/80 dark:bg-amber-500/25 border-amber-400 text-amber-700 dark:text-amber-300"
+                      : "bg-slate-100 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
                   {opt.label}
@@ -568,9 +568,9 @@ export default function LlaveMovilPage() {
 
           <form
             onSubmit={handleSaveCustomCode}
-            className="pt-3 border-t border-slate-800 space-y-2.5"
+            className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5"
           >
-            <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-300 font-bold">
+            <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 font-bold">
               O Escribir una Clave Personalizada Manual:
             </label>
             <div className="flex gap-2">
@@ -579,7 +579,7 @@ export default function LlaveMovilPage() {
                 value={customGuestCode}
                 onChange={(e) => setCustomGuestCode(e.target.value)}
                 placeholder="Ej: Invitado2026*"
-                className="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs font-bold focus:outline-none focus:border-blue-500"
+                className="flex-1 px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono text-xs font-bold focus:outline-none focus:border-blue-500"
               />
               <button
                 type="submit"
@@ -593,29 +593,29 @@ export default function LlaveMovilPage() {
         </div>
 
         {/* TARJETA 4: CAMBIAR MI PROPIO PIN MAESTRO DESDE EL CELULAR */}
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden">
           <button
             type="button"
             onClick={() => setShowPinChange(!showPinChange)}
-            className="w-full p-4 flex items-center justify-between text-xs font-mono font-bold text-slate-200 hover:bg-slate-800/50 cursor-pointer"
+            className="w-full p-4 flex items-center justify-between text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800/50 cursor-pointer"
           >
             <span className="flex items-center gap-2">
-              <Lock className="w-4 h-4 text-amber-400" />
+              <Lock className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <span>Cambiar mi PIN Maestro de Propietario</span>
             </span>
             {showPinChange ? (
-              <ChevronUp className="w-4 h-4 text-slate-400" />
+              <ChevronUp className="w-4 h-4 text-slate-600 dark:text-slate-400" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-slate-400" />
+              <ChevronDown className="w-4 h-4 text-slate-600 dark:text-slate-400" />
             )}
           </button>
 
           {showPinChange && (
             <form
               onSubmit={handleSaveNewOwnerPin}
-              className="p-4 pt-0 border-t border-slate-800/80 space-y-3"
+              className="p-4 pt-0 border-t border-slate-200 dark:border-slate-800/80 space-y-3"
             >
-              <p className="text-[11px] text-slate-400 pt-2">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 pt-2">
                 Define el PIN con el que entras desde tu teléfono a esta pantalla (`/llave-movil`).
               </p>
               <input
@@ -626,7 +626,7 @@ export default function LlaveMovilPage() {
                 autoComplete="off"
                 spellCheck={false}
                 style={{ WebkitTextSecurity: "disc" } as React.CSSProperties}
-                className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs font-bold"
+                className="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono text-xs font-bold"
               />
               <input
                 type="text"
@@ -636,7 +636,7 @@ export default function LlaveMovilPage() {
                 autoComplete="off"
                 spellCheck={false}
                 style={{ WebkitTextSecurity: "disc" } as React.CSSProperties}
-                className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs font-bold"
+                className="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono text-xs font-bold"
               />
               <button
                 type="submit"
@@ -651,20 +651,20 @@ export default function LlaveMovilPage() {
 
         {/* TARJETA 5: BITÁCORA RECIENTE DE ACCESOS */}
         {status.accessLogs && status.accessLogs.length > 0 && (
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-2.5">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1.5">
-              <History className="w-3.5 h-3.5 text-blue-400" />
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 space-y-2.5">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 font-bold flex items-center gap-1.5">
+              <History className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
               Últimos Eventos de Seguridad
             </div>
             <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
               {status.accessLogs.slice(0, 8).map((log) => (
                 <div
                   key={log.id}
-                  className="p-2 rounded-xl bg-slate-950 border border-slate-800/80 text-[10.5px] font-mono flex items-start justify-between gap-2"
+                  className="p-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 text-[10.5px] font-mono flex items-start justify-between gap-2"
                 >
                   <span
                     className={
-                      log.success ? "text-slate-300" : "text-rose-400 font-bold"
+                      log.success ? "text-slate-700 dark:text-slate-300" : "text-rose-700 dark:text-rose-400 font-bold"
                     }
                   >
                     {log.event}
