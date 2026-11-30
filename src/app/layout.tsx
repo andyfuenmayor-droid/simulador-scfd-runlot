@@ -3,9 +3,9 @@ import "./globals.css";
 import SecurityGuard from "@/components/SecurityGuard";
 
 export const metadata: Metadata = {
-  title: "Simulador Ejecutivo de Flujo Operativo | Modelo Matemático GGR",
+  title: "Simulador Ejecutivo SCFD / RUNLOT | Mesa Técnica SENIAT • CONALOT",
   description:
-    "Plataforma interactiva de simulación matemática, proyección financiera y arquitectura de red en tiempo real.",
+    "Simulador ejecutivo de reforma tributaria y fiscalización digital en tiempo real bajo estándar CIAT / GGR.",
 };
 
 export default function RootLayout({
@@ -14,18 +14,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="dark" suppressHydrationWarning>
+    <html lang="es" className="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
                 var theme = localStorage.getItem('scfd_theme');
-                if (theme === 'light') {
+                if (theme === 'dark') {
+                  document.documentElement.classList.remove('light');
+                  document.documentElement.classList.add('dark');
+                } else {
                   document.documentElement.classList.remove('dark');
                   document.documentElement.classList.add('light');
-                } else {
-                  document.documentElement.classList.add('dark');
                 }
               } catch (e) {}
             `,
@@ -34,7 +35,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white"
+        className="min-h-screen bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-blue-900 selection:text-white transition-colors duration-150 font-sans"
       >
         <SecurityGuard>{children}</SecurityGuard>
       </body>

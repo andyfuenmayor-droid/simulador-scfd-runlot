@@ -364,7 +364,7 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                   color: "#065f46",
                 }}
               >
-                [ ✓ ] COMPROBANTE HOMOLOGADO SCFD / RUNLOT [ ✓ ]
+                [ COMPROBANTE HOMOLOGADO SCFD / RUNLOT ]
               </div>
 
               {/* Datos de los 3 Niveles en Regla */}
@@ -658,7 +658,7 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
           <Copy className="w-3.5 h-3.5" />
           <span>
             {copiedHash
-              ? "✓ Hash SHA-256 Copiado al Portapapeles"
+              ? "Sello SHA-256 Copiado al Portapapeles"
               : `Copiar Sello Criptográfico SHA-256 (${sha256Hash.slice(0, 16)}...)`}
           </span>
         </button>

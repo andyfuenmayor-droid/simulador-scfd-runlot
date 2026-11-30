@@ -16,6 +16,7 @@ import {
   LogOut,
   Printer,
   QrCode,
+  Scissors,
   Send,
   ShieldCheck,
   UserCheck,
@@ -683,7 +684,7 @@ export const PrizeWithholdingModal: React.FC<PrizeWithholdingModalProps> = ({
                       {triplesTransmitted ? (
                         <>
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-                          <span>✓ Triples Liquidado (Retenido: Bs. {formatIntBs(triplesIgf16)})</span>
+                          <span>Triples Liquidado (Retenido: Bs. {formatIntBs(triplesIgf16)})</span>
                         </>
                       ) : (
                         <>
@@ -772,7 +773,7 @@ export const PrizeWithholdingModal: React.FC<PrizeWithholdingModalProps> = ({
                       {animalitosTransmitted ? (
                         <>
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-                          <span>✓ Animalitos Liquidado (Retenido: Bs. {formatIntBs(animalitosIgf16)})</span>
+                          <span>Animalitos Liquidado (Retenido: Bs. {formatIntBs(animalitosIgf16)})</span>
                         </>
                       ) : (
                         <>
@@ -885,10 +886,10 @@ export const PrizeWithholdingModal: React.FC<PrizeWithholdingModalProps> = ({
                     {/* SEPARADOR ESTÉTICO ENTRE AMBOS TICKETS */}
                     <div className="w-full max-w-[440px] my-5 flex items-center gap-2 sm:gap-3">
                       <div className="flex-1 border-t-2 border-dashed border-slate-400 dark:border-slate-600/70" />
-                      <div className="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-[11px] font-mono font-bold flex items-center gap-2 shadow-md shrink-0">
-                        <span>✂️</span>
+                      <div className="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 text-[11px] font-mono font-bold flex items-center gap-2 shadow-xs shrink-0">
+                        <Scissors className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" />
                         <span>SEPARADOR • CORTE DE PAPEL TÉRMICO (80 MM)</span>
-                        <span>✂️</span>
+                        <Scissors className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" />
                       </div>
                       <div className="flex-1 border-t-2 border-dashed border-slate-400 dark:border-slate-600/70" />
                     </div>

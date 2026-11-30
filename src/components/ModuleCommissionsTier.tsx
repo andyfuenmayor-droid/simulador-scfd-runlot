@@ -163,7 +163,7 @@ export const ModuleCommissionsTier: React.FC<ModuleCommissionsTierProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-extrabold text-white flex items-center gap-1.5">
-                ⚙️ Configuración Dinámica: Escalas de Comisión por Volumen y Participación Net Win
+                Configuración Dinámica: Escalas de Comisión por Volumen y Participación Net Win
               </span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold uppercase">
                 En Vivo

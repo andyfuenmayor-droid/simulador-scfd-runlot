@@ -31,7 +31,10 @@ import {
   Scale,
   Gavel,
   AlertTriangle,
+  BarChart3,
+  CreditCard,
   ShieldAlert,
+  Zap,
 } from "lucide-react";
 import { RecordedPOSTicket, RecordedRaffleTicket } from "@/types/simulator";
 import { Module4RifasTributosProyeccionView } from "./Module4RifasTributosProyeccionView";
@@ -1512,7 +1515,8 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                   </div>
                 </div>
                 <div className="mt-3 text-[11px] text-slate-600 dark:text-slate-400 bg-blue-50/70 dark:bg-slate-900/50 p-2.5 rounded-lg border border-blue-200/80 dark:border-slate-800 leading-relaxed">
-                  💡 <strong>Blindaje Art. 29 num. 1:</strong> La taquilla no tributa sobre los Bs. {formatBs(totalSales, 2)} del ticket facial, sino únicamente sobre los Bs. {formatBs(totalTaquillaComm, 2)} de su comisión mercantil ganada.
+                  <Info className="w-3.5 h-3.5 inline mr-1 text-blue-700 dark:text-blue-400 align-text-bottom" />
+                  <strong>Blindaje Art. 29 num. 1:</strong> La taquilla no tributa sobre los Bs. {formatBs(totalSales, 2)} del ticket facial, sino únicamente sobre los Bs. {formatBs(totalTaquillaComm, 2)} de su comisión mercantil ganada.
                 </div>
               </div>
 
@@ -1561,7 +1565,8 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                   </div>
                 </div>
                 <div className="mt-3 text-[11px] text-slate-600 dark:text-slate-400 bg-amber-50/70 dark:bg-slate-900/50 p-2.5 rounded-lg border border-amber-200/80 dark:border-slate-800 leading-relaxed">
-                  💡 <strong>Blindaje Art. 29 num. 1:</strong> La comercializadora tributa el 2,5% exclusivamente sobre su margen diferencial (spread propio), garantizando que no se compute el valor facial de la red.
+                  <Info className="w-3.5 h-3.5 inline mr-1 text-amber-700 dark:text-amber-400 align-text-bottom" />
+                  <strong>Blindaje Art. 29 num. 1:</strong> La comercializadora tributa el 2,5% exclusivamente sobre su margen diferencial (spread propio), garantizando que no se compute el valor facial de la red.
                 </div>
               </div>
 
@@ -1592,7 +1597,8 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                   </div>
                 </div>
                 <div className="mt-3 text-[11px] text-amber-900 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-500/10 p-2.5 rounded-lg border border-amber-300 dark:border-amber-500/30 leading-relaxed font-medium">
-                  ⚠️ <strong>Prohibición Constitucional:</strong> Gravar el remanente de la Operadora violaría los Arts. 180 y 183 de la CRBV, ya que el GGR puede ser negativo por siniestralidad.
+                  <AlertTriangle className="w-3.5 h-3.5 inline mr-1 text-amber-700 dark:text-amber-400 align-text-bottom" />
+                  <strong>Prohibición Constitucional:</strong> Gravar el remanente de la Operadora violaría los Arts. 180 y 183 de la CRBV, ya que el GGR puede ser negativo por siniestralidad.
                 </div>
               </div>
             </div>
@@ -3173,26 +3179,28 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
                     <button
                       type="button"
                       onClick={() => setModoCargaAnual("contado")}
-                      className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                         modoCargaAnual === "contado"
-                          ? "bg-indigo-600 text-white shadow-sm"
+                          ? "bg-purple-900 text-white shadow-xs font-bold"
                           : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                       }`}
                       title="Graba e imputa el 100% de la tasa anual (1 vez al año)"
                     >
-                      💳 100% Anual (1 vez/año)
+                      <CreditCard className="w-3.5 h-3.5" />
+                      <span>100% Anual (1 vez/año)</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setModoCargaAnual("devengo")}
-                      className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                         modoCargaAnual === "devengo"
-                          ? "bg-indigo-600 text-white shadow-sm"
+                          ? "bg-purple-900 text-white shadow-xs font-bold"
                           : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                       }`}
                       title="Divide la tasa anual entre 12 meses si se desea ver el devengo mensual"
                     >
-                      📊 Prorrateo (÷12)
+                      <BarChart3 className="w-3.5 h-3.5" />
+                      <span>Prorrateo (÷12)</span>
                     </button>
                   </div>
 
@@ -3451,8 +3459,9 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
               {/* Barra inferior resumen de recaudación por licencias anuales vs período */}
               <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl text-xs font-mono border border-slate-200 dark:border-slate-800 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-3 text-slate-600 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 text-[11px]">
-                  <span className="font-bold text-slate-800 dark:text-slate-200">
-                    🏛️ Tarifa Anual Global de la Red (1 Vez al Año):
+                  <span className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                    <Landmark className="w-3.5 h-3.5 text-slate-500" />
+                    <span>Tarifa Anual Global de la Red (1 Vez al Año):</span>
                   </span>
                   <div className="flex flex-wrap items-center gap-4">
                     <span>Tasas RUNLOT Anuales: <strong className="text-purple-700 dark:text-purple-400 font-bold">Bs. {formatBs(totalAnualRunlotRed, 2)}</strong></span>
@@ -3464,7 +3473,8 @@ TOTAL RECAUDACIÓN ESTATAL: Bs. ${formatBs(projTotalRecaudacionPublica, 2)}
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
                   <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
-                    <span>⚡ Carga Imputable al Período ({timeHorizonDays === 1 ? "1 Día" : timeHorizonDays === 30 ? (modoCargaAnual === "devengo" ? "30 Días • Alícuota Mensual ÷12" : "30 Días • Pago 100% Anual") : "1 Año (100%)"}):</span>
+                    <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                    <span>Carga Imputable al Período ({timeHorizonDays === 1 ? "1 Día" : timeHorizonDays === 30 ? (modoCargaAnual === "devengo" ? "30 Días • Alícuota Mensual ÷12" : "30 Días • Pago 100% Anual") : "1 Año (100%)"}):</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-4">
                     <span className="text-slate-600 dark:text-slate-400">RUNLOT Período: <strong className="text-purple-700 dark:text-purple-400 font-bold">Bs. {formatBs(projConalotTotal, 2)}</strong></span>

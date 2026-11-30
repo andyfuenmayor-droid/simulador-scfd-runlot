@@ -24,6 +24,7 @@ import {
   Store,
   Ticket,
   Users,
+  X,
 } from "lucide-react";
 
 interface ModuleMoneyRouteRifasViewProps {
@@ -358,19 +359,19 @@ export const ModuleMoneyRouteRifasView: React.FC<
           MODAL: COMPROBANTE MODELO 3 SENIAT (PREMIOS EN ESPECIE)
       ==================================================================== */}
       {showModelo3Modal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <div className="flex items-center gap-2 text-white font-bold text-sm">
-                <FileText className="w-4 h-4 text-amber-400" />
+        <div className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl max-w-lg w-full p-6 shadow-xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800">
+              <div className="flex items-center gap-2 text-slate-900 dark:text-zinc-100 font-bold text-sm">
+                <FileText className="w-4 h-4 text-purple-900 dark:text-purple-400" />
                 <span>Comprobante de Retención Modelo 3 (SENIAT)</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowModelo3Modal(false)}
-                className="text-slate-400 hover:text-white font-bold p-1"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 p-1 cursor-pointer"
               >
-                ✕
+                <X className="w-4 h-4" />
               </button>
             </div>
 

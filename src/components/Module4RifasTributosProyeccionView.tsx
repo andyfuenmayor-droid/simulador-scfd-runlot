@@ -794,7 +794,7 @@ export const Module4RifasTributosProyeccionView: React.FC<
               >
                 <Download className="w-4 h-4" />
                 <span>
-                  {copiedCsv ? "✓ CSV Descargado" : "Exportar Proyección (CSV)"}
+                  {copiedCsv ? "CSV Descargado" : "Exportar Proyección (CSV)"}
                 </span>
               </button>
             </div>
@@ -1025,7 +1025,7 @@ export const Module4RifasTributosProyeccionView: React.FC<
               </div>
               <div className="text-[10px] text-rose-400 font-semibold pt-1 border-t border-slate-800 flex justify-between">
                 <span>Vigente: $0 USD (Despojo)</span>
-                <span className="text-emerald-400">✓ Restituido</span>
+                <span className="text-emerald-700 dark:text-emerald-400 font-bold">Restituido</span>
               </div>
             </div>
 

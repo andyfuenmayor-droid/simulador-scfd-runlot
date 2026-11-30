@@ -178,9 +178,9 @@ export default function LlaveMovilPage() {
         : "https://simulador.site";
     const text = [
       "*ACCESO AUTORIZADO — SIMULADOR SCFD / RUNLOT*",
-      `🔗 *Enlace:* ${origin}`,
-      `🔑 *Código de Acceso:* ${status.accessCode}`,
-      `⏱️ *Validez de Sesión:* ${status.tokenDurationMinutes} minutos`,
+      `*Enlace:* ${origin}`,
+      `*Código de Acceso:* ${status.accessCode}`,
+      `*Validez de Sesión:* ${status.tokenDurationMinutes} minutos`,
     ].join("\n");
 
     window.open(
@@ -401,7 +401,7 @@ export default function LlaveMovilPage() {
                   : "bg-rose-950 text-rose-300 border-rose-500/50"
               }`}
             >
-              {status.accessEnabled ? "🟢 HABILITADO" : "🔴 BLOQUEADO"}
+              {status.accessEnabled ? "HABILITADO" : "BLOQUEADO"}
             </span>
           </div>
 
@@ -504,7 +504,7 @@ export default function LlaveMovilPage() {
             </div>
           ) : (
             <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-center text-xs font-mono text-slate-400">
-              ⚪ Ningún invitado conectado en este instante.
+              Ningún invitado conectado en este instante.
             </div>
           )}
 
@@ -517,7 +517,7 @@ export default function LlaveMovilPage() {
               className="w-full py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-mono font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-rose-950/70 cursor-pointer"
             >
               <PowerOff className="w-4 h-4" />
-              <span>🛑 Cortar Acceso / Expulsar Invitado Ahora</span>
+              <span>Cortar Acceso / Expulsar Invitado Ahora</span>
             </button>
           ) : (
             <button
@@ -527,7 +527,7 @@ export default function LlaveMovilPage() {
               className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/70 cursor-pointer"
             >
               <Power className="w-4 h-4" />
-              <span>🟢 Rehabilitar Acceso con el Código Actual</span>
+              <span>Rehabilitar Acceso con el Código Actual</span>
             </button>
           )}
         </div>
@@ -571,7 +571,7 @@ export default function LlaveMovilPage() {
             className="pt-3 border-t border-slate-800 space-y-2.5"
           >
             <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-300 font-bold">
-              ✏️ O Escribir una Clave Personalizada Manual:
+              O Escribir una Clave Personalizada Manual:
             </label>
             <div className="flex gap-2">
               <input
@@ -601,7 +601,7 @@ export default function LlaveMovilPage() {
           >
             <span className="flex items-center gap-2">
               <Lock className="w-4 h-4 text-amber-400" />
-              <span>🔐 Cambiar mi PIN Maestro de Propietario</span>
+              <span>Cambiar mi PIN Maestro de Propietario</span>
             </span>
             {showPinChange ? (
               <ChevronUp className="w-4 h-4 text-slate-400" />

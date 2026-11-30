@@ -22,6 +22,7 @@ import {
   Award,
   CheckCircle2,
   Copy,
+  Dices,
   Download,
   FileCode2,
   HelpCircle,
@@ -478,44 +479,47 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
         </div>
 
         {/* SELECTOR SUPERIOR DE PERSPECTIVA: LOTERÍA TRADICIONAL VS RIFAS VS CONSOLIDADO */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-800">
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-200 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 dark:bg-zinc-800 rounded-lg border border-slate-200 dark:border-zinc-700 text-xs font-mono">
             <button
               type="button"
               onClick={() => setIgfViewScope("loteria")}
-              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                 igfViewScope === "loteria"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white dark:bg-zinc-900 text-blue-900 dark:text-blue-300 shadow-xs border border-slate-200 dark:border-zinc-700 font-bold"
+                  : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
-              <span>🎯 Ver Lotería Tradicional</span>
+              <Dices className="w-3.5 h-3.5" />
+              <span>Ver Lotería Tradicional</span>
             </button>
             <button
               type="button"
               onClick={() => setIgfViewScope("rifas")}
-              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                 igfViewScope === "rifas"
-                  ? "bg-purple-600 text-white shadow-sm"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white dark:bg-zinc-900 text-purple-900 dark:text-purple-300 shadow-xs border border-slate-200 dark:border-zinc-700 font-bold"
+                  : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
-              <span>🎟️ Ver Rifas (Vehículo + Metálico)</span>
+              <Ticket className="w-3.5 h-3.5" />
+              <span>Ver Rifas (Vehículo + Metálico)</span>
             </button>
             <button
               type="button"
               onClick={() => setIgfViewScope("consolidado")}
-              className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                 igfViewScope === "consolidado"
-                  ? "bg-emerald-600 text-white shadow-sm"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 shadow-xs border border-slate-200 dark:border-zinc-700 font-bold"
+                  : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
-              <span>🏛️ Consolidado Fiscal SENIAT (Ambos)</span>
+              <Landmark className="w-3.5 h-3.5" />
+              <span>Consolidado Fiscal SENIAT (Ambos)</span>
             </button>
           </div>
 
-          <div className="text-xs font-mono text-slate-400">
+          <div className="text-xs font-mono text-slate-500 dark:text-zinc-400">
             {igfViewScope === "loteria" && (
               <span>Modo: Triples (600x) & Animalitos (30x)</span>
             )}

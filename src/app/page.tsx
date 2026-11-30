@@ -51,11 +51,23 @@ type ActiveTabId =
   | "module4";
 
 export default function SimulatorDashboardPage() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const [ecosystemMode, setEcosystemMode] = useState<EcosystemMode>("loteria");
   const [activeTab, setActiveTab] = useState<ActiveTabId>("module1");
   const [activeModalityId, setActiveModalityId] =
     useState<GameModalityId>("animalitos");
+  const [headerBcvRate, setHeaderBcvRate] = useState<number>(904.45);
+
+  useEffect(() => {
+    fetch("/api/bcv")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.rate === "number" && data.rate > 0) {
+          setHeaderBcvRate(data.rate);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Jugadas activas cargadas por defecto: Tiraje Completo en Triples (1.000 comb.) y Animalitos (38 figuras)
   const [playsByModality, setPlaysByModality] = useState<
@@ -139,14 +151,14 @@ export default function SimulatorDashboardPage() {
   });
 
   useEffect(() => {
-    const savedTheme = (localStorage.getItem("scfd_theme") as "dark" | "light") || "dark";
+    const savedTheme = (localStorage.getItem("scfd_theme") as "dark" | "light") || "light";
     setTheme(savedTheme);
-    if (savedTheme === "light") {
-      document.documentElement.classList.remove("dark");
-      document.documentElement.classList.add("light");
-    } else {
+    if (savedTheme === "dark") {
       document.documentElement.classList.remove("light");
       document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      document.documentElement.classList.add("light");
     }
   }, []);
 
@@ -680,332 +692,204 @@ export default function SimulatorDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 flex flex-col transition-colors">
       {/* ====================================================================
-          HEADER EJECUTIVO DE ALTO NIVEL (MESA TÉCNICA SENIAT / CONALOT)
+          HEADER EJECUTIVO COMPACTO DE 2 LÍNEAS (ESTÁNDAR CIAT / BANCA CENTRAL)
       ==================================================================== */}
-      <header className="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex items-start sm:items-center gap-3.5">
-              <div className="p-2.5 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-400 shrink-0">
-                <ShieldCheck className="w-7 h-7" />
+      <header className="sticky top-0 z-30 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-sm border-b border-slate-200 dark:border-zinc-800 shadow-xs transition-colors">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          {/* LÍNEA 1: Identidad, Switch Ecosistema, Píldoras BCV/Ventas y Toggle de Tema */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 py-2.5 border-b border-slate-100 dark:border-zinc-800/80">
+            {/* Identidad Institucional */}
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-blue-900 dark:text-blue-400 shrink-0">
+                <ShieldCheck className="w-5 h-5" strokeWidth={1.75} />
               </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                  <span className="text-[11px] font-mono font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">
-                    Mesa Técnica SENIAT / CONALOT
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-sm tracking-tight text-slate-900 dark:text-zinc-50 truncate">
+                    Simulador Ejecutivo SCFD / RUNLOT
                   </span>
-                  <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    Providencia SNAT/2026/00093 • Disposición Final Sexta
+                  <span className="hidden lg:inline text-[10px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700">
+                    CIAT Standard
                   </span>
                 </div>
-                <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
-                  Simulador Ejecutivo de Reforma Tributaria y Fiscalización Digital en Tiempo Real (SCFD / RUNLOT)
-                </h1>
+                <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-medium truncate">
+                  Mesa Técnica SENIAT • CONALOT • IOBPAS
+                </p>
               </div>
             </div>
 
-            {/* Indicadores Rápidos de Estado y Selector de Tema */}
-            <div className="flex flex-wrap items-center gap-2.5 text-xs">
+            {/* Switch de Ecosistema Compacto (Lotería Tradicional vs. Rifas CONALOT) - SIN EMOJIS */}
+            <div className="inline-flex p-0.5 bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg shrink-0">
+              <button
+                type="button"
+                onClick={() => setEcosystemMode("loteria")}
+                className={`px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
+                  ecosystemMode === "loteria"
+                    ? "bg-blue-900 text-white dark:bg-blue-600 shadow-xs"
+                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100"
+                }`}
+              >
+                <Printer className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span>Lotería Tradicional</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setEcosystemMode("rifas")}
+                className={`px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
+                  ecosystemMode === "rifas"
+                    ? "bg-purple-900 text-white dark:bg-purple-700 shadow-xs"
+                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100"
+                }`}
+              >
+                <Ticket className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span>Rifas CONALOT</span>
+              </button>
+            </div>
+
+            {/* Píldoras de Estado y Toggle de Tema */}
+            <div className="flex items-center gap-2 text-xs">
+              {/* Tasa Oficial BCV */}
+              <div className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-1.5 font-mono text-[11px]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                <span className="text-slate-500 dark:text-zinc-400 font-medium">BCV:</span>
+                <span className="font-bold text-slate-900 dark:text-zinc-100 tabular-nums">
+                  Bs. {headerBcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+              </div>
+
+              {/* Ventas Registradas en POS */}
+              <div className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-1.5 font-mono text-[11px] hidden sm:flex">
+                <span className="text-slate-500 dark:text-zinc-400 font-medium">
+                  {ecosystemMode === "rifas" ? "Rifas:" : "Ventas:"}
+                </span>
+                <span className="font-bold text-slate-900 dark:text-zinc-100 tabular-nums">
+                  Bs. {formatBs(ecosystemMode === "rifas" ? totalRaffleSalesRecorded : totalSalesRecordedInPOS, 2)}
+                </span>
+              </div>
+
+              {/* Toggle Tema Claro / Oscuro */}
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="px-3 py-1.5 rounded-xl border flex items-center gap-2 transition-all cursor-pointer font-bold text-xs shadow-sm bg-slate-900 border-slate-700 text-slate-200 hover:border-slate-500"
+                className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1.5 text-[11px] font-medium cursor-pointer shadow-xs"
                 title={theme === "dark" ? "Cambiar a Modo Claro" : "Cambiar a Modo Oscuro"}
               >
                 {theme === "dark" ? (
                   <>
-                    <Sun className="w-4 h-4 text-amber-400" />
-                    <span>Modo Claro</span>
+                    <Sun className="w-3.5 h-3.5 text-amber-400" strokeWidth={1.75} />
+                    <span className="hidden sm:inline">Claro</span>
                   </>
                 ) : (
                   <>
-                    <Moon className="w-4 h-4 text-indigo-400" />
-                    <span>Modo Oscuro</span>
+                    <Moon className="w-3.5 h-3.5 text-slate-600" strokeWidth={1.75} />
+                    <span className="hidden sm:inline">Oscuro</span>
                   </>
                 )}
               </button>
-              <div className="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                <span className="font-mono text-slate-300">
-                  {ecosystemMode === "rifas" ? (
-                    <>
-                      Ventas Rifas ({emittedRaffleTickets.length}):{" "}
-                      <strong className="text-purple-400">
-                        Bs. {formatBs(totalRaffleSalesRecorded, 2)}
-                      </strong>{" "}
-                      <span className="text-[11px] text-slate-400">
-                        (${Math.round(totalRaffleSalesRecorded / 40).toLocaleString()} USD)
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      {emittedTickets.length > 0
-                        ? `Ventas Grabadas (${emittedTickets.length}): `
-                        : "Ticket/Tiraje POS: "}
-                      <strong className="text-emerald-400">
-                        Bs. {formatBs(totalSalesRecordedInPOS, 2)}
-                      </strong>
-                    </>
-                  )}
-                </span>
-              </div>
-              <div className="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 font-mono text-slate-300">
-                {ecosystemMode === "rifas" ? (
-                  <span>
-                    Modalidad Activa:{" "}
-                    <strong className="text-purple-400">
-                      Rifas Ocasionales y Permanentes (CONALOT/P/2025-001)
-                    </strong>
-                  </span>
-                ) : (
-                  <span>
-                    Modalidad Activa:{" "}
-                    <strong className="text-blue-400">
-                      {currentModality.shortName} ({currentModality.multiplier}x • Payout {currentModality.standardPayoutPct}%)
-                    </strong>
-                  </span>
-                )}
-              </div>
             </div>
           </div>
 
-          {/* ====================================================================
-              SELECTOR MAESTRO DE ECOSISTEMA (SEGMENTED CONTROL EN EL HEADER)
-              Aislamiento Estricto: Lotería Tradicional vs. Rifas (CONALOT/P/2025-001)
-          ==================================================================== */}
-          <div className="mt-4 pt-3.5 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
-                Ecosistema:
-              </span>
-              <div className="inline-flex p-1 bg-slate-900 border border-slate-700/80 rounded-xl shadow-inner gap-1">
-                <button
-                  type="button"
-                  onClick={() => setEcosystemMode("loteria")}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                    ecosystemMode === "loteria"
-                      ? "bg-blue-600 text-white shadow-md shadow-blue-900/50"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  <span>🎯 Modo 1: Lotería Tradicional (Animalitos 38 / Triples 1.000)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setEcosystemMode("rifas")}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                    ecosystemMode === "rifas"
-                      ? "bg-purple-600 text-white shadow-md shadow-purple-900/50"
-                      : "text-slate-400 hover:text-white"
-                  }`}
-                >
-                  <span>🎟️ Modo 2: Rifas Ocasionales y Permanentes (CONALOT/P/2025-001)</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="text-xs font-mono">
-              {ecosystemMode === "loteria" ? (
-                <span className="text-blue-400">
-                  Marco: Lotería Tradicional • Triples & Animalitos • Cuentas de Terceros
-                </span>
-              ) : (
-                <span className="text-purple-300 font-bold">
-                  Marco: Providencia CONALOT/P/2025-001 • Vehículo 70% + $1.000 Metálico
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Barra de Navegación de los 6 Módulos Interactivos */}
-          <nav className="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          {/* LÍNEA 2: Barra Delgada de 6 Pestañas con Borde Inferior (border-b-2) */}
+          <nav className="flex items-center space-x-1 sm:space-x-6 overflow-x-auto scrollbar-none pt-1">
             <button
               type="button"
               onClick={() => setActiveTab("module1")}
-              className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module1"
                   ? ecosystemMode === "rifas"
-                    ? "bg-purple-600/20 border-purple-500 text-white shadow-md shadow-purple-950/50"
-                    : "bg-blue-600/20 border-blue-500 text-white shadow-md shadow-blue-950/50"
-                  : "bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
+                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
+                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
               }`}
             >
-              {ecosystemMode === "rifas" ? (
-                <Ticket className={`w-4 h-4 shrink-0 ${activeTab === "module1" ? "text-purple-400" : "text-slate-500"}`} />
-              ) : (
-                <Printer className={`w-4 h-4 shrink-0 ${activeTab === "module1" ? "text-blue-400" : "text-slate-500"}`} />
-              )}
-              <div className="flex-1 min-w-0">
-                <div className={`text-[10px] font-mono uppercase tracking-wider font-bold flex items-center justify-between ${
-                  ecosystemMode === "rifas" ? "text-purple-400" : "text-blue-400"
-                }`}>
-                  <span>Módulo 1</span>
-                  {ecosystemMode === "rifas" ? (
-                    <span className="px-1 py-0.2 rounded bg-purple-500/20 text-purple-300 text-[8px]">
-                      {emittedRaffleTickets.length} RIFAS
-                    </span>
-                  ) : (
-                    emittedTickets.length > 0 && (
-                      <span className="px-1 py-0.2 rounded bg-blue-500/20 text-blue-300 text-[8px]">
-                        {emittedTickets.length}
-                      </span>
-                    )
-                  )}
-                </div>
-                <div className="text-xs font-extrabold leading-tight truncate">
-                  {ecosystemMode === "rifas"
-                    ? "Taquilla Rifas (CONALOT/P/2025-001)"
-                    : "Taquilla Lotería Tradicional"}
-                </div>
-              </div>
+              <Printer className="w-4 h-4" strokeWidth={1.75} />
+              <span>{ecosystemMode === "rifas" ? "Taquilla Rifas" : "Taquilla POS"}</span>
+              <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
+                activeTab === "module1"
+                  ? ecosystemMode === "rifas"
+                    ? "bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-300"
+                    : "bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300"
+                  : "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400"
+              }`}>
+                {ecosystemMode === "rifas" ? emittedRaffleTickets.length : emittedTickets.length}
+              </span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab("module2")}
-              className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module2"
-                  ? "bg-blue-600/20 border-blue-500 text-white shadow-md shadow-blue-950/50"
-                  : "bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                  ? ecosystemMode === "rifas"
+                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
+                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
+                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
               }`}
             >
-              <Calculator
-                className={`w-4 h-4 shrink-0 ${
-                  activeTab === "module2"
-                    ? "text-emerald-400"
-                    : "text-slate-500"
-                }`}
-              />
-              <div className="flex-1 min-w-0">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold flex items-center justify-between">
-                  <span>Módulo 2</span>
-                  <span className="px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300 text-[8px]">
-                    {ecosystemMode === "rifas" ? "RIFAS" : "GGR"}
-                  </span>
-                </div>
-                <div className="text-xs font-extrabold leading-tight truncate">
-                  {ecosystemMode === "rifas"
-                    ? "Calculadora Rifas (3 Niveles)"
-                    : "Calculadora 3 Niveles"}
-                </div>
-              </div>
+              <Calculator className="w-4 h-4" strokeWidth={1.75} />
+              <span>{ecosystemMode === "rifas" ? "Calculadora Rifas (3 Niveles)" : "Calculadora 3 Niveles"}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab("module_igf")}
-              className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module_igf"
-                  ? "bg-blue-600/20 border-blue-500 text-white shadow-md shadow-blue-950/50"
-                  : "bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                  ? ecosystemMode === "rifas"
+                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
+                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
+                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
               }`}
             >
-              <ShieldCheck
-                className={`w-4 h-4 shrink-0 ${
-                  activeTab === "module_igf"
-                    ? "text-amber-400"
-                    : "text-slate-500"
-                }`}
-              />
-              <div className="flex-1 min-w-0">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center justify-between">
-                  <span>Módulo 3</span>
-                  <span className="px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 text-[8px]">
-                    16% IGF
-                  </span>
-                </div>
-                <div className="text-xs font-extrabold leading-tight truncate">
-                  {ecosystemMode === "rifas"
-                    ? "Ruta del Dinero IGF (Rifas)"
-                    : "Ruta del Dinero 16%"}
-                </div>
-              </div>
+              <ShieldCheck className="w-4 h-4" strokeWidth={1.75} />
+              <span>Ruta del Dinero 16% IGF</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab("module_tributos")}
-              className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module_tributos"
-                  ? "bg-blue-600/20 border-blue-500 text-white shadow-md shadow-blue-950/50 ring-1 ring-blue-400"
-                  : "bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                  ? ecosystemMode === "rifas"
+                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
+                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
+                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
               }`}
             >
-              <Building2
-                className={`w-4 h-4 shrink-0 ${
-                  activeTab === "module_tributos"
-                    ? "text-cyan-400"
-                    : "text-slate-500"
-                }`}
-              />
-              <div className="flex-1 min-w-0">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold flex items-center justify-between">
-                  <span>Módulo 4</span>
-                  <span className="px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300 text-[8px]">
-                    {ecosystemMode === "rifas" ? "RIFAS" : "4 Entes"}
-                  </span>
-                </div>
-                <div className="text-xs font-extrabold leading-tight truncate">
-                  {ecosystemMode === "rifas"
-                    ? "Tributos & Proyección Rifas"
-                    : "Tributos & Proyección"}
-                </div>
-              </div>
+              <Building2 className="w-4 h-4" strokeWidth={1.75} />
+              <span>{ecosystemMode === "rifas" ? "Tributos & Proyección Rifas" : "Tributos & Proyección"}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab("module3")}
-              className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module3"
-                  ? "bg-indigo-600/20 border-indigo-500 text-white shadow-md shadow-indigo-950/50"
-                  : "bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                  ? ecosystemMode === "rifas"
+                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
+                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
+                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
               }`}
             >
-              <Network
-                className={`w-4 h-4 shrink-0 ${
-                  activeTab === "module3" ? "text-indigo-400" : "text-slate-500"
-                }`}
-              />
-              <div className="flex-1 min-w-0">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-indigo-400 font-bold flex items-center justify-between">
-                  <span>Módulo 5</span>
-                  <span className="px-1 py-0.2 rounded bg-indigo-500/20 text-indigo-300 text-[8px]">
-                    Switch
-                  </span>
-                </div>
-                <div className="text-xs font-extrabold leading-tight truncate">
-                  Switch Transaccional
-                </div>
-              </div>
+              <Network className="w-4 h-4" strokeWidth={1.75} />
+              <span>Switch Transaccional</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab("module4")}
-              className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              className={`pb-2 pt-2 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === "module4"
-                  ? "bg-blue-600/20 border-blue-500 text-white shadow-md shadow-blue-950/50"
-                  : "bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                  ? ecosystemMode === "rifas"
+                    ? "border-purple-900 text-purple-900 dark:border-purple-400 dark:text-purple-400"
+                    : "border-blue-900 text-blue-900 dark:border-blue-400 dark:text-blue-400"
+                  : "border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-zinc-700"
               }`}
             >
-              <CalendarClock
-                className={`w-4 h-4 shrink-0 ${
-                  activeTab === "module4"
-                    ? "text-emerald-400"
-                    : "text-slate-500"
-                }`}
-              />
-              <div className="flex-1 min-w-0">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
-                  Módulo 6
-                </div>
-                <div className="text-xs font-extrabold leading-tight truncate">
-                  Hoja de Ruta 180 Días
-                </div>
-              </div>
+              <CalendarClock className="w-4 h-4" strokeWidth={1.75} />
+              <span>Hoja de Ruta 180 Días</span>
             </button>
           </nav>
         </div>
@@ -1093,17 +977,17 @@ export default function SimulatorDashboardPage() {
       </main>
 
       {/* ====================================================================
-          FOOTER EJECUTIVO INSTITUCIONAL
+          FOOTER EJECUTIVO INSTITUCIONAL (CIAT)
       ==================================================================== */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-5 px-4 sm:px-6 mt-12">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <footer className="border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 py-4 px-4 sm:px-6 mt-12 transition-colors">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-zinc-400">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" strokeWidth={1.75} />
             <span>
-              Simulador Ejecutivo SCFD / RUNLOT • Modelo GGR (CIAT) + Operaciones por Cuenta de Terceros (Arts. 32 y 33 Providencia SNAT/2026/00093)
+              Simulador Ejecutivo SCFD / RUNLOT • Modelo GGR (CIAT) • Operaciones por Cuenta de Terceros (Arts. 32 y 33 Providencia SNAT/2026/00093)
             </span>
           </div>
-          <div className="font-mono text-[11px] text-slate-400">
+          <div className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">
             Papel Térmico Físico Homologado: 80 mm (48 col)
           </div>
         </div>
