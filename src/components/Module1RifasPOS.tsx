@@ -426,10 +426,10 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
       [activeRaffleId]: prev[activeRaffleId].map((p) =>
         p.id === id
           ? {
-              ...p,
-              amountUsd: safeUsd,
-              amountBs: safeUsd * bcvRate,
-            }
+            ...p,
+            amountUsd: safeUsd,
+            amountBs: safeUsd * bcvRate,
+          }
           : p
       ),
     }));
@@ -560,11 +560,10 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
               <button
                 type="button"
                 onClick={() => handleSelectModality("rifa_triples_1000")}
-                className={`p-4 rounded-xl border text-left transition-all relative overflow-hidden cursor-pointer ${
-                  activeRaffleId === "rifa_triples_1000"
-                    ? "bg-purple-600/20 border-purple-500 text-white shadow-lg shadow-purple-950/50 ring-1 ring-purple-500"
-                    : "bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700"
-                }`}
+                className={`p-4 rounded-xl border text-left transition-all relative overflow-hidden cursor-pointer ${activeRaffleId === "rifa_triples_1000"
+                  ? "bg-purple-600/20 border-purple-500 text-white shadow-lg shadow-purple-950/50 ring-1 ring-purple-500"
+                  : "bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700"
+                  }`}
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold uppercase tracking-wider text-purple-400 font-mono">
@@ -592,11 +591,10 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
               <button
                 type="button"
                 onClick={() => handleSelectModality("rifa_supergana_10000")}
-                className={`p-4 rounded-xl border text-left transition-all relative overflow-hidden cursor-pointer ${
-                  activeRaffleId === "rifa_supergana_10000"
-                    ? "bg-purple-600/20 border-purple-500 text-white shadow-lg shadow-purple-950/50 ring-1 ring-purple-500"
-                    : "bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700"
-                }`}
+                className={`p-4 rounded-xl border text-left transition-all relative overflow-hidden cursor-pointer ${activeRaffleId === "rifa_supergana_10000"
+                  ? "bg-purple-600/20 border-purple-500 text-white shadow-lg shadow-purple-950/50 ring-1 ring-purple-500"
+                  : "bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700"
+                  }`}
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold uppercase tracking-wider text-purple-400 font-mono">
@@ -646,9 +644,8 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                     title="Actualizar API oficial del BCV"
                   >
                     <RotateCcw
-                      className={`w-2.5 h-2.5 ${
-                        isFetchingBcv ? "animate-spin text-amber-400" : ""
-                      }`}
+                      className={`w-2.5 h-2.5 ${isFetchingBcv ? "animate-spin text-amber-400" : ""
+                        }`}
                     />
                   </button>
                 </div>
@@ -858,11 +855,10 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                   return (
                     <div
                       key={play.id}
-                      className={`grid grid-cols-12 gap-2 items-center p-2.5 rounded-xl border ${
-                        play.isFullTirajeSummary
-                          ? "bg-purple-950/30 border-purple-500/40"
-                          : "bg-slate-950 border-slate-800/90"
-                      }`}
+                      className={`grid grid-cols-12 gap-2 items-center p-2.5 rounded-xl border ${play.isFullTirajeSummary
+                        ? "bg-purple-950/30 border-purple-500/40"
+                        : "bg-slate-950 border-slate-800/90"
+                        }`}
                     >
                       <div className="col-span-1 text-center font-mono text-xs text-slate-500 font-bold">
                         #{idx + 1}
@@ -1057,11 +1053,10 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
             <button
               type="button"
               onClick={() => setShowBothTickets(!showBothTickets)}
-              className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                showBothTickets
-                  ? "bg-purple-600/20 text-purple-300 border-purple-500/50 shadow-sm"
-                  : "bg-slate-800 text-slate-300 border-slate-700 hover:text-white"
-              }`}
+              className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${showBothTickets
+                ? "bg-purple-600/20 text-purple-300 border-purple-500/50 shadow-sm"
+                : "bg-slate-800 text-slate-300 border-slate-700 hover:text-white"
+                }`}
               title="Alternar entre ver ambos tickets o solo el activo"
             >
               <Layers className="w-4 h-4" />
