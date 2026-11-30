@@ -47,10 +47,10 @@ export const Module2RifasCalculatorView: React.FC<
 
   // Parámetros interactivos editables en vivo
   const [soldPercentage, setSoldPercentage] = useState<number>(100);
-  const [runlotAnualUsd, setRunlotAnualUsd] = useState<number>(3000);
+  const [runlotAnualUsd, setRunlotAnualUsd] = useState<number>(1000);
   const [rifasAnualesOperador, setRifasAnualesOperador] = useState<number>(12);
   const [pagoPorRifaFijoUsd, setPagoPorRifaFijoUsd] = useState<number>(500);
-  const [runlotOcasionalUsd, setRunlotOcasionalUsd] = useState<number>(350);
+  const [runlotOcasionalUsd, setRunlotOcasionalUsd] = useState<number>(1000);
   const [digitalMarketingCallCenterPct, setDigitalMarketingCallCenterPct] =
     useState<number>(8);
 

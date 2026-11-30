@@ -91,9 +91,9 @@ export const Module4RifasTributosProyeccionView: React.FC<
   const [copiedCsv, setCopiedCsv] = useState<boolean>(false);
 
   // Tarifas referenciales CONALOT (en USD)
-  const runlotAnualUsd = 3000; // Tasa anual Operador de Rifas Permanente
+  const runlotAnualUsd = 1000; // Tasa anual Operador de Rifas Permanente ($1.000)
   const pagoFijoPorRifaPermanenteUsd = 500; // Pago obligatorio por cada rifa realizada (Operador Permanente)
-  const runlotOcasionalEventoUsd = 350; // Pago RUNLOT Ocasional por rifa única
+  const runlotOcasionalEventoUsd = 1000; // Pago RUNLOT Ocasional por rifa única ($1.000)
 
   // Datos base de las 2 modalidades oficiales
   const totalTriplesEmissionUsd = 30000; // 1.000 x $30
