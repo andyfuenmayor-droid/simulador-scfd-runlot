@@ -113,7 +113,7 @@ export const ModuleMoneyRouteRifasView: React.FC<
           </div>
         </div>
         <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed max-w-4xl">
-          El régimen de retención del Impuesto a las Ganancias Fortuitas (16% IGF) opera bajo dos mecánicas tributarias totalmente distintas según la naturaleza del premio: retención directa sobre premios en metálico (caja) y entero previo sobre bienes muebles en especie (vehículos 0 Km) para emisión del <strong>Comprobante Modelo 3</strong> y posterior <strong>Acta de Entrega de Premios (Art. 25 Providencia CONALOT)</strong>.
+          El régimen de retención del Impuesto a las Ganancias Fortuitas (16% IGF) en rifas digitales (Operador Permanente o Rifero Ocasional, sin taquillas físicas) opera bajo dos mecánicas tributarias distintas según la naturaleza del premio: retención directa sobre premios en metálico (transferencia/pago directo) y entero previo sobre bienes muebles en especie (vehículos 0 Km) para emisión del <strong>Comprobante Modelo 3</strong> y posterior <strong>Acta de Entrega de Premios (Art. 25 Providencia CONALOT)</strong>.
         </p>
 
         {/* Sub-selector entre Vía Metálico y Vía Especie */}
@@ -314,7 +314,7 @@ export const ModuleMoneyRouteRifasView: React.FC<
 
             <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-500/40 text-xs font-mono space-y-1">
               <span className="text-rose-700 dark:text-rose-300 font-bold">
-                Retención Directa en Caja (16%):
+                Retención Directa al Liquidar (16%):
               </span>
               <div className="text-xl font-black text-rose-700 dark:text-rose-400">
                 -${cashIgf16Usd.toLocaleString()} USD
@@ -323,13 +323,13 @@ export const ModuleMoneyRouteRifasView: React.FC<
                 -Bs. {formatBs(cashIgf16Bs, 2)}
               </div>
               <span className="text-[10px] text-rose-700 dark:text-rose-400/80 block pt-1">
-                Custodia telemática para la Operadora
+                Retenido directamente por el Operador / Rifero
               </span>
             </div>
 
             <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-500/40 text-xs font-mono space-y-1">
               <span className="text-emerald-700 dark:text-emerald-300 font-bold">
-                Efectivo Neto Entregado al Ganador (84%):
+                Neto Transferido al Ganador (84%):
               </span>
               <div className="text-xl font-black text-emerald-700 dark:text-emerald-400">
                 ${cashNetUsd.toLocaleString()} USD
@@ -338,7 +338,7 @@ export const ModuleMoneyRouteRifasView: React.FC<
                 Bs. {formatBs(cashNetBs, 2)}
               </div>
               <span className="text-[10px] text-emerald-700 dark:text-emerald-400/80 block pt-1">
-                Único monto que sale físicamente de caja
+                Desembolso directo vía Call Center / Administración
               </span>
             </div>
           </div>
@@ -349,7 +349,7 @@ export const ModuleMoneyRouteRifasView: React.FC<
               <span>Procedimiento de Enteramiento Planilla 99029 SENIAT:</span>
             </div>
             <p className="text-slate-700 dark:text-slate-300 leading-relaxed font-sans text-xs">
-              La Taquilla y la Comercializadora NO declaran este monto en el portal SENIAT. El sistema CDAPUESTAS centraliza la retención de los <strong>${cashIgf16Usd} USD (Bs. {formatBs(cashIgf16Bs, 2)})</strong> y la Operadora Oficial entera el 100% al Tesoro Nacional bajo el Concepto 077 con su RIF institucional <code>J-98765432-1</code>.
+              Al tratarse de una operación 100% digital (captación vía Instagram y WhatsApp con cierre en oficina/Call Center, sin taquillas físicas ni comercializadoras), el <strong>Operador de Rifas Permanente</strong> o el <strong>Rifero Ocasional</strong> actúa directamente como agente de retención: deduce los <strong>${cashIgf16Usd} USD (Bs. {formatBs(cashIgf16Bs, 2)})</strong> y entera el 100% al Tesoro Nacional bajo el Concepto 077 vía SCFD.
             </p>
           </div>
         </div>
@@ -388,10 +388,10 @@ export const ModuleMoneyRouteRifasView: React.FC<
 
               <div className="space-y-1 text-[10px]">
                 <div>
-                  <strong>Agente de Retención:</strong> Operadora de Rifas y Loterías C.A.
+                  <strong>Agente de Retención:</strong> Operador de Rifas Permanente / Rifero Ocasional
                 </div>
                 <div>
-                  <strong>RIF Agente:</strong> J-98765432-1 | <strong>RUNLOT:</strong> RUN-OP-987654
+                  <strong>RIF Agente:</strong> J-98765432-1 | <strong>RUNLOT:</strong> RUN-OP / RUN-OC (CONALOT)
                 </div>
                 <div>
                   <strong>Beneficiario (Ganador):</strong> CI V-18.456.789 • Juan Pérez

@@ -24,6 +24,8 @@ interface ThermalTicketsRifasProps {
   bcvRate: number;
   ticketPriceUsd: number;
   sha256Hash: string;
+  runlotActorType?: "permanente" | "ocasional";
+  drawOrigin?: "tachira" | "propio";
 }
 
 export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
@@ -35,8 +37,23 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
   bcvRate,
   ticketPriceUsd,
   sha256Hash,
+  runlotActorType = "ocasional",
+  drawOrigin = "tachira",
 }) => {
   const [copiedHash, setCopiedHash] = useState<boolean>(false);
+
+  const isPermanente = runlotActorType === "permanente";
+  const effectiveDrawOrigin = isPermanente ? drawOrigin : "tachira";
+  const drawReferenceLabel =
+    effectiveDrawOrigin === "propio"
+      ? `Sorteo Propio del Operador (${modality.id === "rifa_triples_1000" ? 3 : 4} Cifras • Homologado)`
+      : modality.lotteryDrawReference;
+  const actorTitle = isPermanente
+    ? "OPERADOR DE RIFAS PERMANENTE C.A."
+    : "PROMOTOR / RIFERO OCASIONAL";
+  const actorRunlotCode = isPermanente
+    ? "RUNLOT-OP-2026 (Anual + Pago c/ Rifa)"
+    : "RUNLOT-OC-2026 (Por Evento Único)";
 
   const is3Digits = modality.id === "rifa_triples_1000";
   const drawShortTag = is3Digits ? "Triple Táchira" : "Súper Gana";
@@ -105,7 +122,7 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
               </h4>
             </div>
             <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-mono">
-              Art. 27 Prohibición
+              Control CONALOT Vigente
             </span>
           </div>
 
@@ -118,19 +135,19 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
             >
               {/* Regla de medición 80mm / 48 col */}
               <div className="flex justify-between items-center text-[9px] !text-slate-500 border-b border-dashed !border-slate-300 pb-1 mb-2">
-                <span>PAPEL TÉRMICO 80 MM (48 COL)</span>
-                <span>FACTURACIÓN DIRECTA OPERADORA</span>
+                <span>COMPROBANTE 80 MM (48 COL)</span>
+                <span>VENTA DIGITAL DIRECTA</span>
               </div>
 
               {/* Encabezado Institucional Rígido */}
               <div className="text-center font-black text-[12px] tracking-tight !text-slate-950">
-                OPERADORA OFICIAL DE RIFAS C.A.
+                {actorTitle}
               </div>
               <div className="text-center font-bold text-[10px] !text-slate-800">
-                RIF: J-40897654-2 • CONCESIÓN CONALOT
+                RIF: J-40897654-2 • {actorRunlotCode}
               </div>
               <div className="text-center text-[9.5px] !text-rose-900 font-bold mb-1.5">
-                VENTA DIRECTA OBLIGATORIA (ART. 27 PROVIDENCIA)
+                CONTROL EXCLUSIVO CONALOT • SIN LICENCIAS EXTERNAS
               </div>
 
               {/* Badge Rojo de Alerta */}
@@ -142,22 +159,22 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                   color: "#991b1b",
                 }}
               >
-                [ ! ] FACTURA FISCAL DIRECTA / RIESGO ART. 27 [ ! ]
+                [ ! ] ESQUEMA RÍGIDO VIGENTE / CARGA FACIAL [ ! ]
               </div>
 
-              {/* Datos de la Prohibición del Art. 27 */}
+              {/* Datos de la Operación Digital */}
               <div className="space-y-0.5 text-[10px] !text-slate-950 border-b border-dashed !border-slate-400 pb-2 mb-2 bg-slate-50 p-2 rounded">
                 <div>
-                  <span className="font-bold">Intermediación Comercial:</span>{" "}
-                  PROHIBIDA (Art. 27)
+                  <span className="font-bold">Canal de Venta:</span> Instagram +
+                  WhatsApp → Call Center (Sin Taquillas)
                 </div>
                 <div>
-                  <span className="font-bold">Canal Autorizado:</span> Venta
-                  Directa de la Operadora
+                  <span className="font-bold">Licencias Externas / IOBPAS:</span>{" "}
+                  Bs. 0,00 (CONALOT asumió el control)
                 </div>
                 <div>
-                  <span className="font-bold">Sorteo de Referencia:</span>{" "}
-                  {modality.lotteryDrawReference}
+                  <span className="font-bold">Origen del Sorteo:</span>{" "}
+                  {drawReferenceLabel}
                 </div>
                 <div>
                   <span className="font-bold">Modalidad:</span> {modality.name}
@@ -305,9 +322,10 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                 <div className="flex items-start gap-1.5 font-bold">
                   <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
                   <span>
-                    PELIGRO FISCAL: La Operadora colapsa en déficit antes de
-                    vender boletos y la Taquilla que lo expenda es sancionada por
-                    no existir marco de Cuentas de Terceros.
+                    PELIGRO FISCAL Y OPERATIVO:{" "}
+                    {isPermanente
+                      ? "El Operador Permanente paga RUNLOT anual + aporte por cada rifa y carga fiscal sobre emisión bruta sin modelo GGR."
+                      : "El Rifero Ocasional asume cargas anticipadas sobre emisión y depende de un sorteo único diario del Táchira sin respaldo SCFD."}
                   </span>
                 </div>
               </div>
@@ -326,11 +344,11 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                 2
               </span>
               <h4 className="text-sm font-bold text-slate-900 dark:text-white tracking-wide uppercase font-mono">
-                Modelo 2: Boleto Propuesto con Reforma SCFD
+                Modelo 2: Comprobante Digital SCFD (GGR)
               </h4>
             </div>
             <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-mono">
-              Arts. 32-33 SENIAT
+              Trazabilidad Digital
             </span>
           </div>
 
@@ -343,16 +361,16 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
             >
               {/* Regla de medición 80mm / 48 col */}
               <div className="flex justify-between items-center text-[9px] !text-slate-500 border-b border-dashed !border-slate-300 pb-1 mb-2">
-                <span>PAPEL TÉRMICO 80 MM (48 COL)</span>
-                <span>HOMOLOGADO RUNLOT • CDAPUESTAS</span>
+                <span>COMPROBANTE DIGITAL / 80 MM</span>
+                <span>HOMOLOGADO SCFD • CONALOT</span>
               </div>
 
               {/* Encabezado Institucional Homologado */}
               <div className="text-center font-black text-[12px] tracking-tight !text-slate-950">
-                RECAUDACIÓN POR CUENTA DE TERCEROS
+                EMISIÓN DIGITAL DIRECTA • CALL CENTER
               </div>
               <div className="text-center font-bold text-[9.5px] !text-slate-800">
-                (ARTS. 32 Y 33 PROVIDENCIA SNAT/2026/00093)
+                (CAPTACIÓN INSTAGRAM / WHATSAPP • BASE GGR CIAT)
               </div>
 
               {/* Badge Verde: COMPROBANTE HOMOLOGADO SCFD / RUNLOT */}
@@ -364,34 +382,33 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                   color: "#065f46",
                 }}
               >
-                [ COMPROBANTE HOMOLOGADO SCFD / RUNLOT ]
+                [ COMPROBANTE DIGITAL HOMOLOGADO SCFD / RUNLOT ]
               </div>
 
-              {/* Datos de los 3 Niveles en Regla */}
+              {/* Datos del Emisor Digital */}
               <div className="space-y-0.5 text-[10px] !text-slate-950 border-b border-dashed !border-slate-400 pb-1.5 mb-1.5 bg-slate-50 p-2 rounded">
                 <div className="flex justify-between">
                   <span>
-                    <strong className="!text-slate-950">Punto Emisor:</strong>{" "}
-                    Centro Apuestas La Favorita
+                    <strong className="!text-slate-950">Emisor:</strong>{" "}
+                    {isPermanente ? "Operador de Rifas Permanente" : "Rifero Ocasional"}
                   </span>
                   <span>
-                    <strong className="!text-slate-950">Taquilla:</strong> 01
+                    <strong className="!text-slate-950">Canal:</strong> Call Center
                   </span>
                 </div>
                 <div className="flex justify-between text-[9px] !text-slate-600">
-                  <span>RIF: J-12345678-9 • RUNLOT: RUN-AG-0412</span>
+                  <span>{actorRunlotCode}</span>
                   <span>Fecha: {dateTimeStr}</span>
                 </div>
                 <div className="pt-0.5 border-t border-slate-200">
-                  <span className="font-bold">Operadora Titular:</span> Operadora
-                  de Rifas C.A. (RUN-OP-987654)
+                  <span className="font-bold">Captación Digital:</span> Instagram Ads / WhatsApp Directo (Sin Taquillas)
                 </div>
                 <div className="flex justify-between text-emerald-900 font-bold">
-                  <span>IOBPAS Titular: Lotería del Táchira</span>
-                  <span>Canon: 5% GGR Beneficencia</span>
+                  <span>Control: Exclusivo CONALOT</span>
+                  <span>Licencias Externas: Bs. 0,00</span>
                 </div>
                 <div className="flex justify-between text-[9px] text-slate-600 pt-0.5">
-                  <span>Sorteo: {modality.lotteryDrawReference}</span>
+                  <span>Sorteo: {drawReferenceLabel}</span>
                   <span>Serie: {series} (Art. 15)</span>
                 </div>
               </div>
@@ -589,10 +606,10 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                 </div>
               </div>
 
-              {/* Total Captado Terceros */}
+              {/* Total Captado Directo */}
               <div className="border-t-2 border-b-2 border-double !border-slate-900 py-1.5 my-2">
                 <div className="flex justify-between items-center font-extrabold text-[11px] !text-slate-950">
-                  <span>TOTAL CAPTADO (TERCEROS):</span>
+                  <span>TOTAL CAPTADO DIGITAL:</span>
                   <span>
                     Bs. {formatIntBs(totalFacialBs)}
                     <span className="text-[9px] font-normal ml-1 text-slate-700">
@@ -601,14 +618,13 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                   </span>
                 </div>
                 <div className="text-[8.5px] text-slate-600 italic">
-                  &quot;Fondos en custodia (Arts. 32-33 Providencia). Base
-                  imponible propia s/comisión (Art. 29.1)&quot;
+                  &quot;Venta directa digital (Instagram/WhatsApp → Call Center). Tributación sobre GGR real (Venta − Premios).&quot;
                 </div>
               </div>
 
               {/* QR y Firma Criptográfica SCFD */}
               <div className="flex items-center justify-between pt-1 border-t border-dashed !border-slate-400">
-                <div className="w-14 h-14 bg-white dark:bg-slate-900 rounded p-1 flex items-center justify-center text-slate-900 dark:text-white shrink-0">
+                <div className="w-14 h-14 !bg-white rounded p-1 flex items-center justify-center !text-slate-950 shrink-0">
                   <QrCode className="w-12 h-12" />
                 </div>
                 <div className="ml-2 flex-1 text-[8.5px] !text-slate-600 font-mono leading-tight">
@@ -635,10 +651,9 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                 <div className="flex items-start gap-1.5 font-bold">
                   <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
                   <span>
-                    PROTECCIÓN TRIBUTARIA TOTAL: La Taquilla tributa solo 2,5%
-                    IAE sobre su comisión (LOCAPTEM). No acumula el vehículo como
-                    ingreso y la Beneficencia del Táchira recibe su 5% en tiempo
-                    real.
+                    TRAZABILIDAD DIGITAL SCFD: Boleto emitido desde Call Center
+                    sin taquillas físicas ni licencias externas. Tributa sobre
+                    GGR real y liquida 16% IGF (Art. 18 SENIAT) en tiempo real.
                   </span>
                 </div>
               </div>

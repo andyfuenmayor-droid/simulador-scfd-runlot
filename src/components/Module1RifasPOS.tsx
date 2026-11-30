@@ -263,6 +263,15 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
   const [activeRaffleId, setActiveRaffleId] =
     useState<RaffleModalityId>("rifa_triples_1000");
 
+  // Perfil independiente de emisor (Operador Permanente vs. Rifero Ocasional)
+  const [runlotActorType, setRunlotActorType] = useState<
+    "ocasional" | "permanente"
+  >("ocasional");
+  const [drawOrigin, setDrawOrigin] = useState<"tachira" | "propio">("tachira");
+
+  const effectiveDrawOrigin: "tachira" | "propio" =
+    runlotActorType === "permanente" ? drawOrigin : "tachira";
+
   // Tasa BCV Oficial
   const [bcvRate, setBcvRate] = useState<number>(904.45);
   const [isFetchingBcv, setIsFetchingBcv] = useState<boolean>(false);
@@ -533,10 +542,95 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
   );
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* ====================================================================
-          BARRA SUPERIOR: SELECTOR DE MODALIDAD + TERMINAL POS INTERACTIVO
-          (ESTRUCTURA IDÉNTICA A MODULE1POS.TSX)
+          BARRA DE PERFIL REAL DEL EMISOR DIGITAL (OPERADOR PERMANENTE VS. RIFERO OCASIONAL)
+      ==================================================================== */}
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[10.5px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+                Canal 100% Digital • Instagram + WhatsApp → Call Center
+              </span>
+              <span className="text-[10.5px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700">
+                Control Exclusivo CONALOT • 0 Licencias Externas • Sin Taquillas Físicas
+              </span>
+            </div>
+            <p className="text-xs text-slate-600 dark:text-zinc-400">
+              El <strong>Operador de Rifas (RUNLOT Permanente)</strong> y el{" "}
+              <strong>Rifero Ocasional (RUNLOT Ocasional)</strong> son actores{" "}
+              <strong>independientes</strong>. Existen más riferos ocasionales que operadores permanentes; el operador puede crear su propio sorteo o usar Lotería del Táchira, mientras el ocasional toma únicamente sorteos del Táchira.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {/* Selector Actor Independiente */}
+            <div className="inline-flex p-1 rounded-lg bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs font-mono">
+              <button
+                type="button"
+                onClick={() => {
+                  setRunlotActorType("ocasional");
+                  setDrawOrigin("tachira");
+                }}
+                className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
+                  runlotActorType === "ocasional"
+                    ? "bg-purple-600 text-white shadow-xs"
+                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                }`}
+              >
+                Rifero Ocasional (Mayoría)
+              </button>
+              <button
+                type="button"
+                onClick={() => setRunlotActorType("permanente")}
+                className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
+                  runlotActorType === "permanente"
+                    ? "bg-purple-600 text-white shadow-xs"
+                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                }`}
+              >
+                Operador Permanente
+              </button>
+            </div>
+
+            {/* Selector Origen de Sorteo (solo habilitado para Operador Permanente) */}
+            {runlotActorType === "permanente" ? (
+              <div className="inline-flex p-1 rounded-lg bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-[11px] font-mono">
+                <button
+                  type="button"
+                  onClick={() => setDrawOrigin("tachira")}
+                  className={`px-2.5 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
+                    drawOrigin === "tachira"
+                      ? "bg-white dark:bg-zinc-800 text-purple-800 dark:text-purple-300 border border-slate-200 dark:border-zinc-700"
+                      : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                >
+                  Sorteo: Lot. Táchira
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDrawOrigin("propio")}
+                  className={`px-2.5 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
+                    drawOrigin === "propio"
+                      ? "bg-white dark:bg-zinc-800 text-purple-800 dark:text-purple-300 border border-slate-200 dark:border-zinc-700"
+                      : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                >
+                  Sorteo Propio
+                </button>
+              </div>
+            ) : (
+              <span className="px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-[11px] font-mono font-semibold text-amber-800 dark:text-amber-300">
+                Sorteo fijo: Lotería del Táchira
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* ====================================================================
+          BARRA SUPERIOR: SELECTOR DE MODALIDAD + MESA DIGITAL / CALL CENTER
       ==================================================================== */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* ================================================================
@@ -795,7 +889,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
               <div className="flex items-center gap-2">
                 <Ticket className="w-4 h-4 text-slate-700 dark:text-zinc-300" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-zinc-200 font-mono">
-                  2. Captura de Boletos en Taquilla POS ({totalComb}{" "}
+                  2. Mesa Digital / Call Center — WhatsApp ({totalComb}{" "}
                   {totalComb === 1 ? "Boleto" : "Boletos"} Activos)
                 </h3>
               </div>
@@ -836,7 +930,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
               {currentPlays.length === 0 ? (
                 <div className="p-6 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-dashed border-slate-200 dark:border-zinc-800 text-center space-y-2">
                   <div className="text-xs font-bold text-slate-700 dark:text-zinc-300 font-mono">
-                    Sin boletos cargados en taquilla (Bs. 0,00)
+                    Sin boletos cargados en Call Center (Bs. 0,00)
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-mono">
                     Pulse el botón{" "}
@@ -1094,7 +1188,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                         </span>
                       ) : (
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 font-medium border border-slate-300 dark:border-zinc-700">
-                          Cargado en Taquilla
+                          Cargado en Call Center
                         </span>
                       )}
                     </h3>
@@ -1118,7 +1212,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                       onClick={() => handleSelectModality("rifa_triples_1000")}
                       className="px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-medium transition-colors border border-slate-200 dark:border-zinc-700 cursor-pointer"
                     >
-                      Editar en Taquilla
+                      Editar en Call Center
                     </button>
                   )}
                 </div>
@@ -1133,6 +1227,8 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                 bcvRate={bcvRate}
                 ticketPriceUsd={unitPriceByModality.rifa_triples_1000}
                 sha256Hash={tripHash}
+                runlotActorType={runlotActorType}
+                drawOrigin={effectiveDrawOrigin}
               />
             </div>
 
@@ -1165,7 +1261,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                         </span>
                       ) : (
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 font-medium border border-slate-300 dark:border-zinc-700">
-                          Cargado en Taquilla
+                          Cargado en Call Center
                         </span>
                       )}
                     </h3>
@@ -1189,7 +1285,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                       onClick={() => handleSelectModality("rifa_supergana_10000")}
                       className="px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-medium transition-colors border border-slate-200 dark:border-zinc-700 cursor-pointer"
                     >
-                      Editar en Taquilla
+                      Editar en Call Center
                     </button>
                   )}
                 </div>
@@ -1204,6 +1300,8 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                 bcvRate={bcvRate}
                 ticketPriceUsd={unitPriceByModality.rifa_supergana_10000}
                 sha256Hash={superHash}
+                runlotActorType={runlotActorType}
+                drawOrigin={effectiveDrawOrigin}
               />
             </div>
           </div>
@@ -1217,6 +1315,8 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
             bcvRate={bcvRate}
             ticketPriceUsd={currentUnitUsd}
             sha256Hash={is3Digits ? tripHash : superHash}
+            runlotActorType={runlotActorType}
+            drawOrigin={effectiveDrawOrigin}
           />
         )}
       </div>
@@ -1255,13 +1355,21 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
               <div className="grid grid-cols-2 gap-2 text-[10px] border-b border-slate-200 pb-2">
                 <div>
                   <strong className="text-slate-900">Agente de Retención:</strong>
-                  <div>OPERADORA OFICIAL DE RIFAS C.A.</div>
+                  <div>
+                    {runlotActorType === "permanente"
+                      ? "OPERADOR DE RIFAS PERMANENTE C.A."
+                      : "PROMOTOR / RIFERO OCASIONAL"}
+                  </div>
                   <div className="text-slate-600">RIF: J-40897654-2</div>
                 </div>
                 <div>
-                  <strong className="text-slate-900">Punto de Cobro:</strong>
-                  <div>Centro Apuestas La Favorita (Taquilla 01)</div>
-                  <div className="text-slate-600">RUNLOT: RUN-AG-0412</div>
+                  <strong className="text-slate-900">Canal Digital de Emisión:</strong>
+                  <div>Oficina / Call Center (Instagram + WhatsApp)</div>
+                  <div className="text-slate-600">
+                    {runlotActorType === "permanente"
+                      ? "RUNLOT-OP-2026 (Permanente)"
+                      : "RUNLOT-OC-2026 (Ocasional)"}
+                  </div>
                 </div>
               </div>
 
@@ -1271,8 +1379,12 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                   <strong>{config.name}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span>Sorteo de Referencia:</span>
-                  <span>{config.lotteryDrawReference}</span>
+                  <span>Origen del Sorteo:</span>
+                  <span>
+                    {effectiveDrawOrigin === "propio"
+                      ? "Sorteo Propio del Operador (Homologado)"
+                      : config.lotteryDrawReference}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Boleto Ganador:</span>
@@ -1288,7 +1400,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                   </strong>
                 </div>
                 <div className="flex justify-between">
-                  <span>Premio en Metálico (Aproximación en Taquilla):</span>
+                  <span>Premio en Metálico (Transferencia / Pago Directo):</span>
                   <strong className="tabular-nums">
                     ${cashPrizeUsd.toLocaleString()} USD (Bs.{" "}
                     {formatIntBs(cashPrizeBs)})

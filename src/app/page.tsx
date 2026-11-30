@@ -805,7 +805,7 @@ export default function SimulatorDashboardPage() {
               }`}
             >
               <Printer className="w-4 h-4" strokeWidth={1.75} />
-              <span>{ecosystemMode === "rifas" ? "Taquilla Rifas" : "Taquilla POS"}</span>
+              <span>{ecosystemMode === "rifas" ? "Mesa Digital Rifas" : "Taquilla POS"}</span>
               <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
                 activeTab === "module1"
                   ? ecosystemMode === "rifas"
@@ -829,7 +829,7 @@ export default function SimulatorDashboardPage() {
               }`}
             >
               <Calculator className="w-4 h-4" strokeWidth={1.75} />
-              <span>{ecosystemMode === "rifas" ? "Calculadora Rifas (3 Niveles)" : "Calculadora 3 Niveles"}</span>
+              <span>{ecosystemMode === "rifas" ? "Calculadora Rifas (Digital)" : "Calculadora 3 Niveles"}</span>
             </button>
 
             <button
