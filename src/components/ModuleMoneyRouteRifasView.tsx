@@ -37,10 +37,11 @@ export const ModuleMoneyRouteRifasView: React.FC<
   const [bcvRate, setBcvRate] = useState<number>(904.45);
   const [isFetchingBcv, setIsFetchingBcv] = useState<boolean>(false);
   const [vehicleValueUsd, setVehicleValueUsd] = useState<number>(21000);
+  const [monetaryUsdPrize, setMonetaryUsdPrize] = useState<number>(21000);
   const [cashPrizeUsd, setCashPrizeUsd] = useState<number>(1000);
-  const [activeTabSubway, setActiveTabSubway] = useState<"metalico" | "especie">(
-    "especie"
-  );
+  const [activeTabSubway, setActiveTabSubway] = useState<
+    "monetario_usd" | "especie" | "metalico"
+  >("monetario_usd");
   const [showModelo3Modal, setShowModelo3Modal] = useState<boolean>(false);
   const [copiedHash, setCopiedHash] = useState<boolean>(false);
 
@@ -79,8 +80,23 @@ export const ModuleMoneyRouteRifasView: React.FC<
   const vehicleIgf16Usd = vehicleValueUsd * 0.16;
   const vehicleIgf16Bs = vehicleValueBs * 0.16;
 
+  // Retención 16% Premio Principal Monetario en Dólares ($ USD)
+  const monetaryUsdPrizeBs = monetaryUsdPrize * bcvRate;
+  const monetaryIgf16Usd = monetaryUsdPrize * 0.16;
+  const monetaryIgf16Bs = monetaryUsdPrizeBs * 0.16;
+  const monetaryNetUsd = monetaryUsdPrize - monetaryIgf16Usd;
+  const monetaryNetBs = monetaryUsdPrizeBs - monetaryIgf16Bs;
+  const monetaryIgtf3Usd = monetaryNetUsd * 0.03; // Contingencia IGTF 3% si se paga en divisas fuera del sistema bancario nacional
+  const monetaryIgtf3Bs = monetaryIgtf3Usd * bcvRate;
+
+  const isModelo3Monetary = activeTabSubway === "monetario_usd";
+  const modelo3BaseUsd = isModelo3Monetary ? monetaryUsdPrize : vehicleValueUsd;
+  const modelo3BaseBs = isModelo3Monetary ? monetaryUsdPrizeBs : vehicleValueBs;
+  const modelo3IgfUsd = isModelo3Monetary ? monetaryIgf16Usd : vehicleIgf16Usd;
+  const modelo3IgfBs = isModelo3Monetary ? monetaryIgf16Bs : vehicleIgf16Bs;
+
   const modelo3Hash = generateDeterministicSha256(
-    `MODELO3-SENIAT-RIFAS-VEHICULO-${vehicleValueBs}-${vehicleIgf16Bs}-202611`
+    `MODELO3-SENIAT-RIFAS-${isModelo3Monetary ? "USD" : "VEHICULO"}-${modelo3BaseBs}-${modelo3IgfBs}-202611`
   );
 
   return (
@@ -113,11 +129,23 @@ export const ModuleMoneyRouteRifasView: React.FC<
           </div>
         </div>
         <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed max-w-4xl">
-          El régimen de retención del Impuesto a las Ganancias Fortuitas (16% IGF) en rifas digitales (Operador Permanente o Rifero Ocasional, sin taquillas físicas) opera bajo dos mecánicas tributarias distintas según la naturaleza del premio: retención directa sobre premios en metálico (transferencia/pago directo) y entero previo sobre bienes muebles en especie (vehículos 0 Km) para emisión del <strong>Comprobante Modelo 3</strong> y posterior <strong>Acta de Entrega de Premios (Art. 25 Providencia CONALOT)</strong>.
+          El régimen de retención del Impuesto a las Ganancias Fortuitas (16% IGF) en rifas digitales (Operador Permanente o Rifero Ocasional, sin taquillas físicas) opera bajo <strong>tres vías operativas</strong> según la naturaleza del premio: <strong>retención directa en fuente sobre premios principales monetarios en dólares ($ USD)</strong> (divisible al 84% neto + conversión BCV obligatoria), <strong>entero previo sobre premios en especie (vehículos 0 Km)</strong> para Comprobante Modelo 3 y Acta (Art. 25), y <strong>retención directa en aproximaciones/metálico secundario</strong>.
         </p>
 
-        {/* Sub-selector entre Vía Metálico y Vía Especie */}
+        {/* Sub-selector de 3 Vías: Premio Principal Monetario USD, Especie Vehículo y Metálico Secundario */}
         <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <button
+            type="button"
+            onClick={() => setActiveTabSubway("monetario_usd")}
+            className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-2 ${
+              activeTabSubway === "monetario_usd"
+                ? "bg-blue-600 text-white shadow-md font-extrabold"
+                : "bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            <DollarSign className="w-4 h-4" />
+            <span>Vía A: Premio Principal Monetario en Dólares ($ USD)</span>
+          </button>
           <button
             type="button"
             onClick={() => setActiveTabSubway("especie")}
@@ -140,10 +168,204 @@ export const ModuleMoneyRouteRifasView: React.FC<
             }`}
           >
             <Coins className="w-4 h-4" />
-            <span>Vía A: Premios Secundarios en Metálico ($1.000)</span>
+            <span>Vía C: Premios Secundarios en Metálico ($1.000)</span>
           </button>
         </div>
       </div>
+
+      {/* ====================================================================
+          VÍA A: PREMIO PRINCIPAL MONETARIO EN DÓLARES ($ USD — DIVISIBLE)
+      ==================================================================== */}
+      {activeTabSubway === "monetario_usd" && (
+        <div className="space-y-6">
+          {/* Selector rápido + input editable del Premio Principal en Dólares */}
+          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <div className="flex items-center gap-2">
+              <DollarSign className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+              <span className="font-bold text-slate-800 dark:text-slate-200">
+                Monto del Premio Principal Monetario ($ USD):
+              </span>
+              <input
+                type="number"
+                min={1000}
+                step={1000}
+                value={monetaryUsdPrize}
+                onChange={(e) =>
+                  setMonetaryUsdPrize(Math.max(500, Number(e.target.value) || 0))
+                }
+                className="w-28 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold tabular-nums"
+              />
+            </div>
+            <div className="flex items-center gap-1.5">
+              {[10000, 21000, 35000].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setMonetaryUsdPrize(preset)}
+                  className={`px-2.5 py-1 rounded-lg border font-bold cursor-pointer transition-colors ${
+                    monetaryUsdPrize === preset
+                      ? "bg-blue-600 text-white border-blue-600"
+                      : "bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800"
+                  }`}
+                >
+                  ${preset.toLocaleString()}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Tarjetas KPI de Liquidación Monetaria en Dólares */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono space-y-1">
+              <span className="text-slate-600 dark:text-slate-400">Premio Bruto en Divisas (100%):</span>
+              <div className="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+                ${monetaryUsdPrize.toLocaleString()} USD
+              </div>
+              <div className="text-blue-700 dark:text-blue-400 font-bold tabular-nums">
+                Bs. {formatBs(monetaryUsdPrizeBs, 2)}
+              </div>
+              <span className="text-[10px] text-slate-500 block pt-1 font-sans">
+                Efectivo USD / Zelle / Transferencia
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-500/40 text-xs font-mono space-y-1">
+              <span className="text-rose-700 dark:text-rose-300 font-bold">
+                Retención Directa en Fuente (16% IGF):
+              </span>
+              <div className="text-xl font-black text-rose-700 dark:text-rose-400 tabular-nums">
+                -${monetaryIgf16Usd.toLocaleString()} USD
+              </div>
+              <div className="text-rose-700 dark:text-rose-300 font-extrabold tabular-nums">
+                -Bs. {formatBs(monetaryIgf16Bs, 2)}
+              </div>
+              <span className="text-[10px] text-rose-700 dark:text-rose-400/80 block pt-1 font-sans">
+                Entero SENIAT en Bs. a Tasa BCV (Concepto 077)
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-500/40 text-xs font-mono space-y-1">
+              <span className="text-emerald-700 dark:text-emerald-300 font-bold">
+                Neto Entregado al Ganador (84%):
+              </span>
+              <div className="text-xl font-black text-emerald-700 dark:text-emerald-400 tabular-nums">
+                ${monetaryNetUsd.toLocaleString()} USD
+              </div>
+              <div className="text-emerald-700 dark:text-emerald-300 font-extrabold tabular-nums">
+                Bs. {formatBs(monetaryNetBs, 2)}
+              </div>
+              <span className="text-[10px] text-emerald-700 dark:text-emerald-400/80 block pt-1 font-sans">
+                Sin exigir depósito previo al ganador
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono flex flex-col justify-between">
+              <div>
+                <span className="text-slate-600 dark:text-slate-400">Documento Fiscal Digital:</span>
+                <div className="text-sm font-bold text-slate-900 dark:text-white mt-1">
+                  Modelo 3 + Respaldo BCV
+                </div>
+                <span className="text-[10px] text-amber-700 dark:text-amber-400 block font-sans">
+                  Contingencia IGTF 3% si es pago divisa no bancaria: ${formatBs(monetaryIgtf3Usd, 2)} (Bs. {formatBs(monetaryIgtf3Bs, 0)})
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowModelo3Modal(true)}
+                className="mt-2 py-1.5 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Ver Comprobante Modelo 3 (USD)</span>
+              </button>
+            </div>
+          </div>
+
+          {/* PIPELINE DE 5 ESTACIONES PARA PREMIO MONETARIO EN DÓLARES */}
+          <div className="space-y-3">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <DollarSign className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+              <span>Pipeline Legal: 5 Estaciones para Pago Monetario en Dólares ($ USD)</span>
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs font-mono">
+              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="w-7 h-7 rounded-lg bg-blue-100/80 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-xs">
+                  1
+                </div>
+                <div className="font-bold text-slate-900 dark:text-white text-[11.5px]">
+                  Boleto Digital Ganador
+                </div>
+                <p className="text-[10.5px] text-slate-600 dark:text-slate-400 font-sans leading-tight">
+                  Validado en Call Center (WhatsApp) contra el sorteo oficial. Nace el hecho imponible (Art. 65 LISLR).
+                </p>
+                <div className="text-[10px] text-blue-700 dark:text-blue-400 font-bold">
+                  Bruto: ${monetaryUsdPrize.toLocaleString()} USD
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="w-7 h-7 rounded-lg bg-purple-100/80 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold text-xs">
+                  2
+                </div>
+                <div className="font-bold text-slate-900 dark:text-white text-[11.5px]">
+                  Premio 100% Divisible
+                </div>
+                <p className="text-[10.5px] text-slate-600 dark:text-slate-400 font-sans leading-tight">
+                  A diferencia del vehículo, el dinero sí se divide en la fuente. No bloquea al ganador pidiendo depósito previo.
+                </p>
+                <div className="text-[10px] text-purple-700 dark:text-purple-400 font-bold">
+                  84% Ganador / 16% Fisco
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-500/40 space-y-2">
+                <div className="w-7 h-7 rounded-lg bg-rose-100/80 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 flex items-center justify-center font-bold text-xs">
+                  3
+                </div>
+                <div className="font-bold text-rose-700 dark:text-rose-300 text-[11.5px]">
+                  Retención Directa 16%
+                </div>
+                <p className="text-[10.5px] text-slate-700 dark:text-slate-300 font-sans leading-tight">
+                  El Operador o Rifero descuenta el 16% y fija el contravalor oficial en Bs. a Tasa BCV (Prov. 093).
+                </p>
+                <div className="text-[10px] text-rose-700 dark:text-rose-300 font-bold">
+                  -${monetaryIgf16Usd.toLocaleString()} (Bs. {formatBs(monetaryIgf16Bs, 0)})
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="w-7 h-7 rounded-lg bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-xs">
+                  4
+                </div>
+                <div className="font-bold text-slate-900 dark:text-white text-[11.5px]">
+                  Transferencia 84% + Modelo 3
+                </div>
+                <p className="text-[10.5px] text-slate-600 dark:text-slate-400 font-sans leading-tight">
+                  Se paga el 84% neto en USD al ganador y se emite Comprobante Modelo 3 digital con sello SHA-256 SCFD.
+                </p>
+                <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">
+                  Neto: ${monetaryNetUsd.toLocaleString()} USD
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-500/50 space-y-2">
+                <div className="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 flex items-center justify-center font-bold text-xs">
+                  5
+                </div>
+                <div className="font-bold text-emerald-700 dark:text-emerald-300 text-[11.5px]">
+                  Entero Planilla 99029
+                </div>
+                <p className="text-[10.5px] text-slate-700 dark:text-slate-300 font-sans leading-tight">
+                  Entero íntegro del 16% IGF en Bolívares al Tesoro Nacional (Concepto 077) con soporte bancario/BCV.
+                </p>
+                <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">
+                  100% Trazado SCFD
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ====================================================================
           VÍA B: PREMIO PRINCIPAL EN ESPECIE (VEHÍCULO 0 KM)
@@ -400,19 +622,25 @@ export const ModuleMoneyRouteRifasView: React.FC<
                   <strong>Boleto Ganador:</strong> RIF-000748 (Serie A) • Sorteo Triple Táchira
                 </div>
                 <div>
-                  <strong>Concepto:</strong> 077 - Ganancias Fortuitas en Especie
+                  <strong>Concepto:</strong>{" "}
+                  {isModelo3Monetary
+                    ? "077 - Ganancias Fortuitas Monetarias en Divisas (Equiv. Bs. BCV)"
+                    : "077 - Ganancias Fortuitas en Especie"}
                 </div>
                 <div>
-                  <strong>Bien Adjudicado:</strong> Toyota Yaris 0 Km (Serial NIV: 8AJ765432109)
+                  <strong>Premio Adjudicado:</strong>{" "}
+                  {isModelo3Monetary
+                    ? `Premio Monetario en Dólares ($${modelo3BaseUsd.toLocaleString()} USD • Pago Directo 84% Neto = $${monetaryNetUsd.toLocaleString()} USD)`
+                    : "Toyota Yaris 0 Km (Serial NIV: 8AJ765432109)"}
                 </div>
                 <div>
-                  <strong>Base Imponible (Factura):</strong> Bs. {formatBs(vehicleValueBs, 2)} (${vehicleValueUsd.toLocaleString()} USD)
+                  <strong>Base Imponible (Tasa BCV Bs. {formatBs(bcvRate, 2)}):</strong> Bs. {formatBs(modelo3BaseBs, 2)} (${modelo3BaseUsd.toLocaleString()} USD)
                 </div>
                 <div>
                   <strong>Alícuota Aplicada:</strong> 16,00% (Art. 65 LISLR)
                 </div>
                 <div className="font-extrabold text-purple-950 border-t border-slate-300 pt-1">
-                  <strong>Impuesto Retenido / Enterado:</strong> Bs. {formatBs(vehicleIgf16Bs, 2)} (${vehicleIgf16Usd.toLocaleString()} USD)
+                  <strong>Impuesto Retenido / Enterado:</strong> Bs. {formatBs(modelo3IgfBs, 2)} (${modelo3IgfUsd.toLocaleString()} USD)
                 </div>
               </div>
 

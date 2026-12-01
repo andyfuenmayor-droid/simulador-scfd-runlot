@@ -86,6 +86,8 @@ export const Module4RifasTributosProyeccionView: React.FC<
   const [rifasMesPorOperador, setRifasMesPorOperador] = useState<number>(2);
   const [rifasOcasionalesMes, setRifasOcasionalesMes] = useState<number>(120); // Mayoría del mercado
   const [pctTriplesMix, setPctTriplesMix] = useState<number>(60); // 60% Triples ($30) / 40% Menor ($5)
+  const [pctPremioMonetarioUsd, setPctPremioMonetarioUsd] =
+    useState<number>(40); // 40% rifas con premio principal monetario USD / 60% vehículo en especie
   const [cuorumVentaPct, setCuorumVentaPct] = useState<number>(85); // Cuórum mínimo 70% Art. 20
   const [horizonteDias, setHorizonteDias] = useState<number>(180); // 180 días (Semestre)
   const [copiedCsv, setCopiedCsv] = useState<boolean>(false);
@@ -177,13 +179,17 @@ export const Module4RifasTributosProyeccionView: React.FC<
     conalotAporte5GgrReformaUsd;
 
   // --- RECAUDACIÓN SENIAT ---
-  // 16% IGF (Art. 18 SENIAT sobre premios: Vehículos + Metálico)
+  // 16% IGF (Art. 18 SENIAT sobre premios: Especie Vehículos + Principal Monetario USD + Secundario Metálico)
   const retencionIgfMetalicoUsd = totalRifasPeriodo * (1000 * 0.16);
-  const retencionIgfVehiculosUsd =
+  const retencionIgfPrincipalTotalUsd =
     (sorteosTriples * vehTriplesPrizeUsd + sorteosSuper * vehSuperPrizeUsd) *
     0.16;
+  const retencionIgfMonetarioPrincipalUsd =
+    retencionIgfPrincipalTotalUsd * (pctPremioMonetarioUsd / 100);
+  const retencionIgfVehiculosUsd =
+    retencionIgfPrincipalTotalUsd - retencionIgfMonetarioPrincipalUsd;
   const retencionIgfTotalPeriodoUsd =
-    retencionIgfMetalicoUsd + retencionIgfVehiculosUsd;
+    retencionIgfMetalicoUsd + retencionIgfPrincipalTotalUsd;
   const retencionIgfTotalPeriodoBs = retencionIgfTotalPeriodoUsd * bcvRate;
 
   // 10% sobre GGR Real (Reforma) vs. 10% sobre Venta Facial (Vigente)
@@ -371,7 +377,7 @@ export const Module4RifasTributosProyeccionView: React.FC<
             }`}
           >
             <Gavel className="w-4 h-4 shrink-0" />
-            <span className="truncate">4. Colisión Legal y Sorteos</span>
+            <span className="truncate">4. Colisión Prov. 093 y Legal</span>
           </button>
         </div>
       </div>
@@ -537,6 +543,27 @@ export const Module4RifasTributosProyeccionView: React.FC<
                 <div className="text-[10.5px] text-slate-600 dark:text-slate-400 flex justify-between">
                   <span>Triples ($30): {sorteosTriples}</span>
                   <span>Menor ($5): {sorteosSuper}</span>
+                </div>
+                <div className="pt-1.5 border-t border-slate-200 dark:border-slate-800 space-y-1">
+                  <div className="flex justify-between text-[10px]">
+                    <span className="text-slate-600 dark:text-slate-400 font-sans font-semibold">
+                      Premio Principal ($ USD / Veh.):
+                    </span>
+                    <strong className="text-blue-700 dark:text-blue-400">
+                      {pctPremioMonetarioUsd}% USD / {100 - pctPremioMonetarioUsd}% Veh.
+                    </strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={5}
+                    value={pctPremioMonetarioUsd}
+                    onChange={(e) =>
+                      setPctPremioMonetarioUsd(Number(e.target.value))
+                    }
+                    className="w-full accent-blue-600 cursor-pointer"
+                  />
                 </div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 font-sans">
                   Total en {horizonteDias}d: <strong>{totalRifasPeriodo} rifas</strong> ({totalRifasMes}/mes)
@@ -819,13 +846,19 @@ export const Module4RifasTributosProyeccionView: React.FC<
                 </strong>
               </div>
               <div className="flex justify-between font-mono">
-                <span>16% IGF Vehículos (Modelo 3):</span>
+                <span>16% IGF Premios Monetarios USD ({pctPremioMonetarioUsd}%):</span>
+                <strong className="text-blue-700 dark:text-blue-400">
+                  ${retencionIgfMonetarioPrincipalUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                </strong>
+              </div>
+              <div className="flex justify-between font-mono">
+                <span>16% IGF Vehículos Especie ({100 - pctPremioMonetarioUsd}%):</span>
                 <strong className="text-emerald-700 dark:text-emerald-400">
                   ${retencionIgfVehiculosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
                 </strong>
               </div>
               <div className="flex justify-between font-mono">
-                <span>16% IGF Premios Metálico:</span>
+                <span>16% IGF Secundarios Metálico:</span>
                 <strong className="text-emerald-700 dark:text-emerald-400">
                   ${retencionIgfMetalicoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
                 </strong>
@@ -849,38 +882,132 @@ export const Module4RifasTributosProyeccionView: React.FC<
       )}
 
       {/* ====================================================================
-          SUBPESTAÑA 4: COLISIÓN LEGAL Y OPERATIVA (2 ACTORES + SORTEOS)
+          SUBPESTAÑA 4: COLISIÓN PROVIDENCIA 093, FACTURACIÓN DIGITAL Y SORTEOS
       ==================================================================== */}
       {activeSubTab === "colision_legal" && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <div className="flex items-center gap-2 text-purple-800 dark:text-purple-400 font-bold text-sm">
-              <Ticket className="w-5 h-5" />
-              <span>1. Operador Permanente vs. Rifero Ocasional (Independientes)</span>
+        <div className="space-y-6">
+          {/* Banner Principal: Colisión Providencia SNAT/2026/00093 con Canales Digitales */}
+          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/50 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-bold text-sm">
+                <Gavel className="w-5 h-5" />
+                <span>
+                  Análisis de Colisión: Providencia SNAT/2026/00093 (Prov. 093) vs. Facturación Digital en Canales Digitales
+                </span>
+              </div>
+              <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                G.O. N.° 43.484 (21/10/2026) • Plena vigencia: Abril 2027 (180 días)
+              </span>
             </div>
-            <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4 leading-relaxed">
-              <li>
-                <strong>Operador de Rifas (RUNLOT Permanente):</strong> Independiente del rifero ocasional. Paga su <strong>RUNLOT anual</strong> y, aun así, debe pagar por <strong>cada rifa individual</strong> que realiza. Tiene facultad para <strong>crear su propio sorteo</strong> o usar los de la <strong>Lotería del Táchira</strong>.
-              </li>
-              <li>
-                <strong>Rifero Ocasional (RUNLOT Ocasional):</strong> Es la <strong>mayoría real del mercado</strong>. Actúa de forma independiente pagando RUNLOT por evento puntual. <strong>No crea sorteos propios</strong>: toma obligatoriamente los resultados de la Lotería del Táchira (Triple Táchira / Súper Gana).
-              </li>
-            </ul>
+
+            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              La <strong>Providencia SNAT/2026/00093</strong> (derogatoria de la Prov. 0071 de 2011) consagra la libre elección hacia medios digitales junto con las <strong>Providencias 00102 y 00121</strong> (Imprentas Digitales). Sin embargo, al aplicarla al mercado real de <strong>rifas digitales (Instagram + WhatsApp → Call Center)</strong>, se producen <strong>5 colisiones jurídicas y técnicas directas</strong>:
+            </p>
+
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                    <th className="py-3 px-4 font-bold w-3/12">Punto de Colisión (Prov. 093)</th>
+                    <th className="py-3 px-4 font-bold w-4.5/12 bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 border-x border-slate-200 dark:border-slate-800">
+                      Choque Normativo Actual en Canales Digitales
+                    </th>
+                    <th className="py-3 px-4 font-bold w-4.5/12 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300">
+                      Solución Propuesta (SCFD + Adecuación 180 Días)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
+                      1. Art. 30 Prov. 093 (Impresora Fiscal y RIF IOBPAS)
+                    </td>
+                    <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                      Redacción anclada a billetes preimpresos/impresoras fiscales de apuestas y exige estampar el RIF de una IOBPAS. En rifas digitales no hay taquilla ni licencia IOBPAS (CONALOT controla todo).
+                    </td>
+                    <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 text-slate-700 dark:text-slate-300">
+                      Reconocer el <strong>Comprobante Digital SCFD</strong> como documento equivalente sectorial del Art. 30 identificado con el <strong>RUNLOT (Permanente u Ocasional)</strong> ante CONALOT.
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
+                      2. Imprenta Digital (Prov. 102/121) vs. Riferos Ocasionales
+                    </td>
+                    <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                      Exige contratar Imprenta Digital privada, asignar número de control por cada boleto de $5 (10.000 chats en WhatsApp) y mantener servidores en línea 10 años — inviable para el Rifero Ocasional (mayoría).
+                    </td>
+                    <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 text-slate-700 dark:text-slate-300">
+                      El <strong>Hub SCFD en la nube</strong> emite números de control API y guarda la auditoría de 10 años de forma centralizada, permitiendo formalizar al Rifero Ocasional sin contratar imprenta privada.
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
+                      3. Doble Peaje Tecnológico (CONALOT vs. SENIAT)
+                    </td>
+                    <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                      CONALOT exige software homologado privado (1,5% s/ venta) y SENIAT exige Proveedor/Imprenta Digital (Prov. 093/121). Dos plataformas desconectadas duplican costos.
+                    </td>
+                    <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 text-slate-700 dark:text-slate-300">
+                      <strong>Ventanilla API Única SCFD/RUNLOT:</strong> el Call Center reporta una sola vez por boleto digital y el switch replica simultáneamente a CONALOT y SENIAT.
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
+                      4. Cobros y Premios en Divisas ($ USD) vs. Tasa BCV / IGTF
+                    </td>
+                    <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                      Prov. 093 exige expresar el contravalor exacto en Bolívares a tasa oficial BCV y discriminar IGTF (3%) en operaciones en divisas (Zelle/efectivo USD) difíciles de controlar manualmente en WhatsApp.
+                    </td>
+                    <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 text-slate-700 dark:text-slate-300">
+                      Estampado automático de <strong>Tasa Oficial BCV en vivo</strong> en cada boleto y en el <strong>Modelo 3</strong> (16% IGF retenido directo en premios USD o enterado previo en vehículos).
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
+                      5. Factura Digital s/ Valor Facial vs. Base GGR (CIAT)
+                    </td>
+                    <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                      Facturar el 100% del boleto en el Libro de Ventas Digital computa como ingreso propio el dinero destinado a pagar el 70%–73% en premios (vehículos o dólares en efectivo).
+                    </td>
+                    <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 text-slate-700 dark:text-slate-300">
+                      Discriminación contable en el comprobante SCFD: fondos de premios en custodia y <strong>Base Imponible exclusiva sobre GGR Real (Venta − Premios)</strong>.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-bold text-sm">
-              <AlertTriangle className="w-5 h-5" />
-              <span>2. Traba Operativa (Arts. 20 y 25) y Canal Digital</span>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+              <div className="flex items-center gap-2 text-purple-800 dark:text-purple-400 font-bold text-sm">
+                <Ticket className="w-5 h-5" />
+                <span>Operador Permanente vs. Rifero Ocasional (Independientes)</span>
+              </div>
+              <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4 leading-relaxed">
+                <li>
+                  <strong>Operador de Rifas (RUNLOT Permanente):</strong> Independiente del rifero ocasional. Paga su <strong>RUNLOT anual ($1.000)</strong> y, aun así, debe pagar por <strong>cada rifa individual</strong> que realiza. Tiene facultad para <strong>crear su propio sorteo</strong> o usar los de la <strong>Lotería del Táchira</strong>.
+                </li>
+                <li>
+                  <strong>Rifero Ocasional (RUNLOT Ocasional):</strong> Es la <strong>mayoría real del mercado</strong>. Actúa de forma independiente pagando <strong>$1.000 por evento puntual</strong>. <strong>No crea sorteos propios</strong>: toma obligatoriamente los resultados de la Lotería del Táchira (Triple Táchira / Súper Gana).
+                </li>
+              </ul>
             </div>
-            <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4 leading-relaxed">
-              <li>
-                <strong>Contradicción del Art. 25 en Riferos Ocasionales:</strong> Al no poder crear sorteo propio y depender del sorteo único diario de la Lotería del Táchira, si el número ganador no se vendió resulta imposible repetir el sorteo oficial el mismo día.
-              </li>
-              <li>
-                <strong>Realidad 100% Digital (Instagram + WhatsApp → Call Center):</strong> Al no existir taquillas físicas ni máquinas fiscales, la única vía técnica para auditar ventas, evitar el colapso del 7% anticipado y recaudar el 16% IGF es conectar el Call Center vía <strong>API SCFD bajo base imponible GGR</strong>.
-              </li>
-            </ul>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+              <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-bold text-sm">
+                <AlertTriangle className="w-5 h-5" />
+                <span>Traba Operativa (Arts. 20 y 25) y Premios en Especie vs. USD</span>
+              </div>
+              <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4 leading-relaxed">
+                <li>
+                  <strong>Contradicción del Art. 25 en Riferos Ocasionales:</strong> Al no poder crear sorteo propio y depender del sorteo único diario de la Lotería del Táchira, si el número ganador no se vendió resulta imposible repetir el sorteo oficial el mismo día.
+                </li>
+                <li>
+                  <strong>Premios Monetarios en Dólares vs. Especie:</strong> En premios en efectivo/USD el 16% IGF es 100% divisible y se retiene directo en la fuente (entregando el 84% neto); en vehículos en especie exige entero previo del 16% para emitir Modelo 3 y suscribir Acta (Art. 25).
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       )}

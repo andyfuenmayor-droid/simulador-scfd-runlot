@@ -268,6 +268,9 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
     "ocasional" | "permanente"
   >("ocasional");
   const [drawOrigin, setDrawOrigin] = useState<"tachira" | "propio">("tachira");
+  const [prizeKind, setPrizeKind] = useState<"especie" | "monetario_usd">(
+    "especie"
+  );
 
   const effectiveDrawOrigin: "tachira" | "propio" =
     runlotActorType === "permanente" ? drawOrigin : "tachira";
@@ -625,6 +628,32 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                 Sorteo fijo: Lotería del Táchira
               </span>
             )}
+
+            {/* Selector Naturaleza del Premio Principal: Especie (Vehículo) vs. Monetario en Dólares */}
+            <div className="inline-flex p-1 rounded-lg bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-[11px] font-mono">
+              <button
+                type="button"
+                onClick={() => setPrizeKind("especie")}
+                className={`px-2.5 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
+                  prizeKind === "especie"
+                    ? "bg-white dark:bg-zinc-800 text-amber-800 dark:text-amber-300 border border-slate-200 dark:border-zinc-700"
+                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                }`}
+              >
+                Premio: Vehículo (Especie)
+              </button>
+              <button
+                type="button"
+                onClick={() => setPrizeKind("monetario_usd")}
+                className={`px-2.5 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
+                  prizeKind === "monetario_usd"
+                    ? "bg-blue-600 text-white shadow-xs"
+                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                }`}
+              >
+                Premio: Monetario ($ USD)
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1229,6 +1258,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                 sha256Hash={tripHash}
                 runlotActorType={runlotActorType}
                 drawOrigin={effectiveDrawOrigin}
+                prizeKind={prizeKind}
               />
             </div>
 
@@ -1302,6 +1332,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                 sha256Hash={superHash}
                 runlotActorType={runlotActorType}
                 drawOrigin={effectiveDrawOrigin}
+                prizeKind={prizeKind}
               />
             </div>
           </div>
@@ -1317,6 +1348,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
             sha256Hash={is3Digits ? tripHash : superHash}
             runlotActorType={runlotActorType}
             drawOrigin={effectiveDrawOrigin}
+            prizeKind={prizeKind}
           />
         )}
       </div>
@@ -1393,7 +1425,11 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = ({
                   </strong>
                 </div>
                 <div className="flex justify-between border-t border-slate-200 pt-1">
-                  <span>Premio en Especie ({config.vehicleName}):</span>
+                  <span>
+                    {prizeKind === "monetario_usd"
+                      ? "Premio Principal Monetario (Efectivo / Transferencia $ USD):"
+                      : `Premio en Especie (${config.vehicleName}):`}
+                  </span>
                   <strong className="tabular-nums">
                     ${vehiclePrizeUsd.toLocaleString()} USD (Bs.{" "}
                     {formatIntBs(vehiclePrizeBs)})

@@ -40,6 +40,9 @@ export const Module2RifasCalculatorView: React.FC<
   const [operadorDrawOrigin, setOperadorDrawOrigin] = useState<
     "tachira" | "propio"
   >("propio");
+  const [prizeKind, setPrizeKind] = useState<"especie" | "monetario_usd">(
+    "especie"
+  );
 
   // Tasa BCV en vivo
   const [bcvRate, setBcvRate] = useState<number>(904.45);
@@ -240,6 +243,32 @@ export const Module2RifasCalculatorView: React.FC<
               </button>
             </div>
 
+            {/* Selector Naturaleza del Premio: Especie vs Monetario USD */}
+            <div className="flex items-center gap-1 bg-slate-100 dark:bg-zinc-800 p-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-xs font-mono">
+              <button
+                type="button"
+                onClick={() => setPrizeKind("especie")}
+                className={`px-2.5 py-1.5 rounded font-medium transition-colors cursor-pointer ${
+                  prizeKind === "especie"
+                    ? "bg-white dark:bg-zinc-900 text-amber-800 dark:text-amber-300 shadow-xs border border-slate-200 dark:border-zinc-700 font-bold"
+                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                }`}
+              >
+                Vehículo (Especie)
+              </button>
+              <button
+                type="button"
+                onClick={() => setPrizeKind("monetario_usd")}
+                className={`px-2.5 py-1.5 rounded font-medium transition-colors cursor-pointer ${
+                  prizeKind === "monetario_usd"
+                    ? "bg-blue-600 text-white shadow-xs font-bold"
+                    : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                }`}
+              >
+                Monetario ($ USD)
+              </button>
+            </div>
+
             <div className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs font-mono flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
               <span className="text-slate-500 dark:text-zinc-400">BCV:</span>{" "}
@@ -278,13 +307,17 @@ export const Module2RifasCalculatorView: React.FC<
 
           <div>
             <div className="text-slate-500 dark:text-zinc-400 text-[11px]">
-              Premio Vehículo (70%):
+              {prizeKind === "monetario_usd"
+                ? "Premio Principal Monetario ($ USD • 70%):"
+                : "Premio Vehículo (70%):"}
             </div>
             <div className="text-sm font-bold text-slate-900 dark:text-zinc-100 mt-0.5 tabular-nums">
               ${vehiclePrizeUsd.toLocaleString()} USD
             </div>
             <div className="text-[10.5px] text-slate-600 dark:text-zinc-400 tabular-nums">
               Bs. {formatBs(vehiclePrizeBs, 2)}
+              {prizeKind === "monetario_usd" &&
+                ` • Neto 84%: $${(vehiclePrizeUsd * 0.84).toLocaleString()}`}
             </div>
           </div>
 
@@ -599,7 +632,11 @@ export const Module2RifasCalculatorView: React.FC<
 
                   <div className="flex justify-between items-center py-1.5 border-b border-slate-200/80 dark:border-zinc-800">
                     <span className="text-slate-700 dark:text-zinc-300 font-sans">
-                      (−) Plan de Premios (Vehículo 70% + Metálico):
+                      (−) Plan de Premios (
+                      {prizeKind === "monetario_usd"
+                        ? "Monetario $ USD 70% + Metálico"
+                        : "Vehículo 70% + Metálico"}
+                      ):
                     </span>
                     <span className="font-bold text-slate-900 dark:text-zinc-100 tabular-nums">
                       -${totalPrizesUsd.toLocaleString()} USD
@@ -756,7 +793,11 @@ export const Module2RifasCalculatorView: React.FC<
 
                   <div className="flex justify-between items-center py-1.5 border-b border-slate-200/80 dark:border-zinc-800">
                     <span className="text-slate-700 dark:text-zinc-300 font-sans">
-                      (−) Plan de Premios (Vehículo 70% + Metálico):
+                      (−) Plan de Premios (
+                      {prizeKind === "monetario_usd"
+                        ? "Monetario $ USD 70% + Metálico"
+                        : "Vehículo 70% + Metálico"}
+                      ):
                     </span>
                     <span className="font-bold text-slate-900 dark:text-zinc-100 tabular-nums">
                       -${totalPrizesUsd.toLocaleString()} USD

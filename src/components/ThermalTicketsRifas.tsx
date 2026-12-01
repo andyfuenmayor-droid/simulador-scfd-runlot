@@ -26,6 +26,7 @@ interface ThermalTicketsRifasProps {
   sha256Hash: string;
   runlotActorType?: "permanente" | "ocasional";
   drawOrigin?: "tachira" | "propio";
+  prizeKind?: "especie" | "monetario_usd";
 }
 
 export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
@@ -39,8 +40,10 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
   sha256Hash,
   runlotActorType = "ocasional",
   drawOrigin = "tachira",
+  prizeKind = "especie",
 }) => {
   const [copiedHash, setCopiedHash] = useState<boolean>(false);
+  const isMonetaryUsd = prizeKind === "monetario_usd";
 
   const isPermanente = runlotActorType === "permanente";
   const effectiveDrawOrigin = isPermanente ? drawOrigin : "tachira";
@@ -593,17 +596,31 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                 </div>
                 <div className="pt-1 border-t border-slate-200 flex justify-between">
                   <span>
-                    b) Vehículo (${vehiclePrizeUsd.toLocaleString()}): Entero
-                    Ganador (16%):
+                    {isMonetaryUsd
+                      ? `b) Premio USD ($${vehiclePrizeUsd.toLocaleString()}): Ret. Fuente (16%):`
+                      : `b) Vehículo ($${vehiclePrizeUsd.toLocaleString()}): Entero Ganador (16%):`}
                   </span>
-                  <span className="font-bold text-amber-800">
-                    Bs. {formatBs(vehicleIgf16Bs, 2)} (${vehicleIgf16Usd} USD)
+                  <span
+                    className={`font-bold ${
+                      isMonetaryUsd ? "text-rose-700" : "text-amber-800"
+                    }`}
+                  >
+                    {isMonetaryUsd ? "-" : ""}Bs. {formatBs(vehicleIgf16Bs, 2)} (
+                    {isMonetaryUsd ? "-" : ""}${vehicleIgf16Usd} USD)
                   </span>
                 </div>
-                <div className="text-[8.5px] !text-slate-600 pl-2 leading-snug">
-                  * Ganador entera/deposita el 16% ante la Operadora para emitir
-                  Comprobante Modelo 3 SENIAT y suscribir Acta Notariada (Art. 25).
-                </div>
+                {isMonetaryUsd ? (
+                  <div className="text-[8.5px] !text-emerald-800 font-bold pl-2 leading-snug">
+                    → Neto Transferido en USD (84%): $
+                    {(vehiclePrizeUsd - vehicleIgf16Usd).toLocaleString()} USD
+                    (Bs. {formatBs(vehiclePrizeBs - vehicleIgf16Bs, 2)}) • Retención directa en fuente (sin depósito previo).
+                  </div>
+                ) : (
+                  <div className="text-[8.5px] !text-slate-600 pl-2 leading-snug">
+                    * Ganador entera/deposita el 16% ante el Emisor para emitir
+                    Comprobante Modelo 3 SENIAT y suscribir Acta Notariada (Art. 25).
+                  </div>
+                )}
               </div>
 
               {/* Total Captado Directo */}
