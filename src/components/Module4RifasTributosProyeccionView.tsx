@@ -73,7 +73,7 @@ export const Module4RifasTributosProyeccionView: React.FC<
   const [pctPremioMonetarioUsd, setPctPremioMonetarioUsd] =
     useState<number>(40); // % Rifas con pago monetario USD (aparte)
   const [cuorumVentaPct, setCuorumVentaPct] = useState<number>(85); // Cuórum mínimo 70% Art. 20
-  const [pctTriplesMix, setPctTriplesMix] = useState<number>(60); // 60% Triples / 40% Menor
+  const [pctTriplesMix, setPctTriplesMix] = useState<number>(30); // 30% Triples / 70% Menor
   const [priceTriplesUsd, setPriceTriplesUsd] = useState<number>(30); // Precio boleto 1.000 números ($)
   const [priceSuperUsd, setPriceSuperUsd] = useState<number>(5); // Precio boleto 10.000 números ($)
   const [horizonteDias, setHorizonteDias] = useState<number>(30); // 30d / 90d / 180d / 365d
