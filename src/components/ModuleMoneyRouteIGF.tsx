@@ -9,7 +9,6 @@ import {
 } from "@/types/simulator";
 import { PrizeWithholdingModal } from "./PrizeWithholdingModal";
 import { ModuleMoneyRouteRifasView } from "./ModuleMoneyRouteRifasView";
-import { ModuleMoneyRouteConsolidadoView } from "./ModuleMoneyRouteConsolidadoView";
 import {
   formatBs,
   formatIntBs,
@@ -67,19 +66,6 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
   ecosystemMode = "loteria",
   onEmitWithholdingToSCFD,
 }) => {
-  const [igfViewScope, setIgfViewScope] = useState<
-    "loteria" | "rifas" | "consolidado"
-  >(() => (ecosystemMode === "rifas" ? "rifas" : "loteria"));
-
-  // Sincronizar si cambia el selector maestro superior
-  React.useEffect(() => {
-    if (ecosystemMode === "rifas") {
-      setIgfViewScope("rifas");
-    } else {
-      setIgfViewScope("loteria");
-    }
-  }, [ecosystemMode]);
-
   const [activeStation, setActiveStation] = useState<number>(2); // Por defecto en estación 2 (Taquilla)
   const [selectedTicketFilter, setSelectedTicketFilter] =
     useState<string>("ALL");
@@ -423,10 +409,16 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
     },
   ];
 
+  // Aislamiento estricto de ecosistemas: en Modo 2 (Rifas CONALOT) nunca se mezcla
+  // Lotería Tradicional (Triples 600x / Animalitos 30x) ni Taquillas/Comercializadoras.
+  if (ecosystemMode === "rifas") {
+    return <ModuleMoneyRouteRifasView onGoToPOS={onGoToPOS} />;
+  }
+
   return (
     <div className="space-y-6">
       {/* ====================================================================
-          BARRA DE ENCABEZADO DEL MÓDULO CON METADATOS EN VIVO
+          BARRA DE ENCABEZADO DEL MÓDULO CON METADATOS EN VIVO (SOLO LOTERÍA TRADICIONAL)
       ==================================================================== */}
       <div className="bg-white dark:bg-slate-900 border-2 border-emerald-300 dark:border-emerald-500/40 rounded-2xl p-5 shadow-2xl relative overflow-hidden">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -444,7 +436,7 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
                 </span>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-0.5">
-                Flujo financiero integral calculado con los datos reales de la Taquilla, Comercializadora y Operadora
+                Flujo financiero integral calculado con los datos reales de la Taquilla, Comercializadora y Operadora (Lotería Tradicional: Triples 600x &amp; Animalitos 30x)
               </p>
             </div>
           </div>
@@ -456,7 +448,7 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
               className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-950/60 transition-all cursor-pointer font-mono"
               title="Liquidar Premio Ganador y Retener el 16% IGF (Art. 18)"
             >
-              <Award className="w-4 h-4 text-emerald-800 dark:text-emerald-200" />
+              <Award className="w-4 h-4 text-emerald-100" />
               <span>Pagar Premio (Art. 18)</span>
             </button>
             <button
@@ -478,63 +470,8 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
           </div>
         </div>
 
-        {/* SELECTOR SUPERIOR DE PERSPECTIVA: LOTERÍA TRADICIONAL VS RIFAS VS CONSOLIDADO */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-200 dark:border-zinc-800">
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 dark:bg-zinc-800 rounded-lg border border-slate-200 dark:border-zinc-700 text-xs font-mono">
-            <button
-              type="button"
-              onClick={() => setIgfViewScope("loteria")}
-              className={`px-3 py-1.5 rounded font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
-                igfViewScope === "loteria"
-                  ? "bg-white dark:bg-zinc-900 text-blue-900 dark:text-blue-300 shadow-xs border border-slate-200 dark:border-zinc-700 font-bold"
-                  : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              <Dices className="w-3.5 h-3.5" />
-              <span>Ver Lotería Tradicional</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setIgfViewScope("rifas")}
-              className={`px-3 py-1.5 rounded font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
-                igfViewScope === "rifas"
-                  ? "bg-white dark:bg-zinc-900 text-purple-900 dark:text-purple-300 shadow-xs border border-slate-200 dark:border-zinc-700 font-bold"
-                  : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              <Ticket className="w-3.5 h-3.5" />
-              <span>Ver Rifas (Vehículo + Metálico)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setIgfViewScope("consolidado")}
-              className={`px-3 py-1.5 rounded font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
-                igfViewScope === "consolidado"
-                  ? "bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 shadow-xs border border-slate-200 dark:border-zinc-700 font-bold"
-                  : "text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              <Landmark className="w-3.5 h-3.5" />
-              <span>Consolidado Fiscal SENIAT (Ambos)</span>
-            </button>
-          </div>
-
-          <div className="text-xs font-mono text-slate-500 dark:text-zinc-400">
-            {igfViewScope === "loteria" && (
-              <span>Modo: Triples (600x) & Animalitos (30x)</span>
-            )}
-            {igfViewScope === "rifas" && (
-              <span className="text-purple-700 dark:text-purple-300 font-bold">Modo: Providencia CONALOT/P/2025-001</span>
-            )}
-            {igfViewScope === "consolidado" && (
-              <span className="text-emerald-700 dark:text-emerald-400 font-bold">Planilla 99029 Masiva Unificada</span>
-            )}
-          </div>
-        </div>
-
-        {igfViewScope === "loteria" && (
-          /* SELECTOR DE TICKETS ACTIVOS / FILTROS DE TAQUILLA */
-          <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-1 border-t border-slate-200 dark:border-slate-800/80">
+        {/* SELECTOR DE TICKETS ACTIVOS / FILTROS DE TAQUILLA (SOLO LOTERÍA TRADICIONAL) */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-1 border-t border-slate-200 dark:border-slate-800/80">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
               <Store className="w-4 h-4 text-blue-700 dark:text-blue-400" />
               <span className="font-bold">Tickets en Taquilla ({sourceTickets.length}):</span>
@@ -589,20 +526,7 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
               )}
             </div>
           </div>
-        )}
       </div>
-
-      {/* CONTENIDO ESPECÍFICO SEGÚN EL SELECTOR DE PERSPECTIVA */}
-      {igfViewScope === "rifas" && (
-        <ModuleMoneyRouteRifasView onGoToPOS={onGoToPOS} />
-      )}
-
-      {igfViewScope === "consolidado" && (
-        <ModuleMoneyRouteConsolidadoView lotteryTickets={sourceTickets} />
-      )}
-
-      {igfViewScope === "loteria" && (
-        <>
 
       {/* AVISO DE ESTADO CUANDO LA TAQUILLA ESTÁ EN BLANCO */}
       {!hasRealTickets && (
@@ -1259,10 +1183,6 @@ export const ModuleMoneyRouteIGF: React.FC<ModuleMoneyRouteIGFProps> = ({
           </span>
         </div>
       </div>
-      </>
-      )}
-
-
 
       {/* ====================================================================
           MODAL PREVIEW: COMPROBANTE FISCAL ARC (80 MM TÉRMICO)
