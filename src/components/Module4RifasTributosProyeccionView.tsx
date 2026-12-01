@@ -73,7 +73,9 @@ export const Module4RifasTributosProyeccionView: React.FC<
   const [pctPremioMonetarioUsd, setPctPremioMonetarioUsd] =
     useState<number>(40); // % Rifas con pago monetario USD (aparte)
   const [cuorumVentaPct, setCuorumVentaPct] = useState<number>(85); // Cuórum mínimo 70% Art. 20
-  const [pctTriplesMix, setPctTriplesMix] = useState<number>(60); // 60% Triples ($30) / 40% Menor ($5)
+  const [pctTriplesMix, setPctTriplesMix] = useState<number>(60); // 60% Triples / 40% Menor
+  const [priceTriplesUsd, setPriceTriplesUsd] = useState<number>(30); // Precio boleto 1.000 números ($)
+  const [priceSuperUsd, setPriceSuperUsd] = useState<number>(5); // Precio boleto 10.000 números ($)
   const [horizonteDias, setHorizonteDias] = useState<number>(30); // 30d / 90d / 180d / 365d
   const [copiedCsv, setCopiedCsv] = useState<boolean>(false);
 
@@ -88,14 +90,14 @@ export const Module4RifasTributosProyeccionView: React.FC<
     Math.round(rifasPermanentesMes / 2)
   );
 
-  // Datos base de las 2 modalidades oficiales
-  const totalTriplesEmissionUsd = 30000; // 1.000 x $30
-  const vehTriplesPrizeUsd = 21000; // 70%
-  const totalTriplesPrizesUsd = 22000; // $21k + $1k metálico
+  // Datos base dinámicos según precios editables de tickets
+  const totalTriplesEmissionUsd = 1000 * priceTriplesUsd; // 1.000 x precio editable
+  const vehTriplesPrizeUsd = totalTriplesEmissionUsd * 0.7; // 70%
+  const totalTriplesPrizesUsd = vehTriplesPrizeUsd + 1000; // 70% + $1k metálico
 
-  const totalSuperEmissionUsd = 50000; // 10.000 x $5
-  const vehSuperPrizeUsd = 35000; // 70%
-  const totalSuperPrizesUsd = 36000; // $35k + $1k metálico
+  const totalSuperEmissionUsd = 10000 * priceSuperUsd; // 10.000 x precio editable
+  const vehSuperPrizeUsd = totalSuperEmissionUsd * 0.7; // 70%
+  const totalSuperPrizesUsd = vehSuperPrizeUsd + 1000; // 70% + $1k metálico
 
   // =========================================================================
   // CÁLCULOS DEL MERCADO EN EL PERÍODO
@@ -484,11 +486,11 @@ export const Module4RifasTributosProyeccionView: React.FC<
               </div>
             </div>
 
-            {/* 5. Mix Triples ($30) vs Menor ($5) */}
+            {/* 5. Mix y Precios de Tickets Editables */}
             <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
               <div className="flex justify-between items-center">
                 <span className="text-slate-700 dark:text-slate-300 font-sans font-bold">
-                  Mix $30 / $5:
+                  Mix ${priceTriplesUsd} / ${priceSuperUsd}:
                 </span>
                 <strong className="text-slate-900 dark:text-white tabular-nums">
                   {pctTriplesMix}% / {100 - pctTriplesMix}%
@@ -503,12 +505,41 @@ export const Module4RifasTributosProyeccionView: React.FC<
                 onChange={(e) => setPctTriplesMix(Number(e.target.value))}
                 className="w-full accent-purple-600 cursor-pointer"
               />
-              <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200 flex justify-between">
-                <span>Triples: {sorteosTriples}</span>
-                <span>Menor: {sorteosSuper}</span>
+              <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+                <label className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[10.5px]">
+                  <span className="text-slate-600 dark:text-slate-400 font-semibold">3C $</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={500}
+                    step={1}
+                    value={priceTriplesUsd}
+                    onChange={(e) =>
+                      setPriceTriplesUsd(Math.max(1, Number(e.target.value) || 1))
+                    }
+                    className="w-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-1 py-0.5 text-right font-bold text-slate-900 dark:text-white tabular-nums"
+                    title="Precio del boleto de 3 cifras (1.000 números)"
+                  />
+                </label>
+                <label className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[10.5px]">
+                  <span className="text-slate-600 dark:text-slate-400 font-semibold">4C $</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={100}
+                    step={1}
+                    value={priceSuperUsd}
+                    onChange={(e) =>
+                      setPriceSuperUsd(Math.max(1, Number(e.target.value) || 1))
+                    }
+                    className="w-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-1 py-0.5 text-right font-bold text-slate-900 dark:text-white tabular-nums"
+                    title="Precio del boleto de 4 cifras (10.000 números)"
+                  />
+                </label>
               </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-sans">
-                1.000 núm ($30k) vs. 10.000 núm ($50k)
+              <div className="text-[10px] text-slate-500 dark:text-slate-400 flex justify-between tabular-nums">
+                <span>Triples: {sorteosTriples} (${(totalTriplesEmissionUsd / 1000).toFixed(0)}k)</span>
+                <span>Menor: {sorteosSuper} (${(totalSuperEmissionUsd / 1000).toFixed(0)}k)</span>
               </div>
             </div>
           </div>
@@ -746,9 +777,9 @@ export const Module4RifasTributosProyeccionView: React.FC<
             <div className="inline-flex p-1 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-mono">
               {(
                 [
-                  ["triples", "Triples ($30k)"],
-                  ["supergana", "Menor ($50k)"],
-                  ["ambas", "Ambas ($80k)"],
+                  ["triples", `Triples ($${(totalTriplesEmissionUsd / 1000).toFixed(0)}k)`],
+                  ["supergana", `Menor ($${(totalSuperEmissionUsd / 1000).toFixed(0)}k)`],
+                  ["ambas", `Ambas ($${((totalTriplesEmissionUsd + totalSuperEmissionUsd) / 1000).toFixed(0)}k)`],
                 ] as const
               ).map(([id, label]) => (
                 <button

@@ -68,8 +68,16 @@ export const Module2RifasCalculatorView: React.FC<
   const [digitalMarketingCallCenterPct, setDigitalMarketingCallCenterPct] =
     useState<number>(8);
 
+  // Precios de boleto editables por modalidad
+  const [unitPriceByModality, setUnitPriceByModality] = useState<
+    Record<RaffleModalityId, number>
+  >({
+    rifa_triples_1000: 30,
+    rifa_supergana_10000: 5,
+  });
+
   const config = RAFFLE_MODALITIES[activeRaffleId];
-  const ticketPriceUsd = config.defaultTicketPriceUsd;
+  const ticketPriceUsd = unitPriceByModality[activeRaffleId];
 
   // Emisión, Premios y Venta Efectiva
   const totalEmissionUsd = config.totalNumbers * ticketPriceUsd;
@@ -184,7 +192,7 @@ export const Module2RifasCalculatorView: React.FC<
                     : "text-slate-600 dark:text-zinc-400"
                 }`}
               >
-                Triples ($30)
+                Triples (${unitPriceByModality.rifa_triples_1000})
               </button>
               <button
                 type="button"
@@ -195,9 +203,28 @@ export const Module2RifasCalculatorView: React.FC<
                     : "text-slate-600 dark:text-zinc-400"
                 }`}
               >
-                Menor ($5)
+                Menor (${unitPriceByModality.rifa_supergana_10000})
               </button>
             </div>
+
+            {/* Precio editable del ticket activo */}
+            <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs font-mono">
+              <span className="text-slate-500 dark:text-zinc-400 font-semibold">Ticket $</span>
+              <input
+                type="number"
+                min={1}
+                max={500}
+                value={ticketPriceUsd}
+                onChange={(e) => {
+                  const val = Math.max(1, Number(e.target.value) || 1);
+                  setUnitPriceByModality((prev) => ({
+                    ...prev,
+                    [activeRaffleId]: val,
+                  }));
+                }}
+                className="w-14 px-1.5 py-0.5 rounded bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-zinc-100 font-bold text-right tabular-nums"
+              />
+            </label>
 
             {/* Premio Especie vs Monetario USD */}
             <div className="inline-flex bg-slate-100 dark:bg-zinc-950 p-1 rounded-lg border border-slate-200 dark:border-zinc-800">
