@@ -236,7 +236,7 @@ export const Module4RifasTributosProyeccionView: React.FC<
       `Riferos Ocasionales: ${totalRifasOcasionalesPeriodo} rifas (${pctOcasionalesMercado}%)`,
       `Rifas Premio Especie (Vehiculos): ${rifasEspeciePeriodo} rifas | Venta: $${ventaEspecieUsd.toFixed(0)} | 16% IGF Deposito Previo: $${retencionIgfVehiculosUsd.toFixed(0)}`,
       `Rifas Pagos Monetarios (USD): ${rifasMonetariasPeriodo} rifas | Venta: $${ventaMonetarioUsd.toFixed(0)} | 16% IGF Retencion Directa: $${retencionIgfMonetarioPrincipalUsd.toFixed(0)} | Neto 84% Ganadores: $${netoEntregadoMonetarioUsd.toFixed(0)}`,
-      `CONALOT (Reforma): $${totalConalotReformaUsd.toFixed(0)} USD`,
+      `CONALOT (Reforma): $${totalConalotReformaUsd.toFixed(0)} USD [RUNLOT Anual: $${conalotRunlotAnualPeriodoUsd.toFixed(0)} | RUNLOT Ocasional: $${conalotRunlotOcasionalPeriodoUsd.toFixed(0)} | Aporte 5% GGR: $${conalotAporte5GgrReformaUsd.toFixed(0)}]`,
       `SENIAT (10% GGR + 16% IGF): $${totalSeniatReformaUsd.toFixed(0)} USD`,
       `Licencias Externas / IOBPAS: $0 USD`,
       `Balance Privado Vigente: $${balanceSectorVigenteUsd.toFixed(0)} USD`,
@@ -667,53 +667,110 @@ export const Module4RifasTributosProyeccionView: React.FC<
             </div>
           </div>
 
-          {/* 4 TARJETAS KPI DEL ESTADO Y MERCADO */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono">
-              <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">
-                Venta Digital ({horizonteDias}d)
-              </span>
-              <div className="text-lg font-black text-slate-900 dark:text-white mt-0.5 tabular-nums">
-                ${ventaEfectivaPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+          {/* 4 TARJETAS KPI DEL ESTADO Y MERCADO (CON DESGLOSE POR CONCEPTOS) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono flex flex-col justify-between">
+              <div>
+                <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">
+                  Venta Digital ({horizonteDias}d)
+                </span>
+                <div className="text-xl font-black text-slate-900 dark:text-white mt-0.5 tabular-nums">
+                  ${ventaEfectivaPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                  Bs. {formatIntBs(ventaEfectivaPeriodoBs)}
+                </div>
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                Bs. {formatIntBs(ventaEfectivaPeriodoBs)}
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800/60 font-mono">
-              <span className="text-[10px] uppercase font-bold text-purple-700 dark:text-purple-400">
-                CONALOT (RUNLOT + 5% GGR)
-              </span>
-              <div className="text-lg font-black text-purple-800 dark:text-purple-300 mt-0.5 tabular-nums">
-                ${totalConalotReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                Anual ({numOperadoresPermanentes}) + Ocas. ({totalRifasOcasionalesPeriodo}) + GGR
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 font-mono">
-              <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400">
-                SENIAT (10% GGR + 16% IGF)
-              </span>
-              <div className="text-lg font-black text-emerald-700 dark:text-emerald-400 mt-0.5 tabular-nums">
-                ${totalSeniatReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-              </div>
-              <div className="text-[11px] text-emerald-700 dark:text-emerald-400 tabular-nums">
-                16% IGF: ${retencionIgfTotalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+              <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1 text-[11px]">
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-500 dark:text-slate-400 font-sans">Premios totales:</span>
+                  <strong className="text-slate-800 dark:text-slate-200 tabular-nums">
+                    ${costoTotalPremiosPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </strong>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-500 dark:text-slate-400 font-sans">GGR Real (Base):</span>
+                  <strong className="text-blue-700 dark:text-blue-400 tabular-nums">
+                    ${ggrRealPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </strong>
+                </div>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono">
-              <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">
-                Licencias Externas / IOBPAS
-              </span>
-              <div className="text-lg font-black text-slate-700 dark:text-slate-300 mt-0.5 tabular-nums">
-                $0 USD
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border-2 border-purple-200 dark:border-purple-800/70 font-mono flex flex-col justify-between shadow-xs">
+              <div>
+                <span className="text-[10px] uppercase font-bold text-purple-700 dark:text-purple-400">
+                  CONALOT — Desglose por Conceptos
+                </span>
+                <div className="text-xl font-black text-purple-800 dark:text-purple-300 mt-0.5 tabular-nums">
+                  ${totalConalotReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                </div>
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
-                Control exclusivo CONALOT
+              <div className="mt-2.5 pt-2 border-t border-purple-100 dark:border-purple-900/60 space-y-1 text-[11px]">
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-600 dark:text-slate-400 font-sans">
+                    RUNLOT Anual (~{numOperadoresPermanentes} ops):
+                  </span>
+                  <strong className="text-slate-900 dark:text-white tabular-nums">
+                    ${conalotRunlotAnualPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </strong>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-600 dark:text-slate-400 font-sans">
+                    RUNLOT Ocasional ({totalRifasOcasionalesPeriodo}):
+                  </span>
+                  <strong className="text-slate-900 dark:text-white tabular-nums">
+                    ${conalotRunlotOcasionalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </strong>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-600 dark:text-slate-400 font-sans">
+                    Aporte 5% s/ GGR Real:
+                  </span>
+                  <strong className="text-purple-700 dark:text-purple-300 tabular-nums">
+                    ${conalotAporte5GgrReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 font-mono flex flex-col justify-between">
+              <div>
+                <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400">
+                  SENIAT (10% GGR + 16% IGF)
+                </span>
+                <div className="text-xl font-black text-emerald-700 dark:text-emerald-400 mt-0.5 tabular-nums">
+                  ${totalSeniatReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                </div>
+              </div>
+              <div className="mt-2.5 pt-2 border-t border-emerald-100 dark:border-emerald-900/50 space-y-1 text-[11px]">
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-600 dark:text-slate-400 font-sans">Impuesto 10% s/ GGR:</span>
+                  <strong className="text-slate-900 dark:text-white tabular-nums">
+                    ${seniatGgrReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </strong>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-600 dark:text-slate-400 font-sans">Retención 16% IGF:</span>
+                  <strong className="text-emerald-700 dark:text-emerald-400 tabular-nums">
+                    ${retencionIgfTotalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono flex flex-col justify-between">
+              <div>
+                <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">
+                  Licencias Externas / IOBPAS
+                </span>
+                <div className="text-xl font-black text-slate-700 dark:text-slate-300 mt-0.5 tabular-nums">
+                  $0 USD
+                </div>
+              </div>
+              <div className="mt-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-1 text-[11px] font-sans text-slate-600 dark:text-slate-400">
+                <div>Control exclusivo CONALOT</div>
+                <div>0 Taquillas • 0 Royalties IOBPAS</div>
               </div>
             </div>
           </div>
