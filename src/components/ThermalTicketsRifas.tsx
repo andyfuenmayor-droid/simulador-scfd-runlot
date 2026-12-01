@@ -60,6 +60,9 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
 
   const is3Digits = modality.id === "rifa_triples_1000";
   const drawShortTag = is3Digits ? "Triple Táchira" : "Súper Gana";
+  const displayModalityName = is3Digits
+    ? "Rifa de Triples (1.000 Números • 000 al 999)"
+    : "Rifas 4 Cifras (10.000 Números • 0000 al 9999)";
 
   // Cálculos de Emisión y Totales en Taquilla
   const totalComb = plays.reduce(
@@ -180,7 +183,7 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                   {drawReferenceLabel}
                 </div>
                 <div>
-                  <span className="font-bold">Modalidad:</span> {modality.name}
+                  <span className="font-bold">Modalidad:</span> {displayModalityName}
                 </div>
                 <div className="flex justify-between pt-0.5">
                   <span>

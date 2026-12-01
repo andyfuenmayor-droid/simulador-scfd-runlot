@@ -78,7 +78,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = () => {
   const [prizeKind, setPrizeKind] = useState<"especie" | "monetario_usd">(
     "especie"
   );
-  const [showBothTickets, setShowBothTickets] = useState<boolean>(false);
+  const [showBothTickets, setShowBothTickets] = useState<boolean>(true);
   const [isPrizeModalOpen, setIsPrizeModalOpen] = useState<boolean>(false);
 
   // Tasa BCV en vivo
@@ -322,7 +322,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = () => {
                 </span>
               </div>
               <div className="text-sm font-bold text-slate-900 dark:text-zinc-100">
-                Rifa Menor
+                Rifas 4 Cifras
               </div>
               <div className="text-[11px] font-mono text-slate-600 dark:text-zinc-400 mt-1">
                 10.000 núm • Emisión ${(10000 * unitPriceByModality.rifa_supergana_10000).toLocaleString()}
@@ -457,7 +457,13 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = () => {
           <div>
             <div className="text-[11px] font-mono font-bold uppercase text-slate-500 dark:text-zinc-400 flex items-center gap-1.5">
               <Printer className="w-3.5 h-3.5" />
-              Contraste Comprobante 80 mm — {config.name}
+              {showBothTickets
+                ? "Contraste Comprobante 80 mm — Rifa de Triples (1.000 Números • 000 al 999)"
+                : `Contraste Comprobante 80 mm — ${
+                    is3Digits
+                      ? "Rifa de Triples (1.000 Números • 000 al 999)"
+                      : "Rifas 4 Cifras (10.000 Números • 0000 al 9999)"
+                  }`}
             </div>
             <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100">
               Esquema Rígido Vigente vs. Comprobante Digital Homologado SCFD
@@ -492,27 +498,35 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = () => {
               drawOrigin={effectiveDrawOrigin}
               prizeKind={prizeKind}
             />
-            <div className="relative flex py-2 items-center">
-              <div className="flex-grow border-t-2 border-dashed border-slate-300 dark:border-zinc-800" />
-              <span className="mx-3 font-mono text-xs text-slate-500 dark:text-zinc-400 flex items-center gap-1.5">
-                <Scissors className="w-3.5 h-3.5" />
-                <span>Rifa Menor 4 Cifras (10.000 Números)</span>
-              </span>
-              <div className="flex-grow border-t-2 border-dashed border-slate-300 dark:border-zinc-800" />
+            <div className="pt-4 border-t-2 border-dashed border-slate-300 dark:border-zinc-800 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-zinc-800">
+                <div>
+                  <div className="text-[11px] font-mono font-bold uppercase text-purple-700 dark:text-purple-400 flex items-center gap-1.5">
+                    <Scissors className="w-3.5 h-3.5" />
+                    Contraste Comprobante 80 mm — Rifas 4 Cifras (10.000 Números • 0000 al 9999)
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100">
+                    Esquema Rígido Vigente vs. Comprobante Digital Homologado SCFD (4 Cifras)
+                  </h3>
+                </div>
+                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+                  10.000 boletos × ${unitPriceByModality.rifa_supergana_10000} USD
+                </span>
+              </div>
+              <ThermalTicketsRifas
+                modality={RAFFLE_MODALITIES.rifa_supergana_10000}
+                plays={superPlays}
+                ticketNumber="TIRAJE-000002"
+                series="A"
+                dateTimeStr="15/12/2026 14:30:00"
+                bcvRate={bcvRate}
+                ticketPriceUsd={unitPriceByModality.rifa_supergana_10000}
+                sha256Hash={superHash}
+                runlotActorType={runlotActorType}
+                drawOrigin={effectiveDrawOrigin}
+                prizeKind={prizeKind}
+              />
             </div>
-            <ThermalTicketsRifas
-              modality={RAFFLE_MODALITIES.rifa_supergana_10000}
-              plays={superPlays}
-              ticketNumber="TIRAJE-000002"
-              series="A"
-              dateTimeStr="15/12/2026 14:30:00"
-              bcvRate={bcvRate}
-              ticketPriceUsd={unitPriceByModality.rifa_supergana_10000}
-              sha256Hash={superHash}
-              runlotActorType={runlotActorType}
-              drawOrigin={effectiveDrawOrigin}
-              prizeKind={prizeKind}
-            />
           </div>
         ) : (
           <ThermalTicketsRifas

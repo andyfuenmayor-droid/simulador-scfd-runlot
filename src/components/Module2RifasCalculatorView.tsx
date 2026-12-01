@@ -205,7 +205,7 @@ export const Module2RifasCalculatorView: React.FC<
                     : "text-slate-600 dark:text-zinc-400"
                 }`}
               >
-                Menor (${unitPriceByModality.rifa_supergana_10000})
+                4 Cifras (${unitPriceByModality.rifa_supergana_10000})
               </button>
             </div>
 

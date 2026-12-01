@@ -598,7 +598,7 @@ export const Module4RifasTributosProyeccionView: React.FC<
               </div>
               <div className="text-[10px] text-slate-500 dark:text-slate-400 flex justify-between tabular-nums">
                 <span>Triples: {sorteosTriples} (${(totalTriplesEmissionUsd / 1000).toFixed(0)}k)</span>
-                <span>Menor: {sorteosSuper} (${(totalSuperEmissionUsd / 1000).toFixed(0)}k)</span>
+                <span>4 Cifras: {sorteosSuper} (${(totalSuperEmissionUsd / 1000).toFixed(0)}k)</span>
               </div>
             </div>
           </div>
@@ -918,7 +918,7 @@ export const Module4RifasTributosProyeccionView: React.FC<
               {(
                 [
                   ["triples", `Triples ($${(totalTriplesEmissionUsd / 1000).toFixed(0)}k)`],
-                  ["supergana", `Menor ($${(totalSuperEmissionUsd / 1000).toFixed(0)}k)`],
+                  ["supergana", `4 Cifras ($${(totalSuperEmissionUsd / 1000).toFixed(0)}k)`],
                   ["ambas", `Ambas ($${((totalTriplesEmissionUsd + totalSuperEmissionUsd) / 1000).toFixed(0)}k)`],
                 ] as const
               ).map(([id, label]) => (
