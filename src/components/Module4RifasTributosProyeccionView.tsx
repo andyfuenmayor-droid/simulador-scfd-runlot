@@ -8,17 +8,22 @@ import {
   Building2,
   Car,
   Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Coins,
+  Copy,
   DollarSign,
   Download,
   Gavel,
   Landmark,
+  Layers,
   Scale,
   ShieldCheck,
   Sliders,
   Store,
   Table,
   Ticket,
-  TrendingDown,
   TrendingUp,
 } from "lucide-react";
 import { RecordedRaffleTicket } from "@/types/simulator";
@@ -30,17 +35,19 @@ interface Module4RifasTributosProyeccionViewProps {
 }
 
 type RifasSubTabId =
-  | "proyecciones_rifas"
-  | "matriz_tributaria"
-  | "entes_detalle"
-  | "colision_legal"
-  | "brecha_reparto";
+  | "tablas_hub"
+  | "alcaldias"
+  | "iobpas"
+  | "seniat"
+  | "conalot"
+  | "proyecciones"
+  | "colision_legal";
 
 export const Module4RifasTributosProyeccionView: React.FC<
   Module4RifasTributosProyeccionViewProps
 > = () => {
   const [activeSubTab, setActiveSubTab] =
-    useState<RifasSubTabId>("proyecciones_rifas");
+    useState<RifasSubTabId>("proyecciones");
 
   // Tasa BCV Oficial en vivo
   const [bcvRate, setBcvRate] = useState<number>(928.55);
@@ -62,55 +69,58 @@ export const Module4RifasTributosProyeccionView: React.FC<
     fetchBcv();
   }, []);
 
-  // Selector de modalidad para la Matriz Tributaria
+  // Selector de modalidad para Tablas Maestras (Tiraje unitario)
   const [selectedMatrizModality, setSelectedMatrizModality] = useState<
     "triples" | "supergana" | "ambas"
   >("ambas");
 
   // =========================================================================
-  // PARÁMETROS SIMÉTRICOS DEL MERCADO DIGITAL (ACTORES INDEPENDIENTES)
+  // PARÁMETROS DEL SIMULADOR MULTI-ACTOR DE RIFAS (100% SINCRONIZADOS)
   // =========================================================================
-  const [rifasPermanentesMes, setRifasPermanentesMes] = useState<number>(12); // Operadores Permanentes (minoría)
-  const [rifasOcasionalesMes, setRifasOcasionalesMes] = useState<number>(180); // Riferos Ocasionales (mayoría)
+  const [rifasPermanentesMes, setRifasPermanentesMes] = useState<number>(12);
+  const [rifasOcasionalesMes, setRifasOcasionalesMes] = useState<number>(180);
+  const [cuorumVentaPct, setCuorumVentaPct] = useState<number>(85);
+  const [pctTriplesMix, setPctTriplesMix] = useState<number>(30); // 30% Triples / 70% 4 Cifras
+  const [priceTriplesUsd, setPriceTriplesUsd] = useState<number>(30);
+  const [priceSuperUsd, setPriceSuperUsd] = useState<number>(5);
   const [pctPremioMonetarioUsd, setPctPremioMonetarioUsd] =
-    useState<number>(40); // % Rifas con pago monetario USD (aparte)
-  const [cuorumVentaPct, setCuorumVentaPct] = useState<number>(85); // Cuórum mínimo 70% Art. 20
-  const [pctTriplesMix, setPctTriplesMix] = useState<number>(30); // 30% Triples / 70% Menor
-  const [priceTriplesUsd, setPriceTriplesUsd] = useState<number>(30); // Precio boleto 1.000 números ($)
-  const [priceSuperUsd, setPriceSuperUsd] = useState<number>(5); // Precio boleto 10.000 números ($)
-  const [horizonteDias, setHorizonteDias] = useState<number>(30); // 30d / 90d / 180d / 365d
+    useState<number>(40);
+  const [horizonteDias, setHorizonteDias] = useState<number>(30);
+
+  // Panel de Licencias, Brecha SENIAT y Coparticipación IOBPAS
+  const [showCopartPanel, setShowCopartPanel] = useState<boolean>(false);
+  const [informalidadActualPct, setInformalidadActualPct] =
+    useState<number>(85);
+  const [splitIobpasPct, setSplitIobpasPct] = useState<number>(60);
+  const [splitAlcaldiasPct, setSplitAlcaldiasPct] = useState<number>(25);
+  const [taquillasSharePct, setTaquillasSharePct] = useState<number>(25);
+  const splitConalotPct = Math.max(0, 100 - splitIobpasPct - splitAlcaldiasPct);
+
+  // Estados de copia / descarga
+  const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
   const [copiedCsv, setCopiedCsv] = useState<boolean>(false);
 
-  // Parámetros de Brecha Fiscal SENIAT y Coparticipación IOBPAS (Subpestaña 5)
-  const [informalidadActualPct, setInformalidadActualPct] =
-    useState<number>(85); // % informalidad/fuga IGF sin SCFD ni GGR
-  const [splitIobpasPct, setSplitIobpasPct] = useState<number>(60); // IOBPAS Titular Aporte Social (Art. 2 y 3 LNL)
-  const [splitAlcaldiasPct, setSplitAlcaldiasPct] = useState<number>(25); // Alcaldías IAE Digital Geolocalizado
-  const [taquillasSharePct, setTaquillasSharePct] = useState<number>(25); // % ventas canalizadas vía Taquillas físicas (sin sobrecosto)
-  const splitConalotPct = Math.max(0, 100 - splitIobpasPct - splitAlcaldiasPct); // CONALOT Tasa Control/Fiscalización (Arts. 15 y 21 LNL)
+  // Tarifas referenciales (USD)
+  const runlotAnualUsd = 1000;
+  const pagoFijoPorRifaPermanenteUsd = 500;
+  const runlotOcasionalEventoUsd = 1000;
 
-  // Tarifas referenciales CONALOT (en USD)
-  const runlotAnualUsd = 1000; // RUNLOT Permanente Anual ($1.000)
-  const pagoFijoPorRifaPermanenteUsd = 500; // Pago adicional por cada rifa realizada
-  const runlotOcasionalEventoUsd = 1000; // RUNLOT Ocasional por evento ($1.000)
-
-  // Operadores activos estimados (promedio 2 rifas/mes por operador permanente)
   const numOperadoresPermanentes = Math.max(
     1,
     Math.round(rifasPermanentesMes / 2)
   );
 
-  // Datos base dinámicos según precios editables de tickets
-  const totalTriplesEmissionUsd = 1000 * priceTriplesUsd; // 1.000 x precio editable
-  const vehTriplesPrizeUsd = totalTriplesEmissionUsd * 0.7; // 70%
-  const totalTriplesPrizesUsd = vehTriplesPrizeUsd + 1000; // 70% + $1k metálico
+  // Emisiones unitarias editables
+  const totalTriplesEmissionUsd = 1000 * priceTriplesUsd;
+  const vehTriplesPrizeUsd = totalTriplesEmissionUsd * 0.7;
+  const totalTriplesPrizesUsd = vehTriplesPrizeUsd + 1000;
 
-  const totalSuperEmissionUsd = 10000 * priceSuperUsd; // 10.000 x precio editable
-  const vehSuperPrizeUsd = totalSuperEmissionUsd * 0.7; // 70%
-  const totalSuperPrizesUsd = vehSuperPrizeUsd + 1000; // 70% + $1k metálico
+  const totalSuperEmissionUsd = 10000 * priceSuperUsd;
+  const vehSuperPrizeUsd = totalSuperEmissionUsd * 0.7;
+  const totalSuperPrizesUsd = vehSuperPrizeUsd + 1000;
 
   // =========================================================================
-  // CÁLCULOS DEL MERCADO EN EL PERÍODO
+  // CÁLCULOS CONSOLIDADOS DEL PERÍODO (FUENTE ÚNICA DE VERDAD)
   // =========================================================================
   const mesesProyeccion = horizonteDias / 30;
   const totalRifasMes = rifasPermanentesMes + rifasOcasionalesMes;
@@ -130,11 +140,11 @@ export const Module4RifasTributosProyeccionView: React.FC<
       : 0;
   const pctPermanentesMercado = Math.max(0, 100 - pctOcasionalesMercado);
 
-  // Distribución por modalidad ($30 vs $5)
+  // Distribución 3C vs 4C
   const sorteosTriples = Math.round((totalRifasPeriodo * pctTriplesMix) / 100);
   const sorteosSuper = Math.max(0, totalRifasPeriodo - sorteosTriples);
 
-  // Distribución APARTE: Rifas Monetarias ($ USD) vs. Rifas Especie (Vehículos)
+  // Distribución Especie vs Monetario USD
   const monetarioRatio = pctPremioMonetarioUsd / 100;
   const especieRatio = 1 - monetarioRatio;
   const rifasMonetariasPeriodo = Math.round(totalRifasPeriodo * monetarioRatio);
@@ -143,17 +153,22 @@ export const Module4RifasTributosProyeccionView: React.FC<
     totalRifasPeriodo - rifasMonetariasPeriodo
   );
 
-  // Emisión Autorizada y Venta Digital Efectiva
+  // Emisión, Venta Efectiva y Boletos No Vendidos
   const emisionTotalPeriodoUsd =
     sorteosTriples * totalTriplesEmissionUsd +
     sorteosSuper * totalSuperEmissionUsd;
   const cuorumRatio = cuorumVentaPct / 100;
   const ventaEfectivaPeriodoUsd = emisionTotalPeriodoUsd * cuorumRatio;
   const ventaEfectivaPeriodoBs = ventaEfectivaPeriodoUsd * bcvRate;
+  const boletosNoVendidosUsd = Math.max(
+    0,
+    emisionTotalPeriodoUsd - ventaEfectivaPeriodoUsd
+  );
 
-  // Ventas separadas: Especie vs. Pagos Monetarios USD
-  const ventaEspecieUsd = ventaEfectivaPeriodoUsd * especieRatio;
-  const ventaMonetarioUsd = ventaEfectivaPeriodoUsd * monetarioRatio;
+  const pctVenta = (val: number) =>
+    ventaEfectivaPeriodoUsd > 0
+      ? ((val / ventaEfectivaPeriodoUsd) * 100).toFixed(2)
+      : "0.00";
 
   // Premios totales y separados
   const premiosPrincipalesPeriodoUsd =
@@ -172,7 +187,7 @@ export const Module4RifasTributosProyeccionView: React.FC<
     ventaEfectivaPeriodoUsd - costoTotalPremiosPeriodoUsd
   );
 
-  // --- RECAUDACIÓN CONALOT (CONTROL EXCLUSIVO • 0 LICENCIAS EXTERNAS) ---
+  // --- FONDO SOCIAL Y REGULATORIO (VIGENTE FACIAL VS. REFORMA GGR) ---
   const conalotRunlotAnualPeriodoUsd =
     numOperadoresPermanentes * runlotAnualUsd * (mesesProyeccion / 12);
   const conalotRunlotOcasionalPeriodoUsd =
@@ -180,6 +195,8 @@ export const Module4RifasTributosProyeccionView: React.FC<
   const conalotPagoPorRifaPermanenteVigenteUsd =
     totalRifasPermanentesPeriodo * pagoFijoPorRifaPermanenteUsd;
   const conalotAporte7VigenteUsd = emisionTotalPeriodoUsd * 0.07;
+  const conalot7SobreNoVendidosUsd = boletosNoVendidosUsd * 0.07;
+  const conalot7SobrePremiosUsd = costoTotalPremiosPeriodoUsd * 0.07;
   const conalotAporte5GgrReformaUsd = ggrRealPeriodoUsd * 0.05;
 
   const totalConalotVigenteUsd =
@@ -188,18 +205,36 @@ export const Module4RifasTributosProyeccionView: React.FC<
     conalotRunlotOcasionalPeriodoUsd +
     conalotAporte7VigenteUsd;
 
-  const totalConalotReformaUsd =
+  const fondoSocialRegulatorioUsd =
     conalotRunlotAnualPeriodoUsd +
     conalotRunlotOcasionalPeriodoUsd +
     conalotAporte5GgrReformaUsd;
 
-  // --- RECAUDACIÓN SENIAT ---
+  const conalotPesoSobreGgrPct =
+    ggrRealPeriodoUsd > 0
+      ? (totalConalotVigenteUsd / ggrRealPeriodoUsd) * 100
+      : 0;
+  const ahorroAlivioFacialUsd = Math.max(
+    0,
+    totalConalotVigenteUsd - fondoSocialRegulatorioUsd
+  );
+
+  // Coparticipación Equitativa del Fondo Social + Regulatorio (Vía IOBPAS — Suma 100% exacta)
+  const repartoIobpasUsd = fondoSocialRegulatorioUsd * (splitIobpasPct / 100);
+  const repartoAlcaldiasUsd =
+    fondoSocialRegulatorioUsd * (splitAlcaldiasPct / 100);
+  const repartoConalotUsd =
+    fondoSocialRegulatorioUsd * (splitConalotPct / 100);
+
+  // --- SENIAT (10% GGR + 16% IGF + BRECHA FISCAL) ---
   const retencionIgfMetalicoUsd = premiosSecundariosPeriodoUsd * 0.16;
   const retencionIgfVehiculosUsd = premiosEspecieVehiculosUsd * 0.16;
   const retencionIgfMonetarioPrincipalUsd =
     premiosMonetariosPrincipalesUsd * 0.16;
   const netoEntregadoMonetarioUsd =
     premiosMonetariosPrincipalesUsd - retencionIgfMonetarioPrincipalUsd;
+  const netoEntregadoSecundarioUsd =
+    premiosSecundariosPeriodoUsd - retencionIgfMetalicoUsd;
   const igtfContingenciaMonetarioUsd = netoEntregadoMonetarioUsd * 0.03;
 
   const retencionIgfTotalPeriodoUsd =
@@ -209,17 +244,42 @@ export const Module4RifasTributosProyeccionView: React.FC<
 
   const seniatGgrReformaUsd = ggrRealPeriodoUsd * 0.1;
   const seniatFacialVigenteUsd = ventaEfectivaPeriodoUsd * 0.1;
+  const seniatFacialPesoGgrPct =
+    ggrRealPeriodoUsd > 0
+      ? (seniatFacialVigenteUsd / ggrRealPeriodoUsd) * 100
+      : 0;
 
   const totalSeniatReformaUsd =
     seniatGgrReformaUsd + retencionIgfTotalPeriodoUsd;
-  const totalSeniatReformaBs = totalSeniatReformaUsd * bcvRate;
 
+  const seniatPerdido10GgrUsd = seniatGgrReformaUsd;
+  const seniatFugaIgfUsd =
+    retencionIgfTotalPeriodoUsd * (informalidadActualPct / 100);
+  const seniatCaptadoHoyEstimadoUsd =
+    retencionIgfTotalPeriodoUsd * (1 - informalidadActualPct / 100);
+  const seniatTotalDejadoPercibirUsd = seniatPerdido10GgrUsd + seniatFugaIgfUsd;
+  const seniatTotalDejadoPercibirBs = seniatTotalDejadoPercibirUsd * bcvRate;
+
+  // TOTAL APORTE AL ESTADO VENEZOLANO (CERO DOBLE CONTEO)
   const aporteTotalEstadoReformaUsd =
-    totalConalotReformaUsd + totalSeniatReformaUsd;
+    retencionIgfTotalPeriodoUsd +
+    seniatGgrReformaUsd +
+    repartoIobpasUsd +
+    repartoAlcaldiasUsd +
+    repartoConalotUsd;
   const aporteTotalEstadoReformaBs = aporteTotalEstadoReformaUsd * bcvRate;
 
-  // Balance Consolidado del Sector Privado
+  // --- SECTOR PRIVADO, TAQUILLAS HÍBRIDAS Y OPERACIÓN DIGITAL ---
   const digitalOpexPeriodoUsd = ventaEfectivaPeriodoUsd * 0.08;
+  const ventasViaTaquillasUsd =
+    ventaEfectivaPeriodoUsd * (taquillasSharePct / 100);
+  const ingresoTaquillasUsd = ventasViaTaquillasUsd * 0.08;
+  const operacionDigitalNetaUsd = Math.max(
+    0,
+    digitalOpexPeriodoUsd - ingresoTaquillasUsd
+  );
+  const costoApiScfdUsd = totalRifasPeriodo * 50;
+
   const balanceSectorVigenteUsd =
     ventaEfectivaPeriodoUsd -
     costoTotalPremiosPeriodoUsd -
@@ -231,80 +291,27 @@ export const Module4RifasTributosProyeccionView: React.FC<
   const balanceSectorReformaUsd =
     ventaEfectivaPeriodoUsd -
     costoTotalPremiosPeriodoUsd -
-    totalConalotReformaUsd -
+    fondoSocialRegulatorioUsd -
     seniatGgrReformaUsd -
-    totalRifasPeriodo * 50 -
+    costoApiScfdUsd -
     digitalOpexPeriodoUsd;
 
-  // --- ANÁLISIS DE ASFIXIA FACIAL, BRECHA SENIAT Y COPARTICIPACIÓN IOBPAS ---
-  const boletosNoVendidosUsd = Math.max(
-    0,
-    emisionTotalPeriodoUsd - ventaEfectivaPeriodoUsd
+  // Verificación de cuadre exacto 100% de la venta efectiva
+  const sumaVerificacionCuadreUsd =
+    costoTotalPremiosPeriodoUsd +
+    repartoIobpasUsd +
+    repartoAlcaldiasUsd +
+    repartoConalotUsd +
+    seniatGgrReformaUsd +
+    ingresoTaquillasUsd +
+    operacionDigitalNetaUsd +
+    costoApiScfdUsd +
+    balanceSectorReformaUsd;
+  const diferencialCuadreUsd = Math.abs(
+    ventaEfectivaPeriodoUsd - sumaVerificacionCuadreUsd
   );
-  const conalot7SobreNoVendidosUsd = boletosNoVendidosUsd * 0.07;
-  const conalot7SobrePremiosUsd = costoTotalPremiosPeriodoUsd * 0.07;
-  const conalotPesoSobreGgrPct =
-    ggrRealPeriodoUsd > 0
-      ? (totalConalotVigenteUsd / ggrRealPeriodoUsd) * 100
-      : 0;
-  const ahorroAlivioFacialUsd = Math.max(
-    0,
-    totalConalotVigenteUsd - totalConalotReformaUsd
-  );
 
-  // Brecha Fiscal SENIAT (Lo que deja de percibir hoy sin 10% GGR ni SCFD)
-  const seniatFacialPesoGgrPct =
-    ggrRealPeriodoUsd > 0
-      ? (seniatFacialVigenteUsd / ggrRealPeriodoUsd) * 100
-      : 0;
-  const seniatPerdido10GgrUsd = seniatGgrReformaUsd;
-  const seniatFugaIgfUsd =
-    retencionIgfTotalPeriodoUsd * (informalidadActualPct / 100);
-  const seniatCaptadoHoyEstimadoUsd =
-    retencionIgfTotalPeriodoUsd * (1 - informalidadActualPct / 100);
-  const seniatTotalDejadoPercibirUsd = seniatPerdido10GgrUsd + seniatFugaIgfUsd;
-  const seniatTotalDejadoPercibirBs = seniatTotalDejadoPercibirUsd * bcvRate;
-
-  // Coparticipación Equitativa del Fondo Social + Regulatorio (Vía IOBPAS — Arts. 2, 3, 15 y 21 LNL)
-  const repartoIobpasUsd = totalConalotReformaUsd * (splitIobpasPct / 100);
-  const repartoAlcaldiasUsd =
-    totalConalotReformaUsd * (splitAlcaldiasPct / 100);
-  const repartoConalotUsd = totalConalotReformaUsd * (splitConalotPct / 100);
-
-  // Integración Red de Taquillas (Sustitución comercial de pauta extranjera al 8% sin sobrecosto)
-  const ventasViaTaquillasUsd =
-    ventaEfectivaPeriodoUsd * (taquillasSharePct / 100);
-  const ingresoTaquillasUsd = ventasViaTaquillasUsd * 0.08;
-  const totalExcluidosRecuperadoUsd =
-    repartoIobpasUsd + repartoAlcaldiasUsd + ingresoTaquillasUsd;
-
-  // Exportar CSV
-  const handleExportCsv = () => {
-    const csvLines = [
-      "=== PROYECCION TRIBUTARIA REAL DE RIFAS DIGITALES (IOBPAS / SCFD / CONALOT / SENIAT) ===",
-      `Horizonte: ${horizonteDias} dias`,
-      `Tasa BCV: Bs. ${bcvRate}`,
-      `Operadores Permanentes: ${totalRifasPermanentesPeriodo} rifas (${pctPermanentesMercado}% • ~${numOperadoresPermanentes} ops)`,
-      `Riferos Ocasionales: ${totalRifasOcasionalesPeriodo} rifas (${pctOcasionalesMercado}%)`,
-      `Emision Total (100% Tiraje): $${emisionTotalPeriodoUsd.toFixed(0)} | Venta Efectiva (${cuorumVentaPct}%): $${ventaEfectivaPeriodoUsd.toFixed(0)} | GGR Real: $${ggrRealPeriodoUsd.toFixed(0)}`,
-      `Rifas Premio Especie (Vehiculos): ${rifasEspeciePeriodo} rifas | Venta: $${ventaEspecieUsd.toFixed(0)} | 16% IGF Deposito Previo: $${retencionIgfVehiculosUsd.toFixed(0)}`,
-      `Rifas Pagos Monetarios (USD): ${rifasMonetariasPeriodo} rifas | Venta: $${ventaMonetarioUsd.toFixed(0)} | 16% IGF Retencion Directa: $${retencionIgfMonetarioPrincipalUsd.toFixed(0)} | Neto 84% Ganadores: $${netoEntregadoMonetarioUsd.toFixed(0)}`,
-      `ASFIXIA FACIAL CONALOT HOY: $${totalConalotVigenteUsd.toFixed(0)} USD (${conalotPesoSobreGgrPct.toFixed(1)}% del GGR) [7% Tiraje: $${conalotAporte7VigenteUsd.toFixed(0)} | Sobre Boletos No Vendidos: $${conalot7SobreNoVendidosUsd.toFixed(0)}]`,
-      `BRECHA SENIAT HOY (Informalidad ${informalidadActualPct}%): Deja de percibir $${seniatTotalDejadoPercibirUsd.toFixed(0)} USD [10% GGR perdido: $${seniatPerdido10GgrUsd.toFixed(0)} | Fuga 16% IGF: $${seniatFugaIgfUsd.toFixed(0)}]`,
-      `FONDO SOCIAL + REGULATORIO REFORMA: $${totalConalotReformaUsd.toFixed(0)} USD [RUNLOT Anual: $${conalotRunlotAnualPeriodoUsd.toFixed(0)} | RUNLOT Ocasional: $${conalotRunlotOcasionalPeriodoUsd.toFixed(0)} | Aporte 5% GGR: $${conalotAporte5GgrReformaUsd.toFixed(0)}]`,
-      `COPARTICIPACION EQUITATIVA VIA IOBPAS: IOBPAS (${splitIobpasPct}%): $${repartoIobpasUsd.toFixed(0)} | Alcaldias (${splitAlcaldiasPct}%): $${repartoAlcaldiasUsd.toFixed(0)} | CONALOT (${splitConalotPct}%): $${repartoConalotUsd.toFixed(0)}`,
-      `RED DE TAQUILLAS (Canal Hibrido ${taquillasSharePct}% al 8% sin sobrecosto): $${ingresoTaquillasUsd.toFixed(0)} USD`,
-      `SENIAT REFORMA (10% GGR + 16% IGF): $${totalSeniatReformaUsd.toFixed(0)} USD`,
-      `Balance Privado Vigente: $${balanceSectorVigenteUsd.toFixed(0)} USD`,
-      `Balance Privado Reforma GGR: $${balanceSectorReformaUsd.toFixed(0)} USD`,
-    ].join("\n");
-
-    navigator.clipboard.writeText(csvLines);
-    setCopiedCsv(true);
-    setTimeout(() => setCopiedCsv(false), 2500);
-  };
-
-  // Matriz por unidad (Subpestaña 2)
+  // Matriz unitaria (Tablas Maestras)
   const matrizEmissionUsd =
     selectedMatrizModality === "triples"
       ? totalTriplesEmissionUsd
@@ -320,29 +327,96 @@ export const Module4RifasTributosProyeccionView: React.FC<
   const matrizGgrUsd = matrizEmissionUsd - matrizPrizesUsd;
   const matrizIgf16Usd = matrizPrizesUsd * 0.16;
 
+  // Copiar Resumen Ejecutivo
+  const handleCopySummary = () => {
+    const text = [
+      `=== SIMULADOR MULTI-ACTOR DE RIFAS DIGITALES (IOBPAS / SCFD / SENIAT / CONALOT) ===`,
+      `Horizonte: ${horizonteDias} días | Tasa BCV: Bs. ${formatBs(bcvRate, 2)}`,
+      `Volumen: ${totalRifasPeriodo} rifas (${totalRifasPermanentesPeriodo} Permanentes + ${totalRifasOcasionalesPeriodo} Ocasionales) | Mix: ${pctTriplesMix}% 3C ($${priceTriplesUsd}) / ${100 - pctTriplesMix}% 4C ($${priceSuperUsd}) | Cuórum: ${cuorumVentaPct}%`,
+      `Venta Digital Efectiva: $${ventaEfectivaPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD (Bs. ${formatIntBs(ventaEfectivaPeriodoBs)})`,
+      `Premios Totales: $${costoTotalPremiosPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD | GGR Real: $${ggrRealPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD`,
+      ``,
+      `--- CAJA FISCAL Y SOCIAL DEL ESTADO (SIN DOBLE CONTEO) ---`,
+      `• SENIAT 16% Retención IGF: $${retencionIgfTotalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD`,
+      `• SENIAT 10% Impuesto s/ GGR: $${seniatGgrReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD (Hoy $0 — Brecha total SENIAT: $${seniatTotalDejadoPercibirUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })})`,
+      `• IOBPAS Beneficencia Pública (${splitIobpasPct}%): $${repartoIobpasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD (Hoy $0)`,
+      `• Alcaldías IAE Digital (${splitAlcaldiasPct}%): $${repartoAlcaldiasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD (Hoy $0)`,
+      `• CONALOT Control & Fiscalización (${splitConalotPct}%): $${repartoConalotUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD (Hoy exige $${totalConalotVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} por 7% facial tiraje)`,
+      `TOTAL APORTE ESTADO: $${aporteTotalEstadoReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD (Bs. ${formatIntBs(aporteTotalEstadoReformaBs)})`,
+      ``,
+      `--- SECTOR PRIVADO Y RED DE TAQUILLAS ---`,
+      `• Red de Taquillas (${taquillasSharePct}% canal al 8%, $0 sobrecosto): $${ingresoTaquillasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD`,
+      `• Operación Digital + API SCFD: $${(operacionDigitalNetaUsd + costoApiScfdUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD`,
+      `• Balance Organizadores (Reforma GGR): +$${balanceSectorReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD (vs. Hoy Facial: -$${Math.abs(balanceSectorVigenteUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD)`,
+    ].join("\n");
+
+    navigator.clipboard.writeText(text);
+    setCopiedSummary(true);
+    setTimeout(() => setCopiedSummary(false), 2500);
+  };
+
+  // Descargar CSV
+  const handleDownloadCsv = () => {
+    const rows = [
+      ["RENGLON FINANCIERO / TRIBUTARIO", "MONTO USD", "MONTO BS (BCV)", "% S/ VENTA", "BENEFICIARIO", "FUNDAMENTO LEGAL"],
+      ["Venta Digital Efectiva Proyectada", ventaEfectivaPeriodoUsd.toFixed(2), ventaEfectivaPeriodoBs.toFixed(2), "100.00%", "Red de Organizadores", `Cuorum ${cuorumVentaPct}% Art. 20`],
+      ["(-) Premios Totales (Vehiculos + Monetarios USD + Sec.)", (-costoTotalPremiosPeriodoUsd).toFixed(2), (-costoTotalPremiosPeriodoUsd * bcvRate).toFixed(2), `${pctVenta(costoTotalPremiosPeriodoUsd)}%`, "Ganadores / Custodia 16% IGF", "Plan de Premios 70% + $1k"],
+      ["(=) GGR Real del Mercado (Venta - Premios)", ggrRealPeriodoUsd.toFixed(2), (ggrRealPeriodoUsd * bcvRate).toFixed(2), `${pctVenta(ggrRealPeriodoUsd)}%`, "Base Imponible Real", "Estandar CIAT"],
+      [`(-) IOBPAS Beneficencia Publica (${splitIobpasPct}% Fondo)`, (-repartoIobpasUsd).toFixed(2), (-repartoIobpasUsd * bcvRate).toFixed(2), `${pctVenta(repartoIobpasUsd)}%`, "IOBPAS (Hospitales/Social)", "Arts. 2 y 3 LNL / Art. 30 Prov. 093"],
+      [`(-) Alcaldias IAE Digital Geolocalizado (${splitAlcaldiasPct}% Fondo)`, (-repartoAlcaldiasUsd).toFixed(2), (-repartoAlcaldiasUsd * bcvRate).toFixed(2), `${pctVenta(repartoAlcaldiasUsd)}%`, "Haciendas Municipales", "Coparticipacion SCFD"],
+      [`(-) CONALOT Control y Fiscalizacion (${splitConalotPct}% Fondo)`, (-repartoConalotUsd).toFixed(2), (-repartoConalotUsd * bcvRate).toFixed(2), `${pctVenta(repartoConalotUsd)}%`, "CONALOT (Ente Rector)", "Arts. 15, 21 y 22 LNL"],
+      ["(-) SENIAT Impuesto s/ Juegos (10% s/ GGR)", (-seniatGgrReformaUsd).toFixed(2), (-seniatGgrReformaUsd * bcvRate).toFixed(2), `${pctVenta(seniatGgrReformaUsd)}%`, "SENIAT (Tesoro Nacional)", "LIAJEA Armonizada GGR"],
+      [`(-) Red Nacional de Taquillas (${taquillasSharePct}% canal x 8%)`, (-ingresoTaquillasUsd).toFixed(2), (-ingresoTaquillasUsd * bcvRate).toFixed(2), `${pctVenta(ingresoTaquillasUsd)}%`, "Taquillas Autorizadas IOBPAS", "Sustitucion pauta extranjera"],
+      ["(-) Operacion Digital (IG/WA + Call Center)", (-operacionDigitalNetaUsd).toFixed(2), (-operacionDigitalNetaUsd * bcvRate).toFixed(2), `${pctVenta(operacionDigitalNetaUsd)}%`, "Canales Digitales / Call Center", "Gasto Operativo Directo"],
+      ["(-) Infraestructura API SCFD ($50/rifa)", (-costoApiScfdUsd).toFixed(2), (-costoApiScfdUsd * bcvRate).toFixed(2), `${pctVenta(costoApiScfdUsd)}%`, "Hub SCFD / SUSCERTE", "Trazabilidad Tiempo Real"],
+      ["(=) Utilidad Neta Sector Privado (Organizadores)", balanceSectorReformaUsd.toFixed(2), (balanceSectorReformaUsd * bcvRate).toFixed(2), `${pctVenta(balanceSectorReformaUsd)}%`, "Organizadores Permanentes y Ocasionales", "Sostenibilidad Privada"],
+      ["", "", "", "", "", ""],
+      ["RETENCION 16% IGF SOBRE PREMIOS (NO AFECTA CAJA OPERADOR)", retencionIgfTotalPeriodoUsd.toFixed(2), (retencionIgfTotalPeriodoUsd * bcvRate).toFixed(2), "-", "SENIAT Planilla 99029 Concepto 077", "Art. 65 LISLR / Art. 18 Prov. 093"],
+      ["CONALOT HOY POR VALOR FACIAL DEL TIRAJE (7% + RUNLOT)", totalConalotVigenteUsd.toFixed(2), (totalConalotVigenteUsd * bcvRate).toFixed(2), "-", "Asfixia 72% GGR (Incl. boletos no vendidos)", "Prov. CONALOT 2025-001"],
+      [`BRECHA SENIAT HOY (Informalidad ${informalidadActualPct}%)`, seniatTotalDejadoPercibirUsd.toFixed(2), seniatTotalDejadoPercibirBs.toFixed(2), "-", "10% GGR perdido + Fuga 16% IGF", "Curva de Laffer / Arts. 316-317 CRBV"],
+    ];
+
+    const csvContent =
+      "\uFEFF" + rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `SIMULADOR_RIFAS_IOBPAS_SCFD_${horizonteDias}_DIAS.csv`;
+    a.click();
+    setCopiedCsv(true);
+    setTimeout(() => setCopiedCsv(false), 2500);
+  };
+
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* ====================================================================
-          HEADER COMPACTO Y NAVEGACIÓN DE 4 SUBPESTAÑAS
+          CABECERA EJECUTIVA + BARRA DE 7 CARPETAS (ESPEJO EXACTO DE LOTERÍAS)
       ==================================================================== */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-purple-100 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-400 flex items-center justify-center shrink-0">
-              <Building2 className="w-5 h-5" />
+      <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-purple-50 dark:bg-purple-500/10 text-purple-800 dark:text-purple-400 border border-purple-300 dark:border-purple-500/20">
+                MÓDULO 4 • RIFAS
+              </span>
+              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/20 flex items-center gap-1 font-bold">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Cuadre Exacto 100% • Tasa BCV Bs. {formatBs(bcvRate, 2)}
+              </span>
             </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">
-                Tributos, Brecha Fiscal y Coparticipación IOBPAS (Rifas Digitales)
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Diagnóstico actual (CONALOT 7% s/ tiraje facial • 0 IOBPAS / 0 Alcaldías / 0 Taquillas) vs. Reforma IOBPAS + GGR + SCFD
-              </p>
-            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+              <Building2 className="w-6 h-6 text-purple-700 dark:text-purple-400 shrink-0" />
+              <span>Tributos en 4 Subniveles &amp; Simulador Multi-Actor (Rifas)</span>
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+              Auditoría por ente (Alcaldías, IOBPAS, SENIAT, CONALOT) y proyección multi-actor con restitución legal vía IOBPAS (Arts. 2 y 3 LNL).
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          {/* Selector de Horizonte Grande + Acciones */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
               {(
                 [
                   [30, "30 Días"],
@@ -355,10 +429,10 @@ export const Module4RifasTributosProyeccionView: React.FC<
                   key={d}
                   type="button"
                   onClick={() => setHorizonteDias(d)}
-                  className={`px-4 py-2 rounded-lg text-sm font-mono font-extrabold cursor-pointer transition-all ${
+                  className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-extrabold cursor-pointer transition-all ${
                     horizonteDias === d
                       ? "bg-purple-600 text-white shadow-md ring-2 ring-purple-400/40"
-                      : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-purple-50 dark:hover:bg-slate-800 hover:text-purple-800 dark:hover:text-white"
+                      : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-purple-50 dark:hover:bg-slate-800"
                   }`}
                 >
                   {label}
@@ -367,17 +441,34 @@ export const Module4RifasTributosProyeccionView: React.FC<
             </div>
             <button
               type="button"
-              onClick={handleExportCsv}
-              className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-mono font-bold flex items-center gap-2 cursor-pointer shadow-xs"
+              onClick={handleCopySummary}
+              className="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
-              {copiedCsv ? (
+              {copiedSummary ? (
                 <>
-                  <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>Copiado</span>
                 </>
               ) : (
                 <>
-                  <Download className="w-4 h-4" />
+                  <Copy className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                  <span>Resumen</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadCsv}
+              className="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
+            >
+              {copiedCsv ? (
+                <>
+                  <Check className="w-3.5 h-3.5" />
+                  <span>CSV Listo</span>
+                </>
+              ) : (
+                <>
+                  <Download className="w-3.5 h-3.5" />
                   <span>CSV</span>
                 </>
               )}
@@ -385,535 +476,1040 @@ export const Module4RifasTributosProyeccionView: React.FC<
           </div>
         </div>
 
-        {/* 5 SUBPESTAÑAS LIMPIAS */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-          {(
-            [
-              ["proyecciones_rifas", "1. Proyecciones Mercado", Sliders],
-              ["matriz_tributaria", "2. Matriz por Tiraje", Table],
-              ["entes_detalle", "3. Entes: 5 Actores", Landmark],
-              ["colision_legal", "4. Colisión Prov. 093", Gavel],
-              ["brecha_reparto", "5. Brecha SENIAT y Reparto IOBPAS", Scale],
-            ] as const
-          ).map(([id, label, Icon]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setActiveSubTab(id)}
-              className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 border transition-colors cursor-pointer ${
-                activeSubTab === id
-                  ? "bg-purple-600 text-white border-purple-600 shadow-xs"
-                  : id === "brecha_reparto"
-                  ? "bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-950/50"
-                  : "bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+        {/* BARRA DE 7 CARPETAS / SUBNIVELES (IDÉNTICA A LOTERÍA TRADICIONAL) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <button
+            type="button"
+            onClick={() => setActiveSubTab("tablas_hub")}
+            className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              activeSubTab === "tablas_hub"
+                ? "bg-gradient-to-r from-blue-600/25 via-emerald-600/25 to-indigo-600/25 border-emerald-500 text-slate-900 dark:text-white shadow-sm ring-1 ring-emerald-500/40"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+            }`}
+          >
+            <Table
+              className={`w-4 h-4 shrink-0 ${
+                activeSubTab === "tablas_hub"
+                  ? "text-emerald-700 dark:text-emerald-400"
+                  : "text-slate-500"
               }`}
-            >
-              <Icon className="w-4 h-4 shrink-0" />
-              <span className="truncate">{label}</span>
-            </button>
-          ))}
+            />
+            <div className="min-w-0">
+              <div className="text-[10px] font-mono uppercase text-emerald-700 dark:text-emerald-400 font-bold">
+                Tablas
+              </div>
+              <div className="text-xs font-bold truncate">Tablas Maestras</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSubTab("alcaldias")}
+            className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              activeSubTab === "alcaldias"
+                ? "bg-blue-100/80 dark:bg-blue-600/20 border-blue-500 text-slate-900 dark:text-white shadow-sm"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+            }`}
+          >
+            <Landmark
+              className={`w-4 h-4 shrink-0 ${
+                activeSubTab === "alcaldias"
+                  ? "text-blue-700 dark:text-blue-400"
+                  : "text-slate-500"
+              }`}
+            />
+            <div className="min-w-0">
+              <div className="text-[10px] font-mono uppercase text-blue-700 dark:text-blue-400 font-bold">
+                Subnivel 1
+              </div>
+              <div className="text-xs font-bold truncate">1. Alcaldías (IAE)</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSubTab("iobpas")}
+            className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              activeSubTab === "iobpas"
+                ? "bg-emerald-100/80 dark:bg-emerald-600/20 border-emerald-500 text-slate-900 dark:text-white shadow-sm"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+            }`}
+          >
+            <ShieldCheck
+              className={`w-4 h-4 shrink-0 ${
+                activeSubTab === "iobpas"
+                  ? "text-emerald-700 dark:text-emerald-400"
+                  : "text-slate-500"
+              }`}
+            />
+            <div className="min-w-0">
+              <div className="text-[10px] font-mono uppercase text-emerald-700 dark:text-emerald-400 font-bold">
+                Subnivel 2
+              </div>
+              <div className="text-xs font-bold truncate">2. IOBPAS (Social)</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSubTab("seniat")}
+            className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              activeSubTab === "seniat"
+                ? "bg-amber-100/80 dark:bg-amber-600/20 border-amber-500 text-slate-900 dark:text-white shadow-sm"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+            }`}
+          >
+            <Coins
+              className={`w-4 h-4 shrink-0 ${
+                activeSubTab === "seniat"
+                  ? "text-amber-700 dark:text-amber-400"
+                  : "text-slate-500"
+              }`}
+            />
+            <div className="min-w-0">
+              <div className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-400 font-bold">
+                Subnivel 3
+              </div>
+              <div className="text-xs font-bold truncate">3. SENIAT (GGR+IGF)</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSubTab("conalot")}
+            className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              activeSubTab === "conalot"
+                ? "bg-purple-100/80 dark:bg-purple-600/20 border-purple-500 text-slate-900 dark:text-white shadow-sm"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+            }`}
+          >
+            <Layers
+              className={`w-4 h-4 shrink-0 ${
+                activeSubTab === "conalot"
+                  ? "text-purple-700 dark:text-purple-400"
+                  : "text-slate-500"
+              }`}
+            />
+            <div className="min-w-0">
+              <div className="text-[10px] font-mono uppercase text-purple-700 dark:text-purple-400 font-bold">
+                Subnivel 4
+              </div>
+              <div className="text-xs font-bold truncate">4. CONALOT &amp; RUNLOT</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSubTab("proyecciones")}
+            className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              activeSubTab === "proyecciones"
+                ? "bg-gradient-to-r from-blue-600/25 to-indigo-600/25 border-blue-500 text-slate-900 dark:text-white shadow-sm ring-1 ring-blue-500/40"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+            }`}
+          >
+            <TrendingUp
+              className={`w-4 h-4 shrink-0 ${
+                activeSubTab === "proyecciones"
+                  ? "text-cyan-700 dark:text-cyan-400"
+                  : "text-slate-500"
+              }`}
+            />
+            <div className="min-w-0">
+              <div className="text-[10px] font-mono uppercase text-cyan-700 dark:text-cyan-400 font-bold">
+                Subcarpeta
+              </div>
+              <div className="text-xs font-bold truncate">Simulador Multi-Actor</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSubTab("colision_legal")}
+            className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 cursor-pointer col-span-2 sm:col-span-1 ${
+              activeSubTab === "colision_legal"
+                ? "bg-gradient-to-r from-rose-50 dark:from-rose-950/80 to-purple-50 dark:to-purple-950/80 border-rose-500 text-slate-900 dark:text-white shadow-sm ring-1 ring-rose-500/40"
+                : "bg-slate-100 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-rose-700 dark:hover:text-rose-300"
+            }`}
+          >
+            <Scale
+              className={`w-4 h-4 shrink-0 ${
+                activeSubTab === "colision_legal"
+                  ? "text-rose-700 dark:text-rose-400"
+                  : "text-slate-500"
+              }`}
+            />
+            <div className="min-w-0">
+              <div className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-400 font-bold">
+                Dictamen
+              </div>
+              <div className="text-xs font-bold truncate">Prov. 093 y LNL</div>
+            </div>
+          </button>
         </div>
       </div>
 
       {/* ====================================================================
-          SUBPESTAÑA 1: PROYECCIONES DEL MERCADO REAL (ULTRA-ESCANEABLE)
+          SUBCARPETA PRINCIPAL: SIMULADOR MULTI-ACTOR DE RIFAS (ESPEJO LOTERÍAS)
       ==================================================================== */}
-      {activeSubTab === "proyecciones_rifas" && (
-        <div className="space-y-5">
-          {/* 5 TARJETAS DE CONTROL SIMÉTRICAS (PERMANENTES = OCASIONALES + MONETARIAS USD APARTE) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3 text-xs font-mono">
-            {/* 1. Operadores Permanentes / Mes — IDÉNTICA A RIFEROS OCASIONALES */}
-            <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="text-slate-700 dark:text-slate-300 font-sans font-bold">
-                  Operadores Permanentes / Mes:
-                </span>
-                <strong className="text-purple-700 dark:text-purple-400 tabular-nums">
-                  {rifasPermanentesMes} rifas
-                </strong>
+      {activeSubTab === "proyecciones" && (
+        <div className="space-y-6">
+          {/* BLOQUE 1: PANEL DE CONTROLES AMPLIOS EN SECCIONES CLARAS */}
+          <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 flex items-center justify-center text-purple-700 dark:text-purple-400">
+                  <Sliders className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    Simulador Multi-Actor de Rifas a Gran Escala ({horizonteDias} Días)
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Total período: <strong>{totalRifasPeriodo} rifas</strong> ({totalRifasMes}/mes) • Cuadre exacto del 100% entre Estado, Taquillas, Ganadores y Organizadores
+                  </p>
+                </div>
               </div>
-              <input
-                type="range"
-                min={2}
-                max={60}
-                step={2}
-                value={rifasPermanentesMes}
-                onChange={(e) => setRifasPermanentesMes(Number(e.target.value))}
-                className="w-full accent-purple-600 cursor-pointer"
-              />
-              <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200">
-                {pctPermanentesMercado}% del mercado (~{numOperadoresPermanentes} ops)
-              </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-sans">
-                RUNLOT Anual ($1k) + c/ rifa • Propio o Táchira
-              </div>
-            </div>
 
-            {/* 2. Riferos Ocasionales / Mes (MAYORÍA) */}
-            <div className="p-3.5 rounded-xl bg-purple-50/60 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/60 shadow-xs space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="text-purple-900 dark:text-purple-300 font-sans font-bold">
-                  Riferos Ocasionales / Mes:
+              <button
+                type="button"
+                onClick={() => setShowCopartPanel(!showCopartPanel)}
+                className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 cursor-pointer"
+              >
+                <Landmark className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>
+                  Split IOBPAS ({splitIobpasPct}/{splitAlcaldiasPct}/{splitConalotPct}%) &amp; Taquillas ({taquillasSharePct}%)
                 </span>
-                <strong className="text-purple-800 dark:text-purple-300 tabular-nums">
-                  {rifasOcasionalesMes} rifas
-                </strong>
-              </div>
-              <input
-                type="range"
-                min={20}
-                max={400}
-                step={10}
-                value={rifasOcasionalesMes}
-                onChange={(e) => setRifasOcasionalesMes(Number(e.target.value))}
-                className="w-full accent-purple-600 cursor-pointer"
-              />
-              <div className="text-[11px] font-bold text-purple-800 dark:text-purple-300">
-                {pctOcasionalesMercado}% del mercado (Mayoría)
-              </div>
-              <div className="text-[10px] text-slate-600 dark:text-slate-400 font-sans">
-                RUNLOT Ocasional ($1k) • Solo Lot. Táchira
-              </div>
-            </div>
-
-            {/* 3. Rifas con Pagos Monetarios ($ USD) — TARJETA INDEPENDIENTE APARTE */}
-            <div className="p-3.5 rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800/60 shadow-xs space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="text-blue-900 dark:text-blue-300 font-sans font-bold">
-                  Pagos Monetarios ($ USD):
-                </span>
-                <strong className="text-blue-700 dark:text-blue-400 tabular-nums">
-                  {pctPremioMonetarioUsd}%
-                </strong>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={5}
-                value={pctPremioMonetarioUsd}
-                onChange={(e) =>
-                  setPctPremioMonetarioUsd(Number(e.target.value))
-                }
-                className="w-full accent-blue-600 cursor-pointer"
-              />
-              <div className="text-[11px] font-bold text-blue-800 dark:text-blue-300">
-                {rifasMonetariasPeriodo} rifas USD • {rifasEspeciePeriodo} Vehículos
-              </div>
-              <div className="text-[10px] text-slate-600 dark:text-slate-400 font-sans">
-                Divisible • Retención directa 16% IGF (84% neto)
-              </div>
-            </div>
-
-            {/* 4. Cuórum de Venta (Art. 20) */}
-            <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="text-slate-700 dark:text-slate-300 font-sans font-bold">
-                  Cuórum Venta (Art. 20):
-                </span>
-                <strong
-                  className={
-                    cuorumVentaPct < 70
-                      ? "text-rose-700 dark:text-rose-400"
-                      : "text-emerald-700 dark:text-emerald-400"
-                  }
-                >
-                  {cuorumVentaPct}%
-                </strong>
-              </div>
-              <input
-                type="range"
-                min={50}
-                max={100}
-                value={cuorumVentaPct}
-                onChange={(e) => setCuorumVentaPct(Number(e.target.value))}
-                className="w-full accent-emerald-600 cursor-pointer"
-              />
-              <div className="text-[11px] font-bold">
-                {cuorumVentaPct < 70 ? (
-                  <span className="text-rose-700 dark:text-rose-400">
-                    Bajo 70% — Suspensión Art. 20
-                  </span>
+                {showCopartPanel ? (
+                  <ChevronUp className="w-3.5 h-3.5" />
                 ) : (
-                  <span className="text-emerald-700 dark:text-emerald-400">
-                    Cumple mínimo legal 70%
-                  </span>
+                  <ChevronDown className="w-3.5 h-3.5" />
                 )}
-              </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-sans">
-                Total en {horizonteDias}d: <strong>{totalRifasPeriodo} rifas</strong> ({totalRifasMes}/mes)
-              </div>
+              </button>
             </div>
 
-            {/* 5. Mix y Precios de Tickets Editables */}
-            <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
-              <div className="flex justify-between items-center">
-                <span className="text-slate-700 dark:text-slate-300 font-sans font-bold">
-                  Mix ${priceTriplesUsd} / ${priceSuperUsd}:
-                </span>
-                <strong className="text-slate-900 dark:text-white tabular-nums">
-                  {pctTriplesMix}% / {100 - pctTriplesMix}%
-                </strong>
+            {/* FILA 1: ACTORES Y CUÓRUM (3 COLUMNAS AMPLIAS) */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div className="flex justify-between items-center text-xs">
+                  <span className="font-bold text-slate-800 dark:text-white">
+                    1. Operadores Permanentes / Mes
+                  </span>
+                  <span className="font-mono font-extrabold text-purple-700 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2 py-0.5 rounded border border-purple-200 dark:border-purple-800">
+                    {rifasPermanentesMes} rifas
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={2}
+                  max={60}
+                  step={2}
+                  value={rifasPermanentesMes}
+                  onChange={(e) => setRifasPermanentesMes(Number(e.target.value))}
+                  className="w-full accent-purple-600 cursor-pointer h-2 bg-slate-200 dark:bg-slate-800 rounded-lg"
+                />
+                <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                  <span>{pctPermanentesMercado}% mercado (~{numOperadoresPermanentes} ops)</span>
+                  <span>Propio o Táchira</span>
+                </div>
               </div>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={5}
-                value={pctTriplesMix}
-                onChange={(e) => setPctTriplesMix(Number(e.target.value))}
-                className="w-full accent-purple-600 cursor-pointer"
-              />
-              <div className="grid grid-cols-2 gap-1.5 pt-0.5">
-                <label className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[10.5px]">
-                  <span className="text-slate-600 dark:text-slate-400 font-semibold">3C $</span>
-                  <input
-                    type="number"
-                    min={1}
-                    max={500}
-                    step={1}
-                    value={priceTriplesUsd}
-                    onChange={(e) =>
-                      setPriceTriplesUsd(Math.max(1, Number(e.target.value) || 1))
+
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-purple-200/80 dark:border-purple-900/50 space-y-2.5">
+                <div className="flex justify-between items-center text-xs">
+                  <span className="font-bold text-purple-900 dark:text-purple-300">
+                    2. Riferos Ocasionales / Mes
+                  </span>
+                  <span className="font-mono font-extrabold text-purple-700 dark:text-purple-400 bg-purple-100/70 dark:bg-purple-950/80 px-2 py-0.5 rounded border border-purple-200 dark:border-purple-800">
+                    {rifasOcasionalesMes} rifas
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={20}
+                  max={400}
+                  step={10}
+                  value={rifasOcasionalesMes}
+                  onChange={(e) => setRifasOcasionalesMes(Number(e.target.value))}
+                  className="w-full accent-purple-600 cursor-pointer h-2 bg-slate-200 dark:bg-slate-800 rounded-lg"
+                />
+                <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                  <span className="font-bold text-purple-800 dark:text-purple-300">
+                    {pctOcasionalesMercado}% mercado (Mayoría)
+                  </span>
+                  <span>Solo Lot. Táchira</span>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div className="flex justify-between items-center text-xs">
+                  <span className="font-bold text-slate-800 dark:text-white">
+                    3. Cuórum de Venta (Art. 20)
+                  </span>
+                  <span
+                    className={`font-mono font-extrabold px-2 py-0.5 rounded border ${
+                      cuorumVentaPct < 70
+                        ? "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-800"
+                        : "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800"
+                    }`}
+                  >
+                    {cuorumVentaPct}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={50}
+                  max={100}
+                  value={cuorumVentaPct}
+                  onChange={(e) => setCuorumVentaPct(Number(e.target.value))}
+                  className="w-full accent-emerald-600 cursor-pointer h-2 bg-slate-200 dark:bg-slate-800 rounded-lg"
+                />
+                <div className="flex justify-between text-[11px] font-mono">
+                  <span
+                    className={
+                      cuorumVentaPct < 70
+                        ? "text-rose-700 dark:text-rose-400 font-bold"
+                        : "text-emerald-700 dark:text-emerald-400 font-bold"
                     }
-                    className="w-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-1 py-0.5 text-right font-bold text-slate-900 dark:text-white tabular-nums"
-                    title="Precio del boleto de 3 cifras (1.000 números)"
-                  />
-                </label>
-                <label className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[10.5px]">
-                  <span className="text-slate-600 dark:text-slate-400 font-semibold">4C $</span>
-                  <input
-                    type="number"
-                    min={1}
-                    max={100}
-                    step={1}
-                    value={priceSuperUsd}
-                    onChange={(e) =>
-                      setPriceSuperUsd(Math.max(1, Number(e.target.value) || 1))
-                    }
-                    className="w-12 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-1 py-0.5 text-right font-bold text-slate-900 dark:text-white tabular-nums"
-                    title="Precio del boleto de 4 cifras (10.000 números)"
-                  />
-                </label>
-              </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400 flex justify-between tabular-nums">
-                <span>Triples: {sorteosTriples} (${(totalTriplesEmissionUsd / 1000).toFixed(0)}k)</span>
-                <span>4 Cifras: {sorteosSuper} (${(totalSuperEmissionUsd / 1000).toFixed(0)}k)</span>
+                  >
+                    {cuorumVentaPct < 70 ? "Suspensión Art. 20 (<70%)" : "Cumple mínimo 70%"}
+                  </span>
+                  <span className="text-slate-500 dark:text-slate-400">
+                    No vendidos: {100 - cuorumVentaPct}%
+                  </span>
+                </div>
               </div>
             </div>
+
+            {/* FILA 2: MODALIDADES + PRECIOS EDITABLES Y TIPO DE PREMIO (2 COLUMNAS AMPLIAS) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Mix 3C / 4C + Precios Editables */}
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="flex justify-between items-center text-xs">
+                  <span className="font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                    <Ticket className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                    Mix Modalidades (Triples 3C vs. Rifas 4 Cifras)
+                  </span>
+                  <strong className="font-mono text-purple-800 dark:text-purple-300 tabular-nums">
+                    {pctTriplesMix}% / {100 - pctTriplesMix}%
+                  </strong>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={pctTriplesMix}
+                  onChange={(e) => setPctTriplesMix(Number(e.target.value))}
+                  className="w-full accent-purple-600 cursor-pointer h-2 bg-slate-200 dark:bg-slate-800 rounded-lg"
+                />
+                <div className="grid grid-cols-2 gap-3 text-xs font-mono">
+                  <label className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                    <span className="text-slate-600 dark:text-slate-400">
+                      3C ({sorteosTriples} • ${(totalTriplesEmissionUsd / 1000).toFixed(0)}k): $
+                    </span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={500}
+                      value={priceTriplesUsd}
+                      onChange={(e) =>
+                        setPriceTriplesUsd(Math.max(1, Number(e.target.value) || 1))
+                      }
+                      className="w-14 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded px-1.5 py-0.5 text-right font-bold text-slate-900 dark:text-white tabular-nums"
+                    />
+                  </label>
+                  <label className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                    <span className="text-slate-600 dark:text-slate-400">
+                      4C ({sorteosSuper} • ${(totalSuperEmissionUsd / 1000).toFixed(0)}k): $
+                    </span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={100}
+                      value={priceSuperUsd}
+                      onChange={(e) =>
+                        setPriceSuperUsd(Math.max(1, Number(e.target.value) || 1))
+                      }
+                      className="w-14 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded px-1.5 py-0.5 text-right font-bold text-slate-900 dark:text-white tabular-nums"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {/* Tipo de Premio Principal: Vehículos vs Pagos Monetarios USD */}
+              <div className="p-4 rounded-xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800/60 space-y-3">
+                <div className="flex justify-between items-center text-xs">
+                  <span className="font-bold text-blue-900 dark:text-blue-300 flex items-center gap-1.5">
+                    <DollarSign className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    Rifas con Pagos Monetarios ($ USD) vs. Vehículos 0 Km
+                  </span>
+                  <strong className="font-mono text-blue-700 dark:text-blue-400 tabular-nums">
+                    {pctPremioMonetarioUsd}% USD / {100 - pctPremioMonetarioUsd}% Veh.
+                  </strong>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={pctPremioMonetarioUsd}
+                  onChange={(e) =>
+                    setPctPremioMonetarioUsd(Number(e.target.value))
+                  }
+                  className="w-full accent-blue-600 cursor-pointer h-2 bg-slate-200 dark:bg-slate-800 rounded-lg"
+                />
+                <div className="grid grid-cols-2 gap-3 text-[11px] font-mono">
+                  <div className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/60 flex justify-between">
+                    <span className="text-amber-800 dark:text-amber-300 font-bold">
+                      Vehículos ({rifasEspeciePeriodo}):
+                    </span>
+                    <strong className="text-slate-900 dark:text-white tabular-nums">
+                      ${premiosEspecieVehiculosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </strong>
+                  </div>
+                  <div className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800/60 flex justify-between">
+                    <span className="text-blue-800 dark:text-blue-300 font-bold">
+                      Monetarios ({rifasMonetariasPeriodo}):
+                    </span>
+                    <strong className="text-slate-900 dark:text-white tabular-nums">
+                      ${premiosMonetariosPrincipalesUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* FILA 3 COLAPSABLE: PANEL DE COPARTICIPACIÓN IOBPAS / ALCALDÍAS / CONALOT / TAQUILLAS */}
+            {showCopartPanel && (
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <Landmark className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    Parámetros de Coparticipación del Fondo Social/Regulatorio (Vía IOBPAS — Suma 100%) y Canal Taquillas
+                  </span>
+                  <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-bold">
+                    Fondo total período: ${fondoSocialRegulatorioUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD • Sobrecosto $0
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
+                  <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 space-y-1.5">
+                    <div className="flex justify-between">
+                      <span className="font-sans font-bold text-emerald-800 dark:text-emerald-300">IOBPAS (Social):</span>
+                      <strong className="text-emerald-700 dark:text-emerald-400">{splitIobpasPct}%</strong>
+                    </div>
+                    <input
+                      type="range"
+                      min={20}
+                      max={80}
+                      step={5}
+                      value={splitIobpasPct}
+                      onChange={(e) => {
+                        const nextIobpas = Number(e.target.value);
+                        const maxAlc = Math.max(5, 95 - nextIobpas);
+                        setSplitIobpasPct(nextIobpas);
+                        if (splitAlcaldiasPct > maxAlc) setSplitAlcaldiasPct(maxAlc);
+                      }}
+                      className="w-full accent-emerald-600 cursor-pointer"
+                    />
+                    <div className="font-bold text-slate-900 dark:text-white tabular-nums">
+                      ${repartoIobpasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800/60 space-y-1.5">
+                    <div className="flex justify-between">
+                      <span className="font-sans font-bold text-blue-800 dark:text-blue-300">Alcaldías (IAE):</span>
+                      <strong className="text-blue-700 dark:text-blue-400">{splitAlcaldiasPct}%</strong>
+                    </div>
+                    <input
+                      type="range"
+                      min={5}
+                      max={Math.max(5, 95 - splitIobpasPct)}
+                      step={5}
+                      value={splitAlcaldiasPct}
+                      onChange={(e) => setSplitAlcaldiasPct(Number(e.target.value))}
+                      className="w-full accent-blue-600 cursor-pointer"
+                    />
+                    <div className="font-bold text-slate-900 dark:text-white tabular-nums">
+                      ${repartoAlcaldiasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800/60 space-y-1.5">
+                    <div className="flex justify-between">
+                      <span className="font-sans font-bold text-purple-800 dark:text-purple-300">CONALOT (Control):</span>
+                      <strong className="text-purple-700 dark:text-purple-400">{splitConalotPct}%</strong>
+                    </div>
+                    <div className="h-2 rounded-full bg-purple-100 dark:bg-purple-950 overflow-hidden my-2">
+                      <div className="h-full bg-purple-600" style={{ width: `${splitConalotPct}%` }} />
+                    </div>
+                    <div className="font-bold text-slate-900 dark:text-white tabular-nums">
+                      ${repartoConalotUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/60 space-y-1.5">
+                    <div className="flex justify-between">
+                      <span className="font-sans font-bold text-indigo-800 dark:text-indigo-300">Canal Taquillas:</span>
+                      <strong className="text-indigo-700 dark:text-indigo-400">{taquillasSharePct}%</strong>
+                    </div>
+                    <input
+                      type="range"
+                      min={0}
+                      max={50}
+                      step={5}
+                      value={taquillasSharePct}
+                      onChange={(e) => setTaquillasSharePct(Number(e.target.value))}
+                      className="w-full accent-indigo-600 cursor-pointer"
+                    />
+                    <div className="font-bold text-slate-900 dark:text-white tabular-nums">
+                      ${ingresoTaquillasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} (8% com.)
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* BARRAS VISUALES DE PROPORCIÓN (COMPRENSIÓN EN 1 SEGUNDO) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-xs text-xs">
-            <div className="space-y-1.5">
-              <div className="flex justify-between font-mono text-[11px]">
-                <span className="font-bold text-purple-800 dark:text-purple-300">
-                  Riferos Ocasionales: {pctOcasionalesMercado}% ({totalRifasOcasionalesPeriodo} rifas)
-                </span>
-                <span className="text-slate-600 dark:text-slate-400">
-                  Permanentes: {pctPermanentesMercado}% ({totalRifasPermanentesPeriodo})
+          {/* ====================================================================
+              BLOQUE 2: MATRIZ DE 2 COLUMNAS (EXACTO COMO LOTERÍAS — CERO DOBLE CONTEO)
+          ==================================================================== */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* COLUMNA IZQUIERDA: RECAUDACIÓN PÚBLICA PROYECTADA (TOTAL ESTADO) */}
+            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div className="flex items-center gap-2">
+                  <Landmark className="w-5 h-5 text-amber-500" />
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    Recaudación Pública Proyectada (Tesoro, Beneficencia &amp; Municipios)
+                  </h3>
+                </div>
+                <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-0.5 rounded border border-amber-200 dark:border-amber-500/20">
+                  Total Estado
                 </span>
               </div>
-              <div className="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex">
-                <div
-                  className="bg-purple-600 h-full transition-all"
-                  style={{ width: `${pctOcasionalesMercado}%` }}
-                />
-                <div
-                  className="bg-slate-500 dark:bg-slate-500 h-full transition-all"
-                  style={{ width: `${pctPermanentesMercado}%` }}
-                />
-              </div>
-            </div>
 
-            <div className="space-y-1.5">
-              <div className="flex justify-between font-mono text-[11px]">
-                <span className="font-bold text-amber-700 dark:text-amber-400">
-                  Vehículos (Especie): {100 - pctPremioMonetarioUsd}% ({rifasEspeciePeriodo} rifas)
-                </span>
-                <span className="font-bold text-blue-700 dark:text-blue-400">
-                  Pagos Monetarios ($ USD): {pctPremioMonetarioUsd}% ({rifasMonetariasPeriodo} rifas)
-                </span>
-              </div>
-              <div className="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex">
-                <div
-                  className="bg-amber-500 h-full transition-all"
-                  style={{ width: `${100 - pctPremioMonetarioUsd}%` }}
-                />
-                <div
-                  className="bg-blue-600 h-full transition-all"
-                  style={{ width: `${pctPremioMonetarioUsd}%` }}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* BLOQUE COMPARATIVO APARTE: RIFAS EN ESPECIE (VEHÍCULOS) VS. PAGOS MONETARIOS ($ USD) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Tarjeta A: Rifas con Premio en Especie (Vehículos) */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/50 shadow-sm space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
-                <div className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
-                  <Car className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                  <span>Rifas con Premio en Especie (Vehículos 0 Km)</span>
-                </div>
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
-                  {rifasEspeciePeriodo} rifas ({100 - pctPremioMonetarioUsd}%)
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-2 text-xs font-mono">
-                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Venta Captada</span>
-                  <strong className="text-slate-900 dark:text-white text-sm tabular-nums">
-                    ${ventaEspecieUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Valor Vehículos</span>
-                  <strong className="text-slate-900 dark:text-white text-sm tabular-nums">
-                    ${premiosEspecieVehiculosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
-                  <span className="text-[10px] text-amber-800 dark:text-amber-300 block font-bold">16% IGF (Depósito)</span>
-                  <strong className="text-amber-800 dark:text-amber-300 text-sm tabular-nums">
-                    ${retencionIgfVehiculosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-              </div>
-              <div className="text-[11px] text-slate-600 dark:text-slate-400">
-                No divisible: ganador deposita 16% previo → Comprobante Modelo 3 + Acta de Entrega (Art. 25).
-              </div>
-            </div>
-
-            {/* Tarjeta B: Rifas con Pagos Monetarios en Dólares ($ USD) — APARTE */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800/50 shadow-sm space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
-                <div className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
-                  <DollarSign className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  <span>Rifas con Pagos Monetarios ($ USD) — Aparte</span>
-                </div>
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
-                  {rifasMonetariasPeriodo} rifas ({pctPremioMonetarioUsd}%)
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-2 text-xs font-mono">
-                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Premios Brutos USD</span>
-                  <strong className="text-slate-900 dark:text-white text-sm tabular-nums">
-                    ${premiosMonetariosPrincipalesUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60">
-                  <span className="text-[10px] text-rose-700 dark:text-rose-300 block font-bold">16% IGF (Directo)</span>
-                  <strong className="text-rose-700 dark:text-rose-400 text-sm tabular-nums">
-                    -${retencionIgfMonetarioPrincipalUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
-                  <span className="text-[10px] text-emerald-700 dark:text-emerald-300 block font-bold">84% Neto Ganador</span>
-                  <strong className="text-emerald-700 dark:text-emerald-400 text-sm tabular-nums">
-                    ${netoEntregadoMonetarioUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-              </div>
-              <div className="text-[11px] text-slate-600 dark:text-slate-400 flex flex-wrap justify-between gap-1">
-                <span>Retención directa en fuente (sin depósito previo) • Entero Bs. BCV.</span>
-                <span className="font-mono text-amber-700 dark:text-amber-400 font-semibold">
-                  IGTF 3% ref.: ${igtfContingenciaMonetarioUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* 4 TARJETAS KPI DEL ESTADO Y MERCADO (CON DESGLOSE POR CONCEPTOS) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono flex flex-col justify-between">
-              <div>
-                <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">
-                  Venta Digital ({horizonteDias}d)
-                </span>
-                <div className="text-xl font-black text-slate-900 dark:text-white mt-0.5 tabular-nums">
-                  ${ventaEfectivaPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                  Bs. {formatIntBs(ventaEfectivaPeriodoBs)}
-                </div>
-              </div>
-              <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1 text-[11px]">
-                <div className="flex justify-between gap-2">
-                  <span className="text-slate-500 dark:text-slate-400 font-sans">Premios totales:</span>
-                  <strong className="text-slate-800 dark:text-slate-200 tabular-nums">
-                    ${costoTotalPremiosPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-slate-500 dark:text-slate-400 font-sans">GGR Real (Base):</span>
-                  <strong className="text-blue-700 dark:text-blue-400 tabular-nums">
-                    ${ggrRealPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border-2 border-purple-200 dark:border-purple-800/70 font-mono flex flex-col justify-between shadow-xs">
-              <div>
-                <span className="text-[10px] uppercase font-bold text-purple-700 dark:text-purple-400">
-                  Fondo Social / Reg. (Reforma)
-                </span>
-                <div className="text-xl font-black text-purple-800 dark:text-purple-300 mt-0.5 tabular-nums">
-                  ${totalConalotReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-                <div className="text-[10.5px] font-bold text-rose-700 dark:text-rose-400 tabular-nums">
-                  Hoy CONALOT Facial: ${totalConalotVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} ({conalotPesoSobreGgrPct.toFixed(0)}% GGR)
-                </div>
-              </div>
-              <div className="mt-2 pt-2 border-t border-purple-100 dark:border-purple-900/60 space-y-1 text-[11px]">
-                <div className="flex justify-between gap-2">
-                  <span className="text-slate-600 dark:text-slate-400 font-sans">
-                    RUNLOT Anual (~{numOperadoresPermanentes} ops):
-                  </span>
-                  <strong className="text-slate-900 dark:text-white tabular-nums">
-                    ${conalotRunlotAnualPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-slate-600 dark:text-slate-400 font-sans">
-                    RUNLOT Ocasional ({totalRifasOcasionalesPeriodo}):
-                  </span>
-                  <strong className="text-slate-900 dark:text-white tabular-nums">
-                    ${conalotRunlotOcasionalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-slate-600 dark:text-slate-400 font-sans">
-                    Aporte 5% s/ GGR Real:
-                  </span>
-                  <strong className="text-purple-700 dark:text-purple-300 tabular-nums">
-                    ${conalotAporte5GgrReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 font-mono flex flex-col justify-between">
-              <div>
-                <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400">
-                  SENIAT (10% GGR + 16% IGF)
-                </span>
-                <div className="text-xl font-black text-emerald-700 dark:text-emerald-400 mt-0.5 tabular-nums">
-                  ${totalSeniatReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-                <div className="text-[10.5px] font-bold text-rose-700 dark:text-rose-400 tabular-nums">
-                  Brecha perdida hoy: -${seniatTotalDejadoPercibirUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-              </div>
-              <div className="mt-2 pt-2 border-t border-emerald-100 dark:border-emerald-900/50 space-y-1 text-[11px]">
-                <div className="flex justify-between gap-2">
-                  <span className="text-slate-600 dark:text-slate-400 font-sans">Impuesto 10% s/ GGR:</span>
-                  <strong className="text-slate-900 dark:text-white tabular-nums">
-                    ${seniatGgrReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-slate-600 dark:text-slate-400 font-sans">Retención 16% IGF:</span>
-                  <strong className="text-emerald-700 dark:text-emerald-400 tabular-nums">
-                    ${retencionIgfTotalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 font-mono flex flex-col justify-between">
-              <div>
-                <span className="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-300">
-                  IOBPAS • Alcaldías • Taquillas
-                </span>
-                <div className="flex items-baseline gap-2 mt-0.5 tabular-nums">
-                  <span className="text-base font-black text-rose-700 dark:text-rose-400 line-through">
-                    $0
-                  </span>
-                  <span className="text-slate-400">→</span>
-                  <span className="text-xl font-black text-emerald-700 dark:text-emerald-400">
-                    ${totalExcluidosRecuperadoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+              <div className="space-y-2.5 text-xs">
+                <div className="flex justify-between items-center p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                  <div>
+                    <div className="text-slate-700 dark:text-slate-300 font-semibold">
+                      Venta Digital Efectiva ({horizonteDias}d • {cuorumVentaPct}% cuórum)
+                    </div>
+                    <div className="text-[10.5px] text-slate-500 font-mono">
+                      Bs. {formatIntBs(ventaEfectivaPeriodoBs)} • GGR Real: ${ggrRealPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </div>
+                  </div>
+                  <span className="font-mono text-base font-black text-slate-900 dark:text-white tabular-nums">
+                    ${ventaEfectivaPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
                   </span>
                 </div>
-              </div>
-              <div className="mt-2 pt-2 border-t border-amber-200/70 dark:border-amber-800/50 space-y-1 text-[10.5px]">
-                <div className="flex justify-between gap-1 text-slate-700 dark:text-slate-300">
-                  <span className="font-sans">IOBPAS ({splitIobpasPct}%) + Alc. ({splitAlcaldiasPct}%):</span>
-                  <strong className="tabular-nums">
-                    ${(repartoIobpasUsd + repartoAlcaldiasUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
+
+                {/* 1. SENIAT 16% IGF */}
                 <button
                   type="button"
-                  onClick={() => setActiveSubTab("brecha_reparto")}
-                  className="w-full mt-1 py-1 px-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10.5px] flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                  onClick={() => setActiveSubTab("seniat")}
+                  className="w-full text-left flex justify-between items-center p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-amber-50/50 dark:hover:bg-amber-950/20 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
                 >
-                  <span>Ver Reparto IOBPAS y Brecha</span>
-                  <ArrowRight className="w-3 h-3" />
+                  <div>
+                    <div className="text-slate-800 dark:text-slate-200 font-semibold flex items-center gap-1.5">
+                      <Coins className="w-3.5 h-3.5 text-amber-500" />
+                      SENIAT: 16% Retención IGF (Premios)
+                    </div>
+                    <div className="text-[10.5px] text-slate-500">
+                      Vehículos ${retencionIgfVehiculosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} + USD ${retencionIgfMonetarioPrincipalUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} + Sec. ${retencionIgfMetalicoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </div>
+                  </div>
+                  <span className="font-mono text-sm font-bold text-amber-700 dark:text-amber-400 tabular-nums">
+                    ${retencionIgfTotalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </span>
                 </button>
+
+                {/* 2. SENIAT 10% GGR */}
+                <button
+                  type="button"
+                  onClick={() => setActiveSubTab("seniat")}
+                  className="w-full text-left flex justify-between items-center p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-amber-50/50 dark:hover:bg-amber-950/20 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
+                >
+                  <div>
+                    <div className="text-slate-800 dark:text-slate-200 font-semibold flex items-center gap-1.5">
+                      <Coins className="w-3.5 h-3.5 text-amber-500" />
+                      SENIAT: Impuesto s/ Juegos (10% s/ GGR Real)
+                    </div>
+                    <div className="text-[10.5px] text-rose-700 dark:text-rose-400 font-medium">
+                      Hoy $0 (incobrable s/ facial) • Brecha total SENIAT: -${seniatTotalDejadoPercibirUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </div>
+                  </div>
+                  <span className="font-mono text-sm font-bold text-amber-700 dark:text-amber-400 tabular-nums">
+                    ${seniatGgrReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </span>
+                </button>
+
+                {/* 3. IOBPAS Beneficencia */}
+                <button
+                  type="button"
+                  onClick={() => setActiveSubTab("iobpas")}
+                  className="w-full text-left flex justify-between items-center p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
+                >
+                  <div>
+                    <div className="text-slate-800 dark:text-slate-200 font-semibold flex items-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                      IOBPAS: Aporte Social y Beneficencia ({splitIobpasPct}% Fondo)
+                    </div>
+                    <div className="text-[10.5px] text-slate-500">
+                      Hoy $0 (excluidas) • Titular legal Arts. 2 y 3 LNL + RIF Art. 30 Prov. 093
+                    </div>
+                  </div>
+                  <span className="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                    ${repartoIobpasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </span>
+                </button>
+
+                {/* 4. Alcaldías */}
+                <button
+                  type="button"
+                  onClick={() => setActiveSubTab("alcaldias")}
+                  className="w-full text-left flex justify-between items-center p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
+                >
+                  <div>
+                    <div className="text-slate-800 dark:text-slate-200 font-semibold flex items-center gap-1.5">
+                      <Landmark className="w-3.5 h-3.5 text-blue-500" />
+                      Alcaldías: IAE Digital Geolocalizado ({splitAlcaldiasPct}% Fondo)
+                    </div>
+                    <div className="text-[10.5px] text-slate-500">
+                      Hoy $0 • Dispersión automática SCFD por municipio del comprador
+                    </div>
+                  </div>
+                  <span className="font-mono text-sm font-bold text-blue-700 dark:text-blue-400 tabular-nums">
+                    ${repartoAlcaldiasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </span>
+                </button>
+
+                {/* 5. CONALOT */}
+                <button
+                  type="button"
+                  onClick={() => setActiveSubTab("conalot")}
+                  className="w-full text-left flex justify-between items-center p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
+                >
+                  <div>
+                    <div className="text-slate-800 dark:text-slate-200 font-semibold flex items-center gap-1.5">
+                      <Layers className="w-3.5 h-3.5 text-purple-500" />
+                      CONALOT: Control y Fiscalización ({splitConalotPct}% Fondo)
+                    </div>
+                    <div className="text-[10.5px] text-rose-700 dark:text-rose-400 font-medium">
+                      Hoy exige ${totalConalotVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} ({conalotPesoSobreGgrPct.toFixed(0)}% GGR) • Arts. 15 y 21 LNL
+                    </div>
+                  </div>
+                  <span className="font-mono text-sm font-bold text-purple-700 dark:text-purple-400 tabular-nums">
+                    ${repartoConalotUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                  </span>
+                </button>
+
+                {/* TOTAL ESTADO (EXACTO SIN DOBLE CONTEO) */}
+                <div className="pt-3 border-t-2 border-slate-300 dark:border-slate-700 flex justify-between items-center">
+                  <div>
+                    <div className="text-sm font-black text-slate-900 dark:text-white">
+                      TOTAL APORTE AL ESTADO VENEZOLANO:
+                    </div>
+                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                      Bs. {formatIntBs(aporteTotalEstadoReformaBs)} • Suma exacta de los 5 rubros
+                    </div>
+                  </div>
+                  <span className="font-mono text-lg font-black text-amber-700 dark:text-amber-400 tabular-nums">
+                    ${aporteTotalEstadoReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* COLUMNA DERECHA: RENDIMIENTOS PRIVADOS, TAQUILLAS Y PREMIOS */}
+            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                  <div className="flex items-center gap-2">
+                    <Building2 className="w-5 h-5 text-emerald-500" />
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      Rendimientos Privados, Red de Taquillas y Premios
+                    </h3>
+                  </div>
+                  <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-500/20">
+                    Sostenibilidad
+                  </span>
+                </div>
+
+                <div className="space-y-3 text-xs">
+                  {/* Organizadores de Rifas */}
+                  <div className="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60 space-y-1">
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                        Organizadores de Rifas ({totalRifasPeriodo} eventos):
+                      </span>
+                      <span className="font-mono text-base font-black text-emerald-700 dark:text-emerald-400 tabular-nums">
+                        {balanceSectorReformaUsd < 0 ? "-" : "+"}$
+                        {Math.abs(balanceSectorReformaUsd).toLocaleString("es-VE", {
+                          maximumFractionDigits: 0,
+                        })}{" "}
+                        USD
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-[11px] font-mono">
+                      <span className="text-slate-600 dark:text-slate-400 font-sans">
+                        Contraste con Esquema Vigente (7% + 10% Facial):
+                      </span>
+                      <span className="font-bold text-rose-700 dark:text-rose-400 tabular-nums">
+                        {balanceSectorVigenteUsd < 0 ? "-" : "+"}$
+                        {Math.abs(balanceSectorVigenteUsd).toLocaleString("es-VE", {
+                          maximumFractionDigits: 0,
+                        })}{" "}
+                        (Quiebra)
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Red de Taquillas */}
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-1">
+                    <div className="flex justify-between items-center">
+                      <span className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <Store className="w-3.5 h-3.5 text-indigo-500" />
+                        Red Nacional de Taquillas ({taquillasSharePct}% canal híbrido):
+                      </span>
+                      <span className="font-mono text-sm font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">
+                        +${ingresoTaquillasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
+                      </span>
+                    </div>
+                    <div className="text-[10.5px] text-slate-500 dark:text-slate-400">
+                      Hoy $0 • 8% comisión sobre ${ventasViaTaquillasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} (sustituye pauta Meta sin sobrecosto)
+                    </div>
+                  </div>
+
+                  {/* Operación Digital + API SCFD */}
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-1">
+                    <div className="flex justify-between items-center">
+                      <span className="font-semibold text-slate-900 dark:text-white">
+                        Operación Digital (IG/WA + Call Center) + API SCFD:
+                      </span>
+                      <span className="font-mono text-sm font-bold text-slate-800 dark:text-slate-200 tabular-nums">
+                        ${(operacionDigitalNetaUsd + costoApiScfdUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
+                      </span>
+                    </div>
+                    <div className="text-[10.5px] text-slate-500 dark:text-slate-400 font-mono">
+                      Digital ({100 - taquillasSharePct}% del 8%): ${operacionDigitalNetaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} • API SCFD ($50/rifa): ${costoApiScfdUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </div>
+                  </div>
+
+                  {/* Premios al Público (Vehículos vs Monetarios USD Aparte) */}
+                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <Car className="w-4 h-4 text-amber-500" />
+                        Premios al Público (Vehículos + USD + Secundarios):
+                      </span>
+                      <span className="font-mono text-sm font-black text-slate-900 dark:text-white tabular-nums">
+                        ${costoTotalPremiosPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-[10.5px] font-mono">
+                      <div className="p-2 rounded-lg bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/50">
+                        <div className="font-bold text-amber-800 dark:text-amber-300">
+                          Vehículos 0 Km ({rifasEspeciePeriodo})
+                        </div>
+                        <div className="font-black text-slate-900 dark:text-white tabular-nums">
+                          ${premiosEspecieVehiculosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                        </div>
+                        <div className="text-[9.5px] text-amber-800/90 dark:text-amber-300/80">
+                          Depósito 16% IGF: ${retencionIgfVehiculosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                        </div>
+                      </div>
+                      <div className="p-2 rounded-lg bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800/50">
+                        <div className="font-bold text-blue-800 dark:text-blue-300">
+                          Pagos USD ({rifasMonetariasPeriodo}) + Sec.
+                        </div>
+                        <div className="font-black text-emerald-700 dark:text-emerald-400 tabular-nums">
+                          84% Neto: ${(netoEntregadoMonetarioUsd + netoEntregadoSecundarioUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                        </div>
+                        <div className="text-[9.5px] text-blue-800/90 dark:text-blue-300/80">
+                          IGTF 3% ref.: ${igtfContingenciaMonetarioUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* VEREDICTO FINAL (ROJO VS. VERDE) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="p-4 rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 flex items-center justify-between gap-4">
+          {/* ====================================================================
+              BLOQUE 3: TABLA 1 — ESTADO DE RESULTADOS CONSOLIDADO (CUADRE 100,00%)
+          ==================================================================== */}
+          <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-[11px] font-mono font-bold uppercase text-rose-700 dark:text-rose-400">
-                  Balance Sector Privado — Esquema Vigente (Facial)
-                </span>
-                <div className="text-2xl font-black font-mono text-rose-700 dark:text-rose-400 tabular-nums mt-0.5">
-                  {balanceSectorVigenteUsd < 0 ? "-" : "+"}$
-                  {Math.abs(balanceSectorVigenteUsd).toLocaleString("es-VE", {
-                    maximumFractionDigits: 0,
-                  })}{" "}
-                  USD
-                </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
-                  7% anticipado s/ emisión + 10% facial empujan el mercado a pérdidas o informalidad.
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Table className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                  <span>
+                    Tabla 1: Estado de Resultados Consolidado de Rifas ({horizonteDias} Días • {totalRifasPeriodo} Rifas)
+                  </span>
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Cuadre matemático exacto del 100,00% de la venta efectiva entre Premios, IOBPAS, Alcaldías, CONALOT, SENIAT, Taquillas y Organizadores
                 </p>
               </div>
-              <TrendingDown className="w-7 h-7 text-rose-600 dark:text-rose-400 shrink-0" />
+              <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-300 dark:border-emerald-500/20 self-start sm:self-auto">
+                Base Venta: ${ventaEfectivaPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
+              </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50 flex items-center justify-between gap-4">
-              <div>
-                <span className="text-[11px] font-mono font-bold uppercase text-emerald-700 dark:text-emerald-400">
-                  Balance Sector Privado — Reforma GGR + SCFD Digital
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table className="w-full text-xs text-left">
+                <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 font-mono text-[11px] border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th className="p-3">Renglón Financiero / Tributario</th>
+                    <th className="p-3 text-right">Monto Proyectado ($ USD)</th>
+                    <th className="p-3 text-right">% s/ Venta</th>
+                    <th className="p-3">Base de Cálculo</th>
+                    <th className="p-3">Beneficiario / Destino</th>
+                    <th className="p-3">Fundamento Legal</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 bg-white dark:bg-slate-900/40 text-slate-700 dark:text-slate-300">
+                  <tr className="bg-purple-50/60 dark:bg-purple-950/20 font-bold">
+                    <td className="p-3 text-slate-900 dark:text-white">
+                      Venta Digital Efectiva Proyectada
+                    </td>
+                    <td className="p-3 text-right font-mono text-purple-800 dark:text-purple-300 font-extrabold text-sm tabular-nums">
+                      ${ventaEfectivaPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </td>
+                    <td className="p-3 text-right font-mono text-purple-800 dark:text-purple-300">
+                      100,00%
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">
+                      {totalRifasPeriodo} rifas × {cuorumVentaPct}% cuórum
+                    </td>
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white">
+                      Emisión Digital + Taquillas
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">Art. 20 Cuórum Legal</td>
+                  </tr>
+
+                  <tr>
+                    <td className="p-3 pl-6">(−) Premios al Público (Vehículos 70% + USD 70% + Sec. $1k)</td>
+                    <td className="p-3 text-right font-mono tabular-nums">
+                      -${costoTotalPremiosPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </td>
+                    <td className="p-3 text-right font-mono text-slate-500">
+                      {pctVenta(costoTotalPremiosPeriodoUsd)}%
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">
+                      70% emisión + $1k/rifa (sujeto a 16% IGF: ${retencionIgfTotalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })})
+                    </td>
+                    <td className="p-3 text-emerald-700 dark:text-emerald-400 font-semibold">
+                      Ganadores + Retención 16% IGF
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">Art. 65 LISLR / Art. 18</td>
+                  </tr>
+
+                  <tr className="bg-slate-100/80 dark:bg-slate-950/60 font-bold border-t border-slate-300 dark:border-slate-700">
+                    <td className="p-3 text-emerald-800 dark:text-emerald-300">
+                      (=) GGR Real del Mercado (Venta − Premios)
+                    </td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 text-sm tabular-nums">
+                      ${ggrRealPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">
+                      {pctVenta(ggrRealPeriodoUsd)}%
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">Base Imponible Real del Juego</td>
+                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">Margen Bruto Industria</td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">Estándar CIAT</td>
+                  </tr>
+
+                  <tr className="bg-emerald-50/40 dark:bg-emerald-950/10">
+                    <td className="p-3 pl-6 font-semibold text-emerald-800 dark:text-emerald-300">
+                      (−) IOBPAS — Beneficencia Pública ({splitIobpasPct}% Fondo)
+                    </td>
+                    <td className="p-3 text-right font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                      -${repartoIobpasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">
+                      {pctVenta(repartoIobpasUsd)}%
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">
+                      {splitIobpasPct}% de (Licencias + 5% GGR)
+                    </td>
+                    <td className="p-3 font-semibold text-emerald-800 dark:text-emerald-300">
+                      IOBPAS / Hospitales (Hoy $0)
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">Arts. 2, 3 y 29 LNL</td>
+                  </tr>
+
+                  <tr className="bg-blue-50/40 dark:bg-blue-950/10">
+                    <td className="p-3 pl-6 font-semibold text-blue-800 dark:text-blue-300">
+                      (−) Alcaldías — IAE Digital Geolocalizado ({splitAlcaldiasPct}% Fondo)
+                    </td>
+                    <td className="p-3 text-right font-mono font-bold text-blue-700 dark:text-blue-400 tabular-nums">
+                      -${repartoAlcaldiasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </td>
+                    <td className="p-3 text-right font-mono text-blue-700 dark:text-blue-400">
+                      {pctVenta(repartoAlcaldiasUsd)}%
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">
+                      {splitAlcaldiasPct}% dispersado por municipio SCFD
+                    </td>
+                    <td className="p-3 font-semibold text-blue-800 dark:text-blue-300">
+                      Haciendas Municipales (Hoy $0)
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">Split Territorial SCFD</td>
+                  </tr>
+
+                  <tr className="bg-purple-50/40 dark:bg-purple-950/10">
+                    <td className="p-3 pl-6 font-semibold text-purple-800 dark:text-purple-300">
+                      (−) CONALOT — Tasa Control y Fiscalización ({splitConalotPct}% Fondo)
+                    </td>
+                    <td className="p-3 text-right font-mono font-bold text-purple-700 dark:text-purple-400 tabular-nums">
+                      -${repartoConalotUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </td>
+                    <td className="p-3 text-right font-mono text-purple-700 dark:text-purple-400">
+                      {pctVenta(repartoConalotUsd)}%
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">
+                      {splitConalotPct}% tasa técnica de rectoría
+                    </td>
+                    <td className="p-3 font-semibold text-purple-800 dark:text-purple-300">
+                      CONALOT (Ente Rector)
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">Arts. 15, 21 y 22 LNL</td>
+                  </tr>
+
+                  <tr className="bg-amber-50/40 dark:bg-amber-950/10">
+                    <td className="p-3 pl-6 font-semibold text-amber-800 dark:text-amber-300">
+                      (−) SENIAT — Impuesto Actividad de Juegos (10% s/ GGR)
+                    </td>
+                    <td className="p-3 text-right font-mono font-bold text-amber-700 dark:text-amber-400 tabular-nums">
+                      -${seniatGgrReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </td>
+                    <td className="p-3 text-right font-mono text-amber-700 dark:text-amber-400">
+                      {pctVenta(seniatGgrReformaUsd)}%
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">10,00% sobre GGR Real</td>
+                    <td className="p-3 font-semibold text-amber-800 dark:text-amber-300">
+                      SENIAT (Tesoro Nacional)
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">LIAJEA / Arts. 316-317 CRBV</td>
+                  </tr>
+
+                  <tr>
+                    <td className="p-3 pl-6 font-semibold text-indigo-800 dark:text-indigo-300">
+                      (−) Red Nacional de Taquillas ({taquillasSharePct}% canal híbrido × 8%)
+                    </td>
+                    <td className="p-3 text-right font-mono font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">
+                      -${ingresoTaquillasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </td>
+                    <td className="p-3 text-right font-mono text-indigo-700 dark:text-indigo-400">
+                      {pctVenta(ingresoTaquillasUsd)}%
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">8% comisión s/ venta en POS</td>
+                    <td className="p-3 font-semibold text-indigo-800 dark:text-indigo-300">
+                      Taquillas Autorizadas IOBPAS
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">Sustituye pauta Meta ($0 extra)</td>
+                  </tr>
+
+                  <tr>
+                    <td className="p-3 pl-6">(−) Operación Digital (IG/WA + Call Center) y API SCFD</td>
+                    <td className="p-3 text-right font-mono tabular-nums">
+                      -${(operacionDigitalNetaUsd + costoApiScfdUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </td>
+                    <td className="p-3 text-right font-mono text-slate-500">
+                      {pctVenta(operacionDigitalNetaUsd + costoApiScfdUsd)}%
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">
+                      {100 - taquillasSharePct}% pauta/Call Center + $50/rifa SCFD
+                    </td>
+                    <td className="p-3 text-slate-700 dark:text-slate-300">Operación Comercial y Tecnología</td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">Trazabilidad API SCFD</td>
+                  </tr>
+
+                  <tr className="bg-emerald-50 dark:bg-emerald-950/30 font-bold border-t-2 border-slate-300 dark:border-slate-700">
+                    <td className="p-3 text-emerald-800 dark:text-emerald-400">
+                      (=) Utilidad Neta Sector Privado (Organizadores de Rifas)
+                    </td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 text-sm font-black tabular-nums">
+                      {balanceSectorReformaUsd < 0 ? "-" : "+"}$
+                      {Math.abs(balanceSectorReformaUsd).toLocaleString("es-VE", {
+                        maximumFractionDigits: 0,
+                      })}
+                    </td>
+                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400">
+                      {pctVenta(balanceSectorReformaUsd)}%
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">
+                      Remanente neto tras impuestos y gastos
+                    </td>
+                    <td className="p-3 font-semibold text-emerald-800 dark:text-emerald-300">
+                      Permanentes y Ocasionales
+                    </td>
+                    <td className="p-3 text-slate-500 dark:text-slate-400">Sostenibilidad Formal</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* BANDA DE VERIFICACIÓN DE CUADRE 100,00% (EXACTA COMO LOTERÍAS) */}
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <span className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                  Cuadre Matemático Consolidado: 100,00% de la Venta Efectiva ($
+                  {ventaEfectivaPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD)
                 </span>
-                <div className="text-2xl font-black font-mono text-emerald-700 dark:text-emerald-400 tabular-nums mt-0.5">
-                  {balanceSectorReformaUsd < 0 ? "-" : "+"}$
-                  {Math.abs(balanceSectorReformaUsd).toLocaleString("es-VE", {
-                    maximumFractionDigits: 0,
-                  })}{" "}
-                  USD
-                </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
-                  Estado recauda{" "}
-                  <strong className="font-mono text-emerald-700 dark:text-emerald-400">
-                    ${aporteTotalEstadoReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-                  </strong>{" "}
-                  (Bs. {formatIntBs(aporteTotalEstadoReformaBs)}) de forma sostenible.
-                </p>
+                <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-300 dark:border-emerald-700">
+                  Exacto al Centavo (Diferencial: ${diferencialCuadreUsd.toFixed(2)})
+                </span>
               </div>
-              <TrendingUp className="w-7 h-7 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-[11px] font-mono">
+                {[
+                  ["Premios", pctVenta(costoTotalPremiosPeriodoUsd), costoTotalPremiosPeriodoUsd, "text-slate-900 dark:text-white"],
+                  ["IOBPAS", pctVenta(repartoIobpasUsd), repartoIobpasUsd, "text-emerald-700 dark:text-emerald-400"],
+                  ["Alcaldías", pctVenta(repartoAlcaldiasUsd), repartoAlcaldiasUsd, "text-blue-700 dark:text-blue-400"],
+                  ["CONALOT", pctVenta(repartoConalotUsd), repartoConalotUsd, "text-purple-700 dark:text-purple-400"],
+                  ["SENIAT GGR", pctVenta(seniatGgrReformaUsd), seniatGgrReformaUsd, "text-amber-700 dark:text-amber-400"],
+                  ["Taquillas", pctVenta(ingresoTaquillasUsd), ingresoTaquillasUsd, "text-indigo-700 dark:text-indigo-400"],
+                  ["Op. Digital", pctVenta(operacionDigitalNetaUsd + costoApiScfdUsd), operacionDigitalNetaUsd + costoApiScfdUsd, "text-slate-700 dark:text-slate-300"],
+                  ["Organiz.", pctVenta(balanceSectorReformaUsd), balanceSectorReformaUsd, "text-emerald-700 dark:text-emerald-400"],
+                ].map(([label, pct, val, color]) => (
+                  <div
+                    key={label as string}
+                    className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+                  >
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                      {label as string}
+                    </div>
+                    <div className={`font-bold ${color as string}`}>{pct as string}%</div>
+                    <div className="text-[10px] text-slate-500 tabular-nums">
+                      ${(val as number).toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       )}
 
       {/* ====================================================================
-          SUBPESTAÑA 2: MATRIZ TRIBUTARIA DIGITAL POR TIRAJE
+          TAB 0: TABLAS MAESTRAS (LIQUIDACIÓN UNITARIA POR TIRAJE 3C / 4C)
       ==================================================================== */}
-      {activeSubTab === "matriz_tributaria" && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+      {activeSubTab === "tablas_hub" && (
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              Matriz Tributaria por Tiraje (100% Digital • Sin Taquillas)
-            </h3>
+            <div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Table className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                Tablas Maestras: Liquidación Unitaria por Tiraje (Vigente Facial vs. Reforma IOBPAS + GGR)
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Contraste directo por emisión individual con los precios de ticket actuales (3C ${priceTriplesUsd} / 4C ${priceSuperUsd})
+              </p>
+            </div>
             <div className="inline-flex p-1 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-mono">
               {(
                 [
@@ -944,34 +1540,34 @@ export const Module4RifasTributosProyeccionView: React.FC<
                 <tr className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                   <th className="py-3 px-4 font-bold">Concepto Tributario / Ente</th>
                   <th className="py-3 px-4 font-bold bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 border-x border-slate-200 dark:border-slate-800">
-                    Esquema Vigente (CONALOT 2025-001)
+                    Esquema Vigente (CONALOT 7% Facial)
                   </th>
                   <th className="py-3 px-4 font-bold bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300">
-                    Reforma Propuesta (GGR CIAT + SCFD)
+                    Reforma IOBPAS + GGR + SCFD
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
                 <tr>
                   <td className="py-3 px-4 font-sans font-semibold text-slate-800 dark:text-slate-200">
-                    Venta Digital Directa (IG/WhatsApp → Call Center)
+                    Emisión Autorizada / GGR Real (100% vendido)
                   </td>
                   <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-slate-900 dark:text-white tabular-nums">
-                    ${matrizEmissionUsd.toLocaleString()} USD
+                    ${matrizEmissionUsd.toLocaleString()} USD (Grava valor facial completo)
                   </td>
                   <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 font-bold text-slate-900 dark:text-white tabular-nums">
-                    ${matrizEmissionUsd.toLocaleString()} USD (GGR: ${matrizGgrUsd.toLocaleString()})
+                    ${matrizEmissionUsd.toLocaleString()} USD (GGR Real: ${matrizGgrUsd.toLocaleString()})
                   </td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-sans font-semibold text-slate-800 dark:text-slate-200">
-                    Fondo Social y Regulatorio (RUNLOT / Licencias + Aporte)
+                    Fondo Social y Regulatorio (Licencia + Aporte)
                   </td>
                   <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-rose-700 dark:text-rose-400 tabular-nums">
-                    7% s/ 100% Tiraje Facial (${(matrizEmissionUsd * 0.07).toLocaleString()}) + RUNLOT (Solo CONALOT)
+                    7% s/ 100% Tiraje (${(matrizEmissionUsd * 0.07).toLocaleString()}) + RUNLOT (Solo CONALOT)
                   </td>
                   <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                    5% s/ GGR Real (${(matrizGgrUsd * 0.05).toLocaleString()}) + Lic. vía IOBPAS (Split {splitIobpasPct}/{splitAlcaldiasPct}/{splitConalotPct}%)
+                    5% s/ GGR (${(matrizGgrUsd * 0.05).toLocaleString()}) + Lic. vía IOBPAS (Split {splitIobpasPct}/{splitAlcaldiasPct}/{splitConalotPct}%)
                   </td>
                 </tr>
                 <tr>
@@ -979,18 +1575,18 @@ export const Module4RifasTributosProyeccionView: React.FC<
                     SENIAT — Impuesto Actividad de Juego
                   </td>
                   <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-rose-700 dark:text-rose-400 tabular-nums">
-                    10% s/ Facial (${(matrizEmissionUsd * 0.1).toLocaleString()} — Confiscatorio / Incobrable)
+                    10% s/ Facial (${(matrizEmissionUsd * 0.1).toLocaleString()} — Confiscatorio)
                   </td>
                   <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                    10% s/ GGR Real (${(matrizGgrUsd * 0.1).toLocaleString()} USD — Cobrable vía SCFD)
+                    10% s/ GGR Real (${(matrizGgrUsd * 0.1).toLocaleString()} USD — Cobrable SCFD)
                   </td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-sans font-semibold text-slate-800 dark:text-slate-200">
-                    SENIAT — Retención 16% IGF (Art. 18 — Especie o Monetario USD)
+                    SENIAT — Retención 16% IGF (Art. 18 — Vehículo o USD)
                   </td>
                   <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-slate-900 dark:text-white tabular-nums">
-                    ${matrizIgf16Usd.toLocaleString()} USD (Sin trazabilidad API • Fuga informal)
+                    ${matrizIgf16Usd.toLocaleString()} USD (Sin trazabilidad API)
                   </td>
                   <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
                     ${matrizIgf16Usd.toLocaleString()} USD (Modelo 3 automático + RIF IOBPAS)
@@ -998,13 +1594,13 @@ export const Module4RifasTributosProyeccionView: React.FC<
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-sans font-semibold text-slate-800 dark:text-slate-200">
-                    IOBPAS (Aporte Social) • Alcaldías (IAE) • Red de Taquillas
+                    IOBPAS • Alcaldías • Red de Taquillas
                   </td>
-                  <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-rose-700 dark:text-rose-400 tabular-nums">
-                    $0 USD (Excluidos • CONALOT concentra el 100%)
+                  <td className="py-3 px-4 bg-rose-50/40 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-rose-700 dark:text-rose-400">
+                    $0 USD (Excluidos del ecosistema)
                   </td>
-                  <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                    IOBPAS {splitIobpasPct}% + Alcaldías {splitAlcaldiasPct}% + Taquillas ({taquillasSharePct}% canal sin sobrecosto)
+                  <td className="py-3 px-4 bg-emerald-50/40 dark:bg-emerald-950/10 font-bold text-emerald-700 dark:text-emerald-400">
+                    IOBPAS {splitIobpasPct}% + Alcaldías {splitAlcaldiasPct}% + Taquillas ({taquillasSharePct}% canal sin extra)
                   </td>
                 </tr>
               </tbody>
@@ -1014,153 +1610,150 @@ export const Module4RifasTributosProyeccionView: React.FC<
       )}
 
       {/* ====================================================================
-          SUBPESTAÑA 3: DETALLE DE ENTES (5 ACTORES — HOY VS. RESTITUCIÓN IOBPAS)
+          SUBNIVEL 1: ALCALDÍAS (IAE DIGITAL GEOLOCALIZADO)
       ==================================================================== */}
-      {activeSubTab === "entes_detalle" && (
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {/* 1. IOBPAS */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-blue-200 dark:border-blue-800/60 shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-blue-800 dark:text-blue-400 font-bold text-sm">
-                  <Landmark className="w-5 h-5" />
-                  <span>IOBPAS (Aporte Social • {splitIobpasPct}%)</span>
-                </div>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">
-                  Art. 2 y 3 LNL
-                </span>
+      {activeSubTab === "alcaldias" && (
+        <div className="bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800/60 rounded-2xl p-6 shadow-sm space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400">
+                <Landmark className="w-5 h-5" />
               </div>
-              <div className="flex items-baseline gap-2 font-mono tabular-nums">
-                <span className="text-sm font-bold text-rose-600 dark:text-rose-400 line-through">
-                  $0 Hoy
-                </span>
-                <span className="text-slate-400">→</span>
-                <span className="text-2xl font-black text-blue-800 dark:text-blue-300">
-                  ${repartoIobpasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </span>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3 leading-relaxed">
-                Únicas facultadas por la Ley Nacional de Lotería para autorizar modalidades de lotería/rifas, aportar su <strong>RIF (Art. 30 Prov. 093)</strong>, respaldar los sorteos oficiales (Lot. Táchira) y ejecutar la <strong>beneficencia pública</strong>.
-              </p>
-            </div>
-
-            {/* 2. SENIAT */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-200 dark:border-emerald-800/60 shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm">
-                  <ShieldCheck className="w-5 h-5" />
-                  <span>SENIAT (Tesoro Nacional)</span>
-                </div>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">
-                  Pierde ${seniatTotalDejadoPercibirUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} hoy
-                </span>
-              </div>
-              <div className="text-2xl font-black font-mono text-emerald-700 dark:text-emerald-400 tabular-nums">
-                ${totalSeniatReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-              </div>
-              <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3 font-mono">
-                <div className="flex justify-between">
-                  <span>10% s/ GGR Real (recuperado):</span>
-                  <strong className="text-slate-900 dark:text-white">
-                    ${seniatGgrReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>16% IGF Monetarios USD ({pctPremioMonetarioUsd}%):</span>
-                  <strong className="text-blue-700 dark:text-blue-400">
-                    ${retencionIgfMonetarioPrincipalUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>16% IGF Vehículos ({100 - pctPremioMonetarioUsd}%):</span>
-                  <strong className="text-amber-700 dark:text-amber-400">
-                    ${retencionIgfVehiculosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>16% IGF Secundarios:</span>
-                  <strong className="text-emerald-700 dark:text-emerald-400">
-                    ${retencionIgfMetalicoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                  </strong>
-                </div>
-              </div>
-            </div>
-
-            {/* 3. ALCALDÍAS */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/60 shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-amber-800 dark:text-amber-400 font-bold text-sm">
-                  <Building2 className="w-5 h-5" />
-                  <span>Alcaldías (IAE Digital • {splitAlcaldiasPct}%)</span>
-                </div>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
-                  Geolocalizado
-                </span>
-              </div>
-              <div className="flex items-baseline gap-2 font-mono tabular-nums">
-                <span className="text-sm font-bold text-rose-600 dark:text-rose-400 line-through">
-                  $0 Hoy
-                </span>
-                <span className="text-slate-400">→</span>
-                <span className="text-2xl font-black text-amber-800 dark:text-amber-300">
-                  ${repartoAlcaldiasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </span>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3 leading-relaxed">
-                Fondo compensatorio municipal dispersado automáticamente vía SCFD según ubicación del comprador digital, más IAE local de las taquillas híbridas, sin crear alcabalas ni permisos duplicados.
-              </p>
-            </div>
-
-            {/* 4. CONALOT */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800/60 shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-purple-800 dark:text-purple-400 font-bold text-sm">
-                  <Scale className="w-5 h-5" />
-                  <span>CONALOT (Rectoría • {splitConalotPct}%)</span>
-                </div>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300">
-                  Arts. 15 y 21 LNL
-                </span>
-              </div>
-              <div className="text-2xl font-black font-mono text-purple-800 dark:text-purple-300 tabular-nums">
-                ${repartoConalotUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-              </div>
-              <div className="space-y-1 text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3 font-mono">
-                <div className="flex justify-between text-rose-700 dark:text-rose-400">
-                  <span>Hoy Facial (7% Tiraje + RUNLOT):</span>
-                  <strong>${totalConalotVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}</strong>
-                </div>
-                <p className="font-sans text-[11px] pt-1 leading-relaxed">
-                  Vuelve a su mandato estricto de control, homologación técnica y fiscalización (no reparte aporte social), financiado por su tasa regulatoria justa conforme al Art. 21 LNL.
+              <div>
+                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                  Subnivel 1: Alcaldías — Recuperación del IAE Municipal en Rifas ({horizonteDias}d)
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  De exclusión territorial total ($0 hoy) a coparticipación automática geolocalizada vía Switch SCFD
                 </p>
               </div>
             </div>
+            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+              Coparticipación: {splitAlcaldiasPct}% del Fondo
+            </span>
+          </div>
 
-            {/* 5. RED DE TAQUILLAS */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/60 shadow-sm space-y-3 md:col-span-2">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-indigo-800 dark:text-indigo-400 font-bold text-sm">
-                  <Store className="w-5 h-5" />
-                  <span>Red Nacional de Taquillas (Canal Híbrido IOBPAS • {taquillasSharePct}% ventas)</span>
-                </div>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
-                  $0 Sobrecosto al Organizador
-                </span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono">
+            <div className="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/60">
+              <span className="text-[10.5px] uppercase font-bold text-rose-700 dark:text-rose-400">
+                Recaudación Municipal Hoy
+              </span>
+              <div className="text-2xl font-black text-rose-700 dark:text-rose-400 mt-1">
+                $0 USD
               </div>
-              <div className="flex items-baseline gap-2 font-mono tabular-nums">
-                <span className="text-sm font-bold text-rose-600 dark:text-rose-400 line-through">
-                  $0 Hoy (Excluidas)
-                </span>
-                <span className="text-slate-400">→</span>
-                <span className="text-2xl font-black text-indigo-800 dark:text-indigo-300">
-                  ${ingresoTaquillasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
-                  (8% comisión sobre ${ventasViaTaquillasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} vendidos en POS)
-                </span>
+              <p className="text-[11px] font-sans text-slate-600 dark:text-slate-400 mt-1">
+                Las ventas 100% en Instagram/WhatsApp centralizan todo fuera de las haciendas locales.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/25 border-2 border-blue-300 dark:border-blue-700">
+              <span className="text-[10.5px] uppercase font-bold text-blue-800 dark:text-blue-300">
+                Fondo IAE Digital Propuesto ({splitAlcaldiasPct}%)
+              </span>
+              <div className="text-2xl font-black text-blue-800 dark:text-blue-300 mt-1 tabular-nums">
+                +${repartoAlcaldiasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3 leading-relaxed">
-                Sustituye parte del 8% de presupuesto publicitario que hoy se fuga a plataformas extranjeras (Meta/Instagram) por comisiones locales para la red formal de taquillas autorizadas por las IOBPAS, acelerando el cuórum legal del 70% (Art. 20) y generando empleo e IAE local.
+              <p className="text-[11px] font-mono text-blue-700 dark:text-blue-400 mt-1 tabular-nums">
+                Bs. {formatIntBs(repartoAlcaldiasUsd * bcvRate)} (Tasa BCV)
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/60">
+              <span className="text-[10.5px] uppercase font-bold text-indigo-800 dark:text-indigo-300">
+                Base Local Adicional (Taquillas)
+              </span>
+              <div className="text-2xl font-black text-indigo-800 dark:text-indigo-300 mt-1 tabular-nums">
+                ${ingresoTaquillasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
+              </div>
+              <p className="text-[11px] font-sans text-slate-600 dark:text-slate-400 mt-1">
+                Comisiones locales en taquillas físicas ({taquillasSharePct}% canal) que generan IAE formal (2,5% = ${(ingresoTaquillasUsd * 0.025).toLocaleString("es-VE", { maximumFractionDigits: 0 })}).
+              </p>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong>Mecánica SCFD sin alcabalas:</strong> El Switch SCFD registra el estado/municipio de cada comprador digital y dispersa automáticamente el <strong>{splitAlcaldiasPct}%</strong> del fondo a las Alcaldías sin crear permisos municipales duplicados ni sobrecostos para el organizador.
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================
+          SUBNIVEL 2: IOBPAS (TITULARIDAD LEGAL Y APORTE SOCIAL — ARTS. 2 Y 3 LNL)
+      ==================================================================== */}
+      {activeSubTab === "iobpas" && (
+        <div className="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-6 shadow-sm space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                  Subnivel 2: IOBPAS — Restitución Legal y Aporte Social ({horizonteDias}d)
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Ley Nacional de Lotería (G.O. 38.480): solo las IOBPAS están facultadas para explotar, autorizar y distribuir el aporte social
+                </p>
+              </div>
+            </div>
+            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              Arts. 2, 3 y 29 LNL • {splitIobpasPct}% Fondo
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono">
+            <div className="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/60">
+              <span className="text-[10.5px] uppercase font-bold text-rose-700 dark:text-rose-400">
+                Aporte Social IOBPAS Hoy
+              </span>
+              <div className="text-2xl font-black text-rose-700 dark:text-rose-400 mt-1">
+                $0 USD
+              </div>
+              <p className="text-[11px] font-sans text-slate-600 dark:text-slate-400 mt-1">
+                El <strong>{pctOcasionalesMercado}%</strong> del mercado usa gratis los sorteos de la Lotería del Táchira sin aportar a hospitales ni beneficencia.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border-2 border-emerald-300 dark:border-emerald-700">
+              <span className="text-[10.5px] uppercase font-bold text-emerald-800 dark:text-emerald-300">
+                Fondo Beneficencia IOBPAS ({splitIobpasPct}%)
+              </span>
+              <div className="text-2xl font-black text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">
+                +${repartoIobpasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
+              </div>
+              <p className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">
+                Bs. {formatIntBs(repartoIobpasUsd * bcvRate)} (Destino Social)
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800/60">
+              <span className="text-[10.5px] uppercase font-bold text-blue-800 dark:text-blue-300">
+                Resolución Art. 30 Prov. 093
+              </span>
+              <div className="text-lg font-black text-blue-800 dark:text-blue-300 mt-1">
+                RIF IOBPAS Activo
+              </div>
+              <p className="text-[11px] font-sans text-slate-600 dark:text-slate-400 mt-1">
+                Autorizar vía IOBPAS estampa su RIF legal en el comprobante SCFD, destrabando el cumplimiento ante el SENIAT.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div className="font-bold text-emerald-800 dark:text-emerald-300">
+                Art. 2 y Art. 3 (Num. 1) — Ley Nacional de Lotería
+              </div>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                Atribuye <strong>SOLO a las IOBPAS</strong> la explotación y autorización de juegos de lotería y sus modalidades (rifas), con la finalidad exclusiva de obtener fondos para la <strong>beneficencia pública y asistencia social</strong>.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+              <div className="font-bold text-emerald-800 dark:text-emerald-300">
+                Art. 29 (Ord. 1) LNL — Destino Social Blindado
+              </div>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                Tipifica como infracción grave desviar los ingresos de la beneficencia pública. CONALOT no reparte aporte social; restituir la gestión a las IOBPAS reactiva el financiamiento de salud y ayudas sociales en los estados.
               </p>
             </div>
           </div>
@@ -1168,7 +1761,213 @@ export const Module4RifasTributosProyeccionView: React.FC<
       )}
 
       {/* ====================================================================
-          SUBPESTAÑA 4: COLISIÓN PROVIDENCIA 093 Y LEY NACIONAL DE LOTERÍA (6 COLISIONES)
+          SUBNIVEL 3: SENIAT (10% GGR + 16% IGF + BRECHA FISCAL PERDIDA)
+      ==================================================================== */}
+      {activeSubTab === "seniat" && (
+        <div className="bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-6 shadow-sm space-y-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400">
+                <Coins className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                  Subnivel 3: SENIAT — Brecha Fiscal (Lo que deja de percibir sin 10% GGR • {horizonteDias}d)
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  El 10% facial (${seniatFacialVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}) equivale al <strong>{seniatFacialPesoGgrPct.toFixed(1)}% del GGR</strong> → confiscatorio (Arts. 316/317 CRBV) e incobrable
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs font-mono shrink-0">
+              <span className="text-slate-600 dark:text-slate-400 font-sans font-bold">
+                Informalidad actual:
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={5}
+                value={informalidadActualPct}
+                onChange={(e) => setInformalidadActualPct(Number(e.target.value))}
+                className="w-28 accent-rose-600 cursor-pointer"
+              />
+              <strong className="text-rose-700 dark:text-rose-400 w-9 text-right tabular-nums">
+                {informalidadActualPct}%
+              </strong>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono">
+            <div className="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/60">
+              <span className="text-[10.5px] uppercase font-bold text-rose-700 dark:text-rose-400 block">
+                A. Pérdida Directa: 10% GGR No Cobrado
+              </span>
+              <div className="text-2xl font-black text-rose-700 dark:text-rose-400 mt-1 tabular-nums">
+                -${seniatPerdido10GgrUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
+              </div>
+              <p className="text-[11px] font-sans text-slate-600 dark:text-slate-400 mt-1">
+                Ingreso 100% pagable que el Tesoro deja sobre la mesa por exigir base facial en vez de GGR.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60">
+              <span className="text-[10.5px] uppercase font-bold text-amber-800 dark:text-amber-300 block">
+                B. Fuga Colateral: 16% IGF ({informalidadActualPct}% sin SCFD)
+              </span>
+              <div className="text-2xl font-black text-amber-700 dark:text-amber-400 mt-1 tabular-nums">
+                -${seniatFugaIgfUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
+              </div>
+              <p className="text-[11px] font-sans text-slate-600 dark:text-slate-400 mt-1">
+                De ${retencionIgfTotalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} posibles, hoy solo entran ~${seniatCaptadoHoyEstimadoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border-2 border-emerald-300 dark:border-emerald-700">
+              <span className="text-[10.5px] uppercase font-bold text-emerald-800 dark:text-emerald-300 block">
+                Total Dejado de Percibir (Recuperable)
+              </span>
+              <div className="text-2xl font-black text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">
+                +${seniatTotalDejadoPercibirUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
+              </div>
+              <div className="text-[11px] font-mono font-bold text-emerald-800 dark:text-emerald-300 mt-1 tabular-nums">
+                Bs. {formatIntBs(seniatTotalDejadoPercibirBs)} (Tasa BCV)
+              </div>
+            </div>
+          </div>
+
+          {/* Barra Curva de Laffer + Desglose 16% IGF */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div className="flex justify-between font-mono font-bold text-rose-700 dark:text-rose-400">
+                <span>10% Facial (En Papel)</span>
+                <span className="line-through">${seniatFacialVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}</span>
+              </div>
+              <div className="h-2 rounded-full bg-rose-200 dark:bg-rose-950 overflow-hidden">
+                <div className="h-full bg-rose-500/50 w-full" />
+              </div>
+              <span className="text-[10.5px] text-slate-500 dark:text-slate-400 block">
+                Incobrable • Quiebra el mercado (-${Math.abs(balanceSectorVigenteUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })})
+              </span>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div className="flex justify-between font-mono font-bold text-amber-700 dark:text-amber-400">
+                <span>Caja Real Hoy ({100 - informalidadActualPct}%)</span>
+                <span>${seniatCaptadoHoyEstimadoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}</span>
+              </div>
+              <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div
+                  className="h-full bg-amber-500"
+                  style={{
+                    width: `${Math.min(100, totalSeniatReformaUsd > 0 ? (seniatCaptadoHoyEstimadoUsd / totalSeniatReformaUsd) * 100 : 0)}%`,
+                  }}
+                />
+              </div>
+              <span className="text-[10.5px] text-slate-500 dark:text-slate-400 block">
+                0% del 10% GGR + captación parcial del 16% IGF
+              </span>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60 space-y-1.5">
+              <div className="flex justify-between font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                <span>Caja Real Reforma SCFD</span>
+                <span>${totalSeniatReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}</span>
+              </div>
+              <div className="h-2 rounded-full bg-emerald-200 dark:bg-emerald-950 overflow-hidden">
+                <div className="h-full bg-emerald-600 w-full" />
+              </div>
+              <span className="text-[10.5px] text-emerald-800 dark:text-emerald-300 block font-semibold">
+                100% auditable: 10% GGR + 16% IGF Modelo 3 (RIF IOBPAS)
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================
+          SUBNIVEL 4: CONALOT & RUNLOT (ASFIXIA 7% FACIAL TIRAJE VS. ROL RECTOR)
+      ==================================================================== */}
+      {activeSubTab === "conalot" && (
+        <div className="bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800/60 rounded-2xl p-6 shadow-sm space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-400">
+                <Layers className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                  Subnivel 4: CONALOT &amp; RUNLOT — Auditoría del 7% por Valor Facial del Tiraje ({horizonteDias}d)
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Arts. 15, 21 y 22 LNL: CONALOT es ente rector, técnico y fiscalizador — no explotador ni ejecutor de beneficencia pública
+                </p>
+              </div>
+            </div>
+            <span className="text-xs font-mono font-black px-3 py-1 rounded-full bg-rose-600 text-white tabular-nums">
+              Hoy extrae {conalotPesoSobreGgrPct.toFixed(1)}% de todo el GGR
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
+            <div className="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/60">
+              <span className="text-[10px] uppercase font-bold text-rose-700 dark:text-rose-400 block">
+                Total Exigido Hoy (Facial Tiraje)
+              </span>
+              <div className="text-xl font-black text-rose-700 dark:text-rose-400 mt-1 tabular-nums">
+                ${totalConalotVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+              </div>
+              <span className="text-[10.5px] font-sans text-slate-600 dark:text-slate-400 block mt-1">
+                7% tiraje (${conalotAporte7VigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}) + RUNLOT (${(conalotRunlotAnualPeriodoUsd + conalotRunlotOcasionalPeriodoUsd + conalotPagoPorRifaPermanenteVigenteUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })})
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-rose-50/40 dark:bg-rose-950/15 border border-rose-200 dark:border-rose-900/50">
+              <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400 block">
+                7% Sobre Boletos NO Vendidos ({100 - cuorumVentaPct}%)
+              </span>
+              <div className="text-xl font-black text-rose-700 dark:text-rose-400 mt-1 tabular-nums">
+                ${conalot7SobreNoVendidosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+              </div>
+              <span className="text-[10.5px] font-sans text-slate-600 dark:text-slate-400 block mt-1">
+                Cobro anticipado sobre ${boletosNoVendidosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} que nunca se vendieron.
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60">
+              <span className="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-300 block">
+                7% Cobrado Sobre Premios
+              </span>
+              <div className="text-xl font-black text-amber-700 dark:text-amber-400 mt-1 tabular-nums">
+                ${conalot7SobrePremiosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+              </div>
+              <span className="text-[10.5px] font-sans text-slate-600 dark:text-slate-400 block mt-1">
+                Grava el 70% de premios (dinero que pertenece al ganador).
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-purple-50/70 dark:bg-purple-950/25 border-2 border-purple-300 dark:border-purple-700">
+              <span className="text-[10px] uppercase font-bold text-purple-800 dark:text-purple-300 block">
+                Tasa CONALOT Propuesta ({splitConalotPct}%)
+              </span>
+              <div className="text-xl font-black text-purple-800 dark:text-purple-300 mt-1 tabular-nums">
+                ${repartoConalotUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
+              </div>
+              <span className="text-[10.5px] font-sans text-emerald-700 dark:text-emerald-400 font-semibold block mt-1">
+                Libera +${ahorroAlivioFacialUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} de asfixia facial.
+              </span>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong>Desglose del Fondo Reformado (${fondoSocialRegulatorioUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD):</strong> RUNLOT Anual (~{numOperadoresPermanentes} ops): <strong>${conalotRunlotAnualPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}</strong> + RUNLOT Ocasional ({totalRifasOcasionalesPeriodo}): <strong>${conalotRunlotOcasionalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}</strong> + Aporte 5% s/ GGR Real: <strong>${conalotAporte5GgrReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}</strong> → coparticipado automáticamente en <strong>{splitIobpasPct}% IOBPAS</strong>, <strong>{splitAlcaldiasPct}% Alcaldías</strong> y <strong>{splitConalotPct}% CONALOT</strong> conforme a los Arts. 2, 3, 15 y 21 de la Ley Nacional de Lotería.
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================
+          DICTAMEN: 6 COLISIONES NORMATIVAS (PROV. 093 + LEY NACIONAL DE LOTERÍA)
       ==================================================================== */}
       {activeSubTab === "colision_legal" && (
         <div className="space-y-4">
@@ -1260,8 +2059,8 @@ export const Module4RifasTributosProyeccionView: React.FC<
                 <span>Actores Independientes y Origen de Sorteos</span>
               </div>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                <strong>Operador Permanente:</strong> RUNLOT anual ($1k) + pago por cada rifa; crea sorteo propio o usa Lotería del Táchira.{" "}
-                <strong>Rifero Ocasional (Mayoría):</strong> RUNLOT por evento ($1k); toma obligatoriamente sorteos de Lotería del Táchira.
+                <strong>Operador Permanente:</strong> licencia anual ($1k) + aporte s/ GGR; crea sorteo propio o usa Lotería del Táchira.{" "}
+                <strong>Rifero Ocasional (Mayoría):</strong> licencia por evento ($1k); toma obligatoriamente sorteos de Lotería del Táchira.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
@@ -1272,417 +2071,6 @@ export const Module4RifasTributosProyeccionView: React.FC<
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
                 Al depender del sorteo único diario del Táchira sin poder crear sorteo propio, resulta imposible repetir el sorteo el mismo día si el número ganador queda sin vender. Integrar Taquillas IOBPAS acelera el cuórum.
               </p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          SUBPESTAÑA 5: ASFIXIA FACIAL, BRECHA SENIAT Y REPARTO EQUITATIVO IOBPAS
-      ==================================================================== */}
-      {activeSubTab === "brecha_reparto" && (
-        <div className="space-y-5">
-          {/* BLOQUE 1: DIAGNÓSTICO ROJO — ASFIXIA POR VALOR FACIAL DEL TIRAJE (CONALOT HOY) */}
-          <div className="p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/20 border-2 border-rose-200 dark:border-rose-900/60 shadow-sm space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-rose-800 dark:text-rose-300 font-extrabold text-sm">
-                <AlertTriangle className="w-5 h-5 shrink-0" />
-                <span>
-                  1. Diagnóstico Actual: CONALOT cobra 7% por Valor Facial del Tiraje ({horizonteDias}d)
-                </span>
-              </div>
-              <span className="text-xs font-mono font-black px-3 py-1 rounded-full bg-rose-600 text-white tabular-nums">
-                CONALOT extrae {conalotPesoSobreGgrPct.toFixed(1)}% de todo el GGR
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
-              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/50">
-                <span className="text-[10px] uppercase font-bold text-rose-700 dark:text-rose-400 block">
-                  Total Exigido Hoy por CONALOT
-                </span>
-                <div className="text-xl font-black text-rose-700 dark:text-rose-400 tabular-nums mt-0.5">
-                  ${totalConalotVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-                <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-sans">
-                  7% tiraje + RUNLOT + c/ rifa (vs. GGR ${ggrRealPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })})
-                </span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/50">
-                <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400 block">
-                  7% s/ Boletos NO Vendidos ({100 - cuorumVentaPct}%)
-                </span>
-                <div className="text-xl font-black text-rose-700 dark:text-rose-400 tabular-nums mt-0.5">
-                  ${conalot7SobreNoVendidosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-                <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-sans">
-                  Cobro anticipado sobre ${boletosNoVendidosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} sin vender
-                </span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/50">
-                <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400 block">
-                  7% Cobrado Sobre Premios
-                </span>
-                <div className="text-xl font-black text-amber-700 dark:text-amber-400 tabular-nums mt-0.5">
-                  ${conalot7SobrePremiosUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-                <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-sans">
-                  Grava dinero de premios que no es ingreso
-                </span>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
-                <span className="text-[10px] uppercase font-bold text-emerald-800 dark:text-emerald-300 block">
-                  Oxígeno Liberado al Pasar a GGR
-                </span>
-                <div className="text-xl font-black text-emerald-700 dark:text-emerald-400 tabular-nums mt-0.5">
-                  +${ahorroAlivioFacialUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-                <span className="text-[10.5px] text-emerald-800/80 dark:text-emerald-300/80 font-sans">
-                  Destraba SENIAT + rentabilidad privada
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* BLOQUE 2: BRECHA FISCAL SENIAT — LO QUE DEJA DE PERCIBIR SIN 10% GGR (CURVA DE LAFFER) */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-              <div>
-                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                  <span>2. Brecha Fiscal SENIAT: Lo que deja de percibir hoy sin 10% GGR ({horizonteDias}d)</span>
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  El 10% facial (${seniatFacialVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}) equivale al{" "}
-                  <strong>{seniatFacialPesoGgrPct.toFixed(1)}% del GGR</strong> → confiscatorio (Arts. 316/317 CRBV). Sin base GGR, el SENIAT pierde el 10% GGR y la trazabilidad del 16% IGF.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-xs font-mono shrink-0">
-                <span className="text-slate-600 dark:text-slate-400 font-sans font-bold">
-                  Informalidad actual:
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={5}
-                  value={informalidadActualPct}
-                  onChange={(e) => setInformalidadActualPct(Number(e.target.value))}
-                  className="w-28 accent-rose-600 cursor-pointer"
-                />
-                <strong className="text-rose-700 dark:text-rose-400 w-9 text-right tabular-nums">
-                  {informalidadActualPct}%
-                </strong>
-              </div>
-            </div>
-
-            {/* 3 Cifras Directas de la Brecha SENIAT */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono">
-              <div className="p-4 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/60">
-                <span className="text-[10.5px] uppercase font-bold text-rose-700 dark:text-rose-400 block">
-                  A. Pérdida Directa: 10% GGR No Cobrado
-                </span>
-                <div className="text-2xl font-black text-rose-700 dark:text-rose-400 tabular-nums mt-1">
-                  -${seniatPerdido10GgrUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-                </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-400 font-sans mt-1">
-                  Ingreso 100% pagable que el Tesoro pierde por exigir base facial en vez de GGR.
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60">
-                <span className="text-[10.5px] uppercase font-bold text-amber-800 dark:text-amber-300 block">
-                  B. Fuga Colateral: 16% IGF ({informalidadActualPct}% sin SCFD)
-                </span>
-                <div className="text-2xl font-black text-amber-700 dark:text-amber-400 tabular-nums mt-1">
-                  -${seniatFugaIgfUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-                </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-400 font-sans mt-1">
-                  De ${retencionIgfTotalPeriodoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} posibles, hoy solo entran ~${seniatCaptadoHoyEstimadoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}.
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border-2 border-emerald-300 dark:border-emerald-700">
-                <span className="text-[10.5px] uppercase font-bold text-emerald-800 dark:text-emerald-300 block">
-                  Total Dejado de Percibir (Recuperable SCFD)
-                </span>
-                <div className="text-2xl font-black text-emerald-700 dark:text-emerald-400 tabular-nums mt-1">
-                  +${seniatTotalDejadoPercibirUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-                </div>
-                <div className="text-[11px] text-emerald-800 dark:text-emerald-300 font-mono font-bold mt-0.5 tabular-nums">
-                  Bs. {formatIntBs(seniatTotalDejadoPercibirBs)} (Tasa BCV)
-                </div>
-              </div>
-            </div>
-
-            {/* Barra Comparativa Curva de Laffer */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
-                <div className="flex justify-between font-mono font-bold text-rose-700 dark:text-rose-400">
-                  <span>10% Facial (Papel)</span>
-                  <span className="line-through">${seniatFacialVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}</span>
-                </div>
-                <div className="h-2 rounded-full bg-rose-200 dark:bg-rose-950 overflow-hidden">
-                  <div className="h-full bg-rose-500/50 w-full border border-dashed border-rose-600" />
-                </div>
-                <span className="text-[10.5px] text-slate-500 dark:text-slate-400 block">
-                  Incobrable • Genera quiebra (-${Math.abs(balanceSectorVigenteUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })})
-                </span>
-              </div>
-
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
-                <div className="flex justify-between font-mono font-bold text-amber-700 dark:text-amber-400">
-                  <span>Caja Real Hoy ({100 - informalidadActualPct}%)</span>
-                  <span>${seniatCaptadoHoyEstimadoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}</span>
-                </div>
-                <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                  <div
-                    className="h-full bg-amber-500"
-                    style={{
-                      width: `${Math.min(100, totalSeniatReformaUsd > 0 ? (seniatCaptadoHoyEstimadoUsd / totalSeniatReformaUsd) * 100 : 0)}%`,
-                    }}
-                  />
-                </div>
-                <span className="text-[10.5px] text-slate-500 dark:text-slate-400 block">
-                  0% del 10% GGR + captación parcial del 16% IGF
-                </span>
-              </div>
-
-              <div className="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60 space-y-1.5">
-                <div className="flex justify-between font-mono font-bold text-emerald-700 dark:text-emerald-400">
-                  <span>Caja Real Reforma SCFD</span>
-                  <span>${totalSeniatReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}</span>
-                </div>
-                <div className="h-2 rounded-full bg-emerald-200 dark:bg-emerald-950 overflow-hidden">
-                  <div className="h-full bg-emerald-600 w-full" />
-                </div>
-                <span className="text-[10.5px] text-emerald-800 dark:text-emerald-300 block font-semibold">
-                  100% auditable: 10% GGR + 16% IGF Modelo 3
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* BLOQUE 3: RESTITUCIÓN LEGAL VÍA IOBPAS (ARTS. 2, 3, 15 Y 21 LNL) + REPARTO EQUITATIVO */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
-              <div>
-                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Landmark className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                  <span>3. Propuesta de Restitución Legal vía IOBPAS y Coparticipación Equitativa SCFD</span>
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  <strong>Arts. 2 y 3 LNL (G.O. 38.480):</strong> solo las <strong>IOBPAS</strong> explotan y reparten el aporte social (y aportan su <strong>RIF</strong> para el Art. 30 Prov. 093). <strong>Arts. 15 y 21 LNL:</strong> CONALOT es ente rector/fiscalizador.
-                </p>
-              </div>
-              <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                Sobrecosto al Organizador: $0 USD
-              </span>
-            </div>
-
-            {/* Sliders Interactivos del Split Equitativo */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
-              <div className="p-3.5 rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800/60 space-y-1.5">
-                <div className="flex justify-between">
-                  <span className="font-sans font-bold text-blue-900 dark:text-blue-300">IOBPAS (Social):</span>
-                  <strong className="text-blue-700 dark:text-blue-400">{splitIobpasPct}%</strong>
-                </div>
-                <input
-                  type="range"
-                  min={20}
-                  max={80}
-                  step={5}
-                  value={splitIobpasPct}
-                  onChange={(e) => {
-                    const nextIobpas = Number(e.target.value);
-                    const maxAlcaldias = Math.max(5, 95 - nextIobpas);
-                    setSplitIobpasPct(nextIobpas);
-                    if (splitAlcaldiasPct > maxAlcaldias) {
-                      setSplitAlcaldiasPct(maxAlcaldias);
-                    }
-                  }}
-                  className="w-full accent-blue-600 cursor-pointer"
-                />
-                <div className="text-sm font-black text-blue-800 dark:text-blue-300 tabular-nums">
-                  ${repartoIobpasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 space-y-1.5">
-                <div className="flex justify-between">
-                  <span className="font-sans font-bold text-amber-900 dark:text-amber-300">Alcaldías (IAE):</span>
-                  <strong className="text-amber-700 dark:text-amber-400">{splitAlcaldiasPct}%</strong>
-                </div>
-                <input
-                  type="range"
-                  min={5}
-                  max={Math.max(5, 95 - splitIobpasPct)}
-                  step={5}
-                  value={splitAlcaldiasPct}
-                  onChange={(e) => setSplitAlcaldiasPct(Number(e.target.value))}
-                  className="w-full accent-amber-600 cursor-pointer"
-                />
-                <div className="text-sm font-black text-amber-800 dark:text-amber-300 tabular-nums">
-                  ${repartoAlcaldiasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-purple-50/60 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/60 space-y-1.5">
-                <div className="flex justify-between">
-                  <span className="font-sans font-bold text-purple-900 dark:text-purple-300">CONALOT (Control):</span>
-                  <strong className="text-purple-700 dark:text-purple-400">{splitConalotPct}%</strong>
-                </div>
-                <div className="h-2 rounded-full bg-purple-200 dark:bg-purple-950 overflow-hidden my-2">
-                  <div className="h-full bg-purple-600" style={{ width: `${splitConalotPct}%` }} />
-                </div>
-                <div className="text-sm font-black text-purple-800 dark:text-purple-300 tabular-nums">
-                  ${repartoConalotUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/60 space-y-1.5">
-                <div className="flex justify-between">
-                  <span className="font-sans font-bold text-indigo-900 dark:text-indigo-300">Canal Taquillas:</span>
-                  <strong className="text-indigo-700 dark:text-indigo-400">{taquillasSharePct}%</strong>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={50}
-                  step={5}
-                  value={taquillasSharePct}
-                  onChange={(e) => setTaquillasSharePct(Number(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer"
-                />
-                <div className="text-sm font-black text-indigo-800 dark:text-indigo-300 tabular-nums">
-                  ${ingresoTaquillasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} <span className="text-[10px] font-normal">(8% com.)</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Barra Visual de Coparticipación del Fondo Social + Regulatorio */}
-            <div className="space-y-1.5">
-              <div className="flex justify-between text-[11px] font-mono">
-                <span className="font-bold text-slate-700 dark:text-slate-300">
-                  Distribución del Fondo Social + Regulatorio (${totalConalotReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })})
-                </span>
-                <span className="text-slate-500 dark:text-slate-400">
-                  IOBPAS {splitIobpasPct}% • Alcaldías {splitAlcaldiasPct}% • CONALOT {splitConalotPct}%
-                </span>
-              </div>
-              <div className="h-3.5 rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800">
-                <div className="bg-blue-600 h-full transition-all" style={{ width: `${splitIobpasPct}%` }} />
-                <div className="bg-amber-500 h-full transition-all" style={{ width: `${splitAlcaldiasPct}%` }} />
-                <div className="bg-purple-600 h-full transition-all" style={{ width: `${splitConalotPct}%` }} />
-              </div>
-            </div>
-
-            {/* Tabla Comparativa Maestra: Hoy vs. Propuesta Equitativa */}
-            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
-                    <th className="py-3 px-4 font-bold">Actor / Beneficiario</th>
-                    <th className="py-3 px-4 font-bold bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 border-x border-slate-200 dark:border-slate-800">
-                      Hoy (CONALOT 7% Facial)
-                    </th>
-                    <th className="py-3 px-4 font-bold bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300">
-                      Propuesta IOBPAS + GGR ({horizonteDias}d)
-                    </th>
-                    <th className="py-3 px-4 font-bold hidden md:table-cell">Fundamento Legal / Origen</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
-                  <tr>
-                    <td className="py-2.5 px-4 font-sans font-bold text-blue-800 dark:text-blue-400">
-                      IOBPAS (Aporte Social — {splitIobpasPct}%)
-                    </td>
-                    <td className="py-2.5 px-4 bg-rose-50/30 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-rose-700 dark:text-rose-400">
-                      $0 USD (Excluidas)
-                    </td>
-                    <td className="py-2.5 px-4 bg-emerald-50/30 dark:bg-emerald-950/10 font-bold text-blue-800 dark:text-blue-300 tabular-nums">
-                      +${repartoIobpasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-                    </td>
-                    <td className="py-2.5 px-4 font-sans text-slate-600 dark:text-slate-400 hidden md:table-cell">
-                      Arts. 2 y 3 LNL • Titular beneficencia + RIF Art. 30 Prov. 093
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-sans font-bold text-amber-800 dark:text-amber-400">
-                      Alcaldías (IAE Digital — {splitAlcaldiasPct}%)
-                    </td>
-                    <td className="py-2.5 px-4 bg-rose-50/30 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-rose-700 dark:text-rose-400">
-                      $0 USD (Excluidas)
-                    </td>
-                    <td className="py-2.5 px-4 bg-emerald-50/30 dark:bg-emerald-950/10 font-bold text-amber-800 dark:text-amber-300 tabular-nums">
-                      +${repartoAlcaldiasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-                    </td>
-                    <td className="py-2.5 px-4 font-sans text-slate-600 dark:text-slate-400 hidden md:table-cell">
-                      Split geolocalizado SCFD (sin alcabalas municipales extra)
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-sans font-bold text-purple-800 dark:text-purple-400">
-                      CONALOT (Rectoría — {splitConalotPct}%)
-                    </td>
-                    <td className="py-2.5 px-4 bg-rose-50/30 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-rose-700 dark:text-rose-400 tabular-nums">
-                      ${totalConalotVigenteUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} ({conalotPesoSobreGgrPct.toFixed(0)}% GGR)
-                    </td>
-                    <td className="py-2.5 px-4 bg-emerald-50/30 dark:bg-emerald-950/10 font-bold text-purple-800 dark:text-purple-300 tabular-nums">
-                      ${repartoConalotUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-                    </td>
-                    <td className="py-2.5 px-4 font-sans text-slate-600 dark:text-slate-400 hidden md:table-cell">
-                      Arts. 15 y 21 LNL • Tasa técnica de control y fiscalización
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-sans font-bold text-emerald-800 dark:text-emerald-400">
-                      SENIAT (10% GGR + 16% IGF)
-                    </td>
-                    <td className="py-2.5 px-4 bg-rose-50/30 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-rose-700 dark:text-rose-400 tabular-nums">
-                      ~${seniatCaptadoHoyEstimadoUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} (Pierde ${seniatTotalDejadoPercibirUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })})
-                    </td>
-                    <td className="py-2.5 px-4 bg-emerald-50/30 dark:bg-emerald-950/10 font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                      +${totalSeniatReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-                    </td>
-                    <td className="py-2.5 px-4 font-sans text-slate-600 dark:text-slate-400 hidden md:table-cell">
-                      Destraba 10% GGR (${seniatGgrReformaUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })}) + 16% IGF trazado
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4 font-sans font-bold text-indigo-800 dark:text-indigo-400">
-                      Red de Taquillas ({taquillasSharePct}% canal)
-                    </td>
-                    <td className="py-2.5 px-4 bg-rose-50/30 dark:bg-rose-950/10 border-x border-slate-200 dark:border-slate-800 font-bold text-rose-700 dark:text-rose-400">
-                      $0 USD (Excluidas)
-                    </td>
-                    <td className="py-2.5 px-4 bg-emerald-50/30 dark:bg-emerald-950/10 font-bold text-indigo-800 dark:text-indigo-300 tabular-nums">
-                      +${ingresoTaquillasUsd.toLocaleString("es-VE", { maximumFractionDigits: 0 })} USD
-                    </td>
-                    <td className="py-2.5 px-4 font-sans text-slate-600 dark:text-slate-400 hidden md:table-cell">
-                      8% comisión comercial (sustituye pauta Meta • $0 costo extra)
-                    </td>
-                  </tr>
-                  <tr className="bg-slate-50 dark:bg-slate-950 font-extrabold border-t-2 border-slate-200 dark:border-slate-700">
-                    <td className="py-3 px-4 font-sans text-slate-900 dark:text-white">
-                      Organizadores de Rifas (Privado)
-                    </td>
-                    <td className="py-3 px-4 bg-rose-100/70 dark:bg-rose-950/40 border-x border-slate-200 dark:border-slate-800 text-rose-700 dark:text-rose-400 tabular-nums">
-                      {balanceSectorVigenteUsd < 0 ? "-" : "+"}${Math.abs(balanceSectorVigenteUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })} (Quiebra)
-                    </td>
-                    <td className="py-3 px-4 bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 tabular-nums">
-                      {balanceSectorReformaUsd < 0 ? "-" : "+"}${Math.abs(balanceSectorReformaUsd).toLocaleString("es-VE", { maximumFractionDigits: 0 })} (Rentable)
-                    </td>
-                    <td className="py-3 px-4 font-sans text-slate-600 dark:text-slate-400 hidden md:table-cell font-normal">
-                      Formalización sostenible sin carga confiscatoria
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
             </div>
           </div>
         </div>
