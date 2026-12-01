@@ -262,7 +262,7 @@ export const Module1RifasPOS: React.FC<Module1RifasPOSProps> = () => {
         </div>
 
         <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-400">
-          Control Exclusivo CONALOT • 0 Taquillas • 0 Licencias Externas
+          Hoy: Control CONALOT (0 IOBPAS / 0 Taquillas) → Reforma: Vía IOBPAS + SCFD
         </span>
       </div>
 

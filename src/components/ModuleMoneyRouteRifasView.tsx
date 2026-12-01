@@ -22,7 +22,7 @@ export const ModuleMoneyRouteRifasView: React.FC<
   ModuleMoneyRouteRifasViewProps
 > = () => {
   const [bcvRate, setBcvRate] = useState<number>(928.55);
-  const [vehicleValueUsd] = useState<number>(21000);
+  const [vehicleValueUsd, setVehicleValueUsd] = useState<number>(21000);
   const [monetaryUsdPrize, setMonetaryUsdPrize] = useState<number>(21000);
   const [cashPrizeUsd] = useState<number>(1000);
   const [activeWay, setActiveWay] = useState<
@@ -290,10 +290,38 @@ export const ModuleMoneyRouteRifasView: React.FC<
       {activeWay === "especie" && (
         <div className="space-y-5">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-            <div className="flex justify-between items-center">
-              <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-400">
-                Premio No Divisible: Vehículo 0 Km (Toyota Yaris • Factura Concesionario)
-              </span>
+            <div className="flex flex-wrap justify-between items-center gap-3 text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-bold text-amber-700 dark:text-amber-400">
+                  Valor Vehículo 0 Km ($ USD):
+                </span>
+                <input
+                  type="number"
+                  min={1000}
+                  step={1000}
+                  value={vehicleValueUsd}
+                  onChange={(e) =>
+                    setVehicleValueUsd(
+                      Math.max(1000, Number(e.target.value) || 1000)
+                    )
+                  }
+                  className="w-24 px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold tabular-nums"
+                />
+                {[10000, 21000, 35000].map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => setVehicleValueUsd(v)}
+                    className={`px-2 py-1 rounded border font-bold cursor-pointer ${
+                      vehicleValueUsd === v
+                        ? "bg-amber-600 text-white border-amber-600"
+                        : "bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800"
+                    }`}
+                  >
+                    ${v / 1000}k
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
                 onClick={() => setShowModelo3Modal(true)}
@@ -455,7 +483,11 @@ export const ModuleMoneyRouteRifasView: React.FC<
               </div>
               <div className="space-y-1 text-[10px]">
                 <div>
-                  <strong>Agente:</strong> Operador Permanente / Rifero Ocasional (RUNLOT)
+                  <strong>IOBPAS Autorizante (Art. 2 LNL / Art. 30 Prov. 093):</strong>{" "}
+                  RIF G-20001824-5 (Respaldo Beneficencia Pública)
+                </div>
+                <div>
+                  <strong>Agente de Retención:</strong> Operador Permanente / Rifero Ocasional (SCFD • CONALOT)
                 </div>
                 <div>
                   <strong>Tipo:</strong>{" "}

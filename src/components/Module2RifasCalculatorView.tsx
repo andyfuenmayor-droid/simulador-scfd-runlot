@@ -101,6 +101,8 @@ export const Module2RifasCalculatorView: React.FC<
 
   // Vigente (CONALOT 2025-001 + Base Facial)
   const conalotAdvance7Usd = totalEmissionUsd * 0.07;
+  const unsoldEmissionUsd = Math.max(0, totalEmissionUsd - actualSalesUsd);
+  const conalot7OnUnsoldUsd = unsoldEmissionUsd * 0.07;
   const softwareFee15Usd = actualSalesUsd * 0.015;
   const seniatFacial10Usd = actualSalesUsd * 0.1;
 
@@ -603,13 +605,21 @@ export const Module2RifasCalculatorView: React.FC<
                   </tr>
                   <tr>
                     <td className="py-2.5 px-4 font-sans font-semibold text-slate-800 dark:text-zinc-200">
-                      (−) Aporte CONALOT (7% s/ Emisión vs. 5% s/ GGR)
+                      (−) Aporte Sectorial (7% s/ 100% Tiraje Facial vs. 5% s/ GGR vía IOBPAS)
                     </td>
                     <td className="py-2.5 px-4 bg-rose-50/30 dark:bg-rose-950/10 border-x border-slate-200 dark:border-zinc-800 font-bold text-rose-700 dark:text-rose-400 tabular-nums">
                       -${conalotAdvance7Usd.toLocaleString()} USD
+                      {conalot7OnUnsoldUsd > 0 && (
+                        <span className="block text-[10px] font-normal text-rose-700/90 dark:text-rose-300">
+                          (Incluye ${formatBs(conalot7OnUnsoldUsd, 0)} sobre boletos NO vendidos)
+                        </span>
+                      )}
                     </td>
                     <td className="py-2.5 px-4 bg-emerald-50/30 dark:bg-emerald-950/10 font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
                       -${formatBs(conalotGgr5Usd, 0)} USD
+                      <span className="block text-[10px] font-normal text-emerald-700/90 dark:text-emerald-300">
+                        (Coparticipado: IOBPAS 60% • Alc. 25% • CONALOT 15%)
+                      </span>
                     </td>
                   </tr>
                   <tr>
@@ -617,10 +627,12 @@ export const Module2RifasCalculatorView: React.FC<
                       (−) Impuesto SENIAT (10% s/ Facial vs. 10% s/ GGR)
                     </td>
                     <td className="py-2.5 px-4 bg-rose-50/30 dark:bg-rose-950/10 border-x border-slate-200 dark:border-zinc-800 font-bold text-rose-700 dark:text-rose-400 tabular-nums">
-                      -${seniatFacial10Usd.toLocaleString()} USD
+                      -${seniatFacial10Usd.toLocaleString()} USD{" "}
+                      <span className="text-[10px] font-normal">(Incobrable)</span>
                     </td>
                     <td className="py-2.5 px-4 bg-emerald-50/30 dark:bg-emerald-950/10 font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                      -${formatBs(seniatGgr10Usd, 0)} USD
+                      -${formatBs(seniatGgr10Usd, 0)} USD{" "}
+                      <span className="text-[10px] font-normal">(Cobrable SCFD)</span>
                     </td>
                   </tr>
                   <tr>
@@ -636,24 +648,24 @@ export const Module2RifasCalculatorView: React.FC<
                   </tr>
                   <tr>
                     <td className="py-2.5 px-4 font-sans font-semibold text-slate-800 dark:text-zinc-200">
-                      (−) Operación Digital (IG/WhatsApp + Call Center {digitalMarketingCallCenterPct}%)
+                      (−) Operación Comercial ({digitalMarketingCallCenterPct}% IG/WA + Taquillas Híbridas)
                     </td>
                     <td className="py-2.5 px-4 bg-rose-50/30 dark:bg-rose-950/10 border-x border-slate-200 dark:border-zinc-800 font-bold text-slate-700 dark:text-zinc-300 tabular-nums">
-                      -${formatBs(digitalOpexUsd, 0)} USD
+                      -${formatBs(digitalOpexUsd, 0)} USD (100% Meta / Call Center)
                     </td>
                     <td className="py-2.5 px-4 bg-emerald-50/30 dark:bg-emerald-950/10 font-bold text-slate-700 dark:text-zinc-300 tabular-nums">
-                      -${formatBs(digitalOpexUsd, 0)} USD
+                      -${formatBs(digitalOpexUsd, 0)} USD (Incluye comisión Taquillas sin extra)
                     </td>
                   </tr>
                   <tr>
                     <td className="py-2.5 px-4 font-sans font-semibold text-slate-600 dark:text-zinc-400">
-                      Licencias Externas / Taquillas POS / IOBPAS
+                      IOBPAS (Aporte Social) • Alcaldías (IAE) • Red de Taquillas
                     </td>
-                    <td className="py-2.5 px-4 bg-rose-50/30 dark:bg-rose-950/10 border-x border-slate-200 dark:border-zinc-800 font-bold text-slate-600 dark:text-zinc-400">
-                      $0 USD (Control CONALOT)
+                    <td className="py-2.5 px-4 bg-rose-50/30 dark:bg-rose-950/10 border-x border-slate-200 dark:border-zinc-800 font-bold text-rose-700 dark:text-rose-400">
+                      $0 USD (CONALOT concentra 100%)
                     </td>
-                    <td className="py-2.5 px-4 bg-emerald-50/30 dark:bg-emerald-950/10 font-bold text-slate-600 dark:text-zinc-400">
-                      $0 USD (Control CONALOT)
+                    <td className="py-2.5 px-4 bg-emerald-50/30 dark:bg-emerald-950/10 font-bold text-emerald-700 dark:text-emerald-400">
+                      Split SCFD (60% IOBPAS • 25% Alcaldías • Taquillas híbridas)
                     </td>
                   </tr>
                   <tr className="bg-slate-50 dark:bg-zinc-950 font-bold border-t-2 border-slate-200 dark:border-zinc-700">
@@ -706,22 +718,22 @@ export const Module2RifasCalculatorView: React.FC<
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex items-start gap-2.5">
-                <Landmark className="w-4 h-4 text-purple-700 dark:text-purple-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 flex items-start gap-2.5">
+                <Landmark className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0 mt-0.5" />
                 <div className="text-slate-600 dark:text-zinc-400">
-                  <strong className="text-slate-900 dark:text-zinc-100 block mb-0.5">
-                    Control Exclusivo CONALOT (0 Licencias Externas)
+                  <strong className="text-rose-900 dark:text-rose-300 block mb-0.5">
+                    Hoy: Control Exclusivo CONALOT (0 IOBPAS • 0 Alcaldías • 0 Taquillas)
                   </strong>
-                  Operadores Permanentes (anual + c/ rifa, sorteo propio o Táchira) y Riferos Ocasionales (mayoría, solo Táchira) son independientes y no pagan licencias a terceros.
+                  CONALOT cobra 7% anticipado sobre el tiraje facial completo + RUNLOT, dejando fuera del aporte social a las IOBPAS (Arts. 2 y 3 LNL) y fugando el 8% de captación a publicidad exterior (Meta/Instagram).
                 </div>
               </div>
               <div className="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60 flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <div className="text-slate-700 dark:text-zinc-300">
                   <strong className="text-emerald-900 dark:text-emerald-300 block mb-0.5">
-                    Trazabilidad SCFD + GGR (Sin Impresoras Fiscales)
+                    Propuesta: Restitución IOBPAS + Canal Híbrido Taquillas SCFD
                   </strong>
-                  Conecta el Call Center vía API para liquidar GGR real y 16% IGF (especie o premios monetarios USD) en tiempo real a Tasa Oficial BCV.
+                  Autorización vía IOBPAS (RIF Art. 30 Prov. 093), reparto equitativo SCFD (60% IOBPAS • 25% Alcaldías • 15% CONALOT), destrabe de 10% GGR + 16% IGF para SENIAT, e incorporación de Taquillas físicas sin sobrecosto para acelerar el cuórum del 70%.
                 </div>
               </div>
             </div>

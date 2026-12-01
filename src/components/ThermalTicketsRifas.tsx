@@ -262,7 +262,11 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                   --- PLAN DE PREMIOS OFICIAL ---
                 </div>
                 <div className="flex justify-between">
-                  <span>1. Vehículo 0 Km (70% Emisión):</span>
+                  <span>
+                    {isMonetaryUsd
+                      ? "1. Premio Monetario USD (70% Emisión):"
+                      : "1. Vehículo 0 Km (70% Emisión):"}
+                  </span>
                   <strong className="!text-slate-950">
                     ${vehiclePrizeUsd.toLocaleString()} USD (Bs. {formatIntBs(vehiclePrizeBs)})
                   </strong>
@@ -365,18 +369,18 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
               {/* Regla de medición 80mm / 48 col */}
               <div className="flex justify-between items-center text-[9px] !text-slate-500 border-b border-dashed !border-slate-300 pb-1 mb-2">
                 <span>COMPROBANTE DIGITAL / 80 MM</span>
-                <span>HOMOLOGADO SCFD • CONALOT</span>
+                <span>HOMOLOGADO IOBPAS • SCFD • CONALOT</span>
               </div>
 
               {/* Encabezado Institucional Homologado */}
               <div className="text-center font-black text-[12px] tracking-tight !text-slate-950">
-                EMISIÓN DIGITAL DIRECTA • CALL CENTER
+                EMISIÓN HOMOLOGADA VÍA IOBPAS • SCFD
               </div>
               <div className="text-center font-bold text-[9.5px] !text-slate-800">
-                (CAPTACIÓN INSTAGRAM / WHATSAPP • BASE GGR CIAT)
+                (RIF IOBPAS ART. 30 PROV. 093 • BASE GGR CIAT)
               </div>
 
-              {/* Badge Verde: COMPROBANTE HOMOLOGADO SCFD / RUNLOT */}
+              {/* Badge Verde: COMPROBANTE HOMOLOGADO SCFD / IOBPAS */}
               <div
                 className="w-full py-1 px-2 my-1.5 text-center font-extrabold text-[10px] tracking-wide uppercase rounded border-2"
                 style={{
@@ -385,7 +389,7 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                   color: "#065f46",
                 }}
               >
-                [ COMPROBANTE DIGITAL HOMOLOGADO SCFD / RUNLOT ]
+                [ COMPROBANTE DIGITAL HOMOLOGADO IOBPAS / SCFD ]
               </div>
 
               {/* Datos del Emisor Digital */}
@@ -396,7 +400,7 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                     {isPermanente ? "Operador de Rifas Permanente" : "Rifero Ocasional"}
                   </span>
                   <span>
-                    <strong className="!text-slate-950">Canal:</strong> Call Center
+                    <strong className="!text-slate-950">Canal:</strong> Digital / Taquilla
                   </span>
                 </div>
                 <div className="flex justify-between text-[9px] !text-slate-600">
@@ -404,11 +408,11 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                   <span>Fecha: {dateTimeStr}</span>
                 </div>
                 <div className="pt-0.5 border-t border-slate-200">
-                  <span className="font-bold">Captación Digital:</span> Instagram Ads / WhatsApp Directo (Sin Taquillas)
+                  <span className="font-bold">Respaldo IOBPAS (Art. 2 LNL):</span> RIF G-20001824-5 • Aporte Social
                 </div>
-                <div className="flex justify-between text-emerald-900 font-bold">
-                  <span>Control: Exclusivo CONALOT</span>
-                  <span>Licencias Externas: Bs. 0,00</span>
+                <div className="flex justify-between text-emerald-900 font-bold text-[9.5px]">
+                  <span>Split SCFD: IOBPAS 60% • Alc. 25%</span>
+                  <span>Control CONALOT: 15%</span>
                 </div>
                 <div className="flex justify-between text-[9px] text-slate-600 pt-0.5">
                   <span>Sorteo: {drawReferenceLabel}</span>
@@ -509,7 +513,7 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                   </strong>
                 </div>
                 <div className="text-[8.5px] text-slate-600 pl-2">
-                  Vehículo 0 Km (${vehiclePrizeUsd.toLocaleString()} USD) +
+                  {isMonetaryUsd ? "Premio Monetario USD" : "Vehículo 0 Km"} (${vehiclePrizeUsd.toLocaleString()} USD) +
                   Metálico (${cashPrizeUsd.toLocaleString()} USD)
                 </div>
                 <div className="flex justify-between items-center font-bold">
@@ -542,10 +546,14 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                 <div className="flex justify-between items-start">
                   <div>
                     <div className="font-bold !text-slate-950">
-                      1. Premio Principal (Especie):
+                      {isMonetaryUsd
+                        ? "1. Premio Principal (Monetario $ USD):"
+                        : "1. Premio Principal (Especie):"}
                     </div>
                     <div className="text-[8.5px] !text-slate-600">
-                      {modality.vehicleName}
+                      {isMonetaryUsd
+                        ? "Pago directo en divisas (84% neto / 16% IGF)"
+                        : modality.vehicleName}
                     </div>
                   </div>
                   <strong className="!text-slate-950 text-right">
@@ -668,9 +676,10 @@ export const ThermalTicketsRifas: React.FC<ThermalTicketsRifasProps> = ({
                 <div className="flex items-start gap-1.5 font-bold">
                   <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
                   <span>
-                    TRAZABILIDAD DIGITAL SCFD: Boleto emitido desde Call Center
-                    sin taquillas físicas ni licencias externas. Tributa sobre
-                    GGR real y liquida 16% IGF (Art. 18 SENIAT) en tiempo real.
+                    TRAZABILIDAD IOBPAS + SCFD: Boleto respaldado con RIF IOBPAS
+                    (Art. 2 LNL • Art. 30 Prov. 093), tributación sobre GGR real
+                    (10% SENIAT + 16% IGF) y reparto automático a Beneficencia
+                    Pública, Alcaldías, CONALOT y Red Híbrida de Taquillas.
                   </span>
                 </div>
               </div>
