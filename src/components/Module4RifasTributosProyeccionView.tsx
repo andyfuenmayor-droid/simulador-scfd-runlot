@@ -283,36 +283,43 @@ export const Module4RifasTributosProyeccionView: React.FC<
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 text-xs font-mono">
-              {[30, 90, 180, 365].map((d) => (
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              {(
+                [
+                  [30, "30 Días"],
+                  [90, "90 Días"],
+                  [180, "180 Días"],
+                  [365, "365 Días"],
+                ] as const
+              ).map(([d, label]) => (
                 <button
                   key={d}
                   type="button"
                   onClick={() => setHorizonteDias(d)}
-                  className={`px-2.5 py-1.5 rounded-lg border font-bold cursor-pointer transition-colors ${
+                  className={`px-4 py-2 rounded-lg text-sm font-mono font-extrabold cursor-pointer transition-all ${
                     horizonteDias === d
-                      ? "bg-purple-600 text-white border-purple-600"
-                      : "bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800"
+                      ? "bg-purple-600 text-white shadow-md ring-2 ring-purple-400/40"
+                      : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-purple-50 dark:hover:bg-slate-800 hover:text-purple-800 dark:hover:text-white"
                   }`}
                 >
-                  {d}d
+                  {label}
                 </button>
               ))}
             </div>
             <button
               type="button"
               onClick={handleExportCsv}
-              className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-mono font-bold flex items-center gap-2 cursor-pointer shadow-xs"
             >
               {copiedCsv ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>Copiado</span>
                 </>
               ) : (
                 <>
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-4 h-4" />
                   <span>CSV</span>
                 </>
               )}
